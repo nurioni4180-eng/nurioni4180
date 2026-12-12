@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 }
 .board-h{display:flex;align-items:center;gap:10px}
 .board-h h1{
-  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-weight:400;
+  font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400;
   font-size:clamp(21px,5.9vw,29px); letter-spacing:-.6px; margin:0; line-height:1.15;
 }
 .av{
@@ -81,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 }
 .sq svg{width:42%;height:42%;position:relative;z-index:1;fill:none;stroke:#fff;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .lb{
-  font-family:Pretendard,system-ui,sans-serif;
+  font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size:clamp(11.5px,3.2vw,13.5px); font-weight:600; line-height:1.3; letter-spacing:-.45px;
   color:#33443F; text-align:center; word-break:keep-all; max-width:100%;
   min-height:2.6em;
@@ -99,9 +99,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 }
 .tk{flex:1 1 0;min-width:0}
 .tk small{display:block;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:var(--teal);letter-spacing:-.5px;line-height:1.25}
-.tk b i{font-style:normal;font-size:12px;font-family:Pretendard,sans-serif;font-weight:700;margin-left:3px}
+.tk b{display:block;font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:21px;color:var(--teal);letter-spacing:-.5px;line-height:1.25}
+.tk b i{font-style:normal;font-size:12px;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;margin-left:3px}
 .tk-sep{width:1px;align-self:stretch;background:var(--line)}
+button.tk{display:flex;align-items:center;gap:6px;text-align:left;cursor:pointer;border-radius:12px;padding:2px 4px;margin:-2px -4px;min-height:44px}
+button.tk:hover{background:var(--tint)}
+button.tk:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tk-t{min-width:0;flex:1 1 auto}
+.tk-go{flex:0 0 auto;color:var(--sub);font-size:18px;line-height:1}
+.nw{white-space:nowrap}
+@media (min-width:600px){.board{text-align:center}.board-h{justify-content:center}}
 .basis{margin:14px 4px 0;font-size:12px;color:var(--sub);line-height:1.6}
 
 /* ---------- 오늘 먼저 볼 1가지 배너 ---------- */
@@ -120,13 +127,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .ag-b-txt{min-width:0;flex:1 1 auto}
 .ag-b-k{margin:0;font-size:11.5px;font-weight:800;color:var(--teal);letter-spacing:-.2px}
 .ag-b-t{
-  font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;
+  font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;
   font-size:15px;line-height:1.42;letter-spacing:-.35px;margin:2px 0 0;
 }
 .ag-b-s{margin:4px 0 0;font-size:12px;color:var(--sub);line-height:1.5;letter-spacing:-.2px}
-.ag-b-m{margin:6px 0 0;font-size:11px;font-weight:700;color:var(--sub);line-height:1.4;letter-spacing:-.1px;opacity:.9}
+.ag-b-m{margin:6px 0 0;font-size:11px;font-weight:700;color:var(--sub);line-height:1.4;letter-spacing:-.1px}
 .ag-b-btn{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.btn.sm{min-height:38px;padding:8px 12px;font-size:13px;border-radius:11px;gap:5px}
+.btn.sm{min-height:44px;padding:8px 12px;font-size:13px;border-radius:11px;gap:5px}
 .btn.sm svg{width:15px;height:15px}
 .btn[disabled]{opacity:.45;cursor:default}
 
@@ -160,7 +167,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 }
 @media (prefers-color-scheme: dark){.ag-hero{background:linear-gradient(180deg,#162925,#132220);border-color:#263B37}}
 .ag-hero-k{margin:0;font-size:11.5px;font-weight:800;color:var(--teal);letter-spacing:-.2px}
-.ag-hero b{display:block;font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:16.5px;line-height:1.35;letter-spacing:-.35px;margin:3px 0 0}
+.ag-hero b{display:block;font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:16.5px;line-height:1.35;letter-spacing:-.35px;margin:3px 0 0}
 .ag-hero p{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.5;letter-spacing:-.2px}
 .ag-sec{margin-top:14px}
 .ag-sec>h4{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--teal-2);letter-spacing:-.2px}
@@ -204,10 +211,10 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 }
 .ph-sq svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
 .ph-txt{min-width:0;flex:1 1 auto}
-.ph h2{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(18px,4.8vw,22px);margin:0;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph h2{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:clamp(18px,4.8vw,22px);margin:0;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph p{margin:1px 0 0;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{
-  width:42px;height:42px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);
+  width:44px;height:44px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);
   background:var(--card);display:grid;place-items:center;cursor:pointer;
   box-shadow:0 6px 14px -12px rgba(0,0,0,.5);
 }
@@ -219,11 +226,11 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
   padding:15px 15px 14px;margin:0 0 11px;
 }
 .card h3{
-  font-family:Jua,sans-serif;font-weight:400;font-size:16.5px;margin:0 0 9px;
+  font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:16.5px;margin:0 0 9px;
   display:flex;align-items:center;gap:8px;letter-spacing:-.3px;
 }
 .card h3 .k{
-  font-family:Pretendard,sans-serif;font-size:11px;font-weight:800;color:var(--teal);
+  font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:11px;font-weight:800;color:var(--teal);
   background:var(--soft);border-radius:7px;padding:3px 7px;letter-spacing:0;
 }
 .card p{margin:0;font-size:14.5px;color:#31433E}
@@ -295,7 +302,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 /* ---------- 자가진단 2편 (p2) ---------- */
 .sc-start{padding:14px 15px 13px}
 .sc-start-h{display:flex;gap:10px;align-items:flex-start}
-.sc-start-h b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;letter-spacing:-.3px;line-height:1.3}
+.sc-start-h b{display:block;font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:17px;letter-spacing:-.3px;line-height:1.3}
 .sc-start-h p{margin:3px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
 .sc-meter{height:8px;border-radius:999px;background:var(--soft);margin:12px 0 7px;overflow:hidden}
 .sc-meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#17B8A4,#0F766E);transition:width .3s ease}
@@ -331,7 +338,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 .sc-qn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--teal);margin-top:3px;min-width:11px}
 .sc-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
 .sc-opt{
-  min-height:42px;padding:8px 4px;border-radius:11px;border:1px solid var(--line);
+  min-height:44px;padding:8px 4px;border-radius:11px;border:1px solid var(--line);
   background:var(--bg2);color:var(--sub);font-size:13px;font-weight:700;letter-spacing:-.3px;
   cursor:pointer;transition:border-color .12s ease,background-color .12s ease,color .12s ease;
 }
@@ -369,7 +376,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 .sc-gnum{
   position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:center;gap:2px;
 }
-.sc-gnum b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(36px,10.4vw,44px);line-height:1;letter-spacing:-1.5px}
+.sc-gnum b{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:clamp(36px,10.4vw,44px);line-height:1;letter-spacing:-1.5px}
 .sc-gnum span{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:2px}
 .sc-hero-s{margin:9px 0 0;font-size:13px;font-weight:700;color:var(--teal-2);line-height:1.5;letter-spacing:-.2px}
 .sc-hero-demo{
@@ -402,7 +409,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 .sc-todos{margin-top:1px}
 .sc-todo{
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;
-  width:100%;padding:9px 0;text-align:left;cursor:pointer;
+  width:100%;min-height:44px;padding:9px 0;text-align:left;cursor:pointer;
 }
 .sc-todo + .sc-todo{border-top:1px solid var(--line)}
 .sc-todo:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
@@ -446,7 +453,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
   font-size:13.5px;line-height:1.62;
 }
 .paper .ph-top{border-bottom:2px solid #0F766E;padding-bottom:10px;margin-bottom:14px}
-.paper h3{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:0 0 3px;color:#0B3F3A;letter-spacing:-.5px}
+.paper h3{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:20px;margin:0 0 3px;color:#0B3F3A;letter-spacing:-.5px}
 .paper .sub{font-size:11.5px;color:#5B6E69;margin:0}
 .paper h4{font-size:13.5px;margin:14px 0 6px;color:#0F766E;letter-spacing:-.3px}
 .paper ul{margin:0;padding-left:16px}
@@ -473,7 +480,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<noscript><p style="padding:16px">이 화면은 자바스크립트를 켜야 열립니다. 상담은 근로복지공단 1588-0075로 하세요.</p></noscript>
+<noscript><p style="padding:16px">이 화면은 자바스크립트를 켜야 열립니다. 상담은 근로복지공단 <span class="nw">1588-0075</span>로 하세요.</p></noscript>
 <main class="wrap" id="main">
 
   <!-- ============ HOME ============ -->
@@ -489,15 +496,15 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
       <div class="grid" id="grid"></div>
     </div>
     <div class="ticker">
-      <div class="tk">
-        <small>2027. 1. 1. 소득기반 전환까지</small>
-        <b id="ddnum">—</b>
-      </div>
+      <button type="button" class="tk" data-go="p1" aria-label="2027 소득기반 전환 안내 보기">
+        <span class="tk-t"><small>2027. 1. 1. 소득기반 전환까지</small>
+        <b id="ddnum">—</b></span><span class="tk-go" aria-hidden="true">›</span>
+      </button>
       <div class="tk-sep"></div>
-      <div class="tk">
-        <small>시행예정(공포 전) 세부기준</small>
-        <b>8건</b>
-      </div>
+      <button type="button" class="tk" data-go="p1" data-open="crit" aria-label="시행예정(공포 전) 세부기준 8건 목록 보기">
+        <span class="tk-t"><small>시행예정(공포 전) 세부기준</small>
+        <b>8건</b></span><span class="tk-go" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="ag-banner" id="agBanner">
       <div class="ag-b-top">
@@ -687,7 +694,14 @@ function show(k, opt) {
 }
 document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-go]");
-  if (go) { show(go.dataset.go); return; }
+  if (go) {
+    show(go.dataset.go);
+    if (go.dataset.open) {
+      const d = document.querySelector("#" + go.dataset.go + " details." + go.dataset.open);
+      if (d) { d.open = true; try { d.scrollIntoView({ block: "start" }); } catch (err) {} }
+    }
+    return;
+  }
   if (e.target.closest("[data-back]")) { show("home", { from: current }); return; }
   /* prompt: 링크는 대화형 앱 안에서 시트로 열립니다. 앱 밖에서는 요청 문구를 그대로 보여 줍니다. */
   const pr = e.target.closest('a[href^="prompt:"]');
@@ -1010,11 +1024,11 @@ ${BACK(TILES[7])}
   <h4>4. 신고 · 상담 창구</h4>
   <table>
     <tr><th>하고 싶은 일</th><th>연결 곳</th></tr>
-    <tr><td>임금체불 진정, 근로계약·해고 상담, 직장 내 괴롭힘 신고</td><td>고용노동부 1350 · 관할 지방노동관서</td></tr>
-    <tr><td>고용·산재보험 가입 확인, 보험료·급여 조회</td><td>근로복지공단 1588-0075 · 토탈서비스</td></tr>
-    <tr><td>퇴직연금·푸른씨앗 적립금 확인</td><td>근로복지공단 1661-0075</td></tr>
-    <tr><td>체불 임금 대지급금 신청</td><td>근로복지공단 관할 지사 · 1588-0075</td></tr>
-    <tr><td>직장 내 성희롱 상담</td><td>고용노동부 1350 · 한국여성인권진흥원</td></tr>
+    <tr><td>임금체불 진정, 근로계약·해고 상담, 직장 내 괴롭힘 신고</td><td>고용노동부 <span class="nw">1350</span> · 관할 지방노동관서</td></tr>
+    <tr><td>고용·산재보험 가입 확인, 보험료·급여 조회</td><td>근로복지공단 <span class="nw">1588-0075</span> · 토탈서비스</td></tr>
+    <tr><td>퇴직연금·푸른씨앗 적립금 확인</td><td>근로복지공단 <span class="nw">1661-0075</span></td></tr>
+    <tr><td>체불 임금 대지급금 신청</td><td>근로복지공단 관할 지사 · <span class="nw">1588-0075</span></td></tr>
+    <tr><td>직장 내 성희롱 상담</td><td>고용노동부 <span class="nw">1350</span> · 한국여성인권진흥원</td></tr>
   </table>
 
   <h4>5. 2027년부터 달라지는 것</h4>
