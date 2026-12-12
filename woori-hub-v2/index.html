@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우리 사업장 톺아보기 · 개선본</title>
-<meta name="description" content="2027 소득기반 전환, 푸른씨앗·두루누리, 고용복지+센터와 지원사업을 한 화면에서 찾는 사업장 안내 화면입니다. 개인이 만든 안내 자료이며 근로복지공단 공식 서비스가 아닙니다.">
+<meta name="description" content="2027 소득기반 전환, 푸른씨앗·두루누리, 공단·정부 창구와 지원사업을 한 화면에서 보는 사업장 안내 화면입니다. 개인이 만든 안내 자료이며 근로복지공단 공식 서비스가 아닙니다.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0F766E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -92,29 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
   .grid{gap:24px 26px;margin:22px auto 0;max-width:620px;grid-template-columns:repeat(4,minmax(0,112px));justify-content:center}
   .lb{font-size:14px}
   .sq{max-width:110px}
-  .regionbar{max-width:620px;margin-left:auto;margin-right:auto}
 }
-.regionbar{
-  display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;
-  padding:10px 12px;border-radius:15px;background:var(--tint);
-  border:1px solid var(--line);cursor:pointer;text-align:left;
-}
-.regionbar:active{transform:scale(.99)}
-.rb-pin{
-  width:34px;height:34px;flex:0 0 auto;border-radius:11px;background:var(--card);
-  display:grid;place-items:center;
-}
-.rb-pin svg{width:19px;height:19px;fill:none;stroke:var(--teal);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.rb-t{min-width:0;flex:1 1 auto;display:block}
-.rb-t small{display:block;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:-.2px}
-.rb-t b{display:block;font-size:14.5px;letter-spacing:-.4px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rb-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--teal)}
-.mini{
-  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;
-  border:1px solid var(--line);background:var(--bg2);font-size:12.5px;font-weight:700;
-  color:var(--teal);cursor:pointer;
-}
-.mini:active{transform:scale(.97)}
 .ticker{
   display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:13px 16px;
   background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -214,23 +192,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 .fine{font-size:12px;color:var(--sub);line-height:1.55;margin:10px 2px 0}
 
 /* ---------- controls ---------- */
-.field{display:block;margin:0 0 9px}
-.field>span{display:block;font-size:12px;font-weight:800;color:var(--sub);margin:0 0 5px;letter-spacing:-.2px}
-select,input[type=search]{
-  width:100%;height:48px;border-radius:14px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font:inherit;font-size:15.5px;font-weight:600;
-  padding:0 14px;letter-spacing:-.3px;
-}
-select{
-  appearance:none;-webkit-appearance:none;padding-right:40px;
-  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6E69' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 13px center;background-size:18px;
-}
-input[type=search]{font-weight:500;background:#fff}
-@media (prefers-color-scheme: dark){input[type=search]{background:var(--card)}}
-select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.tworow{display:grid;grid-template-columns:1fr;gap:9px}
-@media (min-width:540px){.tworow{grid-template-columns:1fr 1fr}}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;padding:10px 14px;border-radius:13px;border:1px solid var(--line);
@@ -242,59 +203,6 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
 .btn.pri svg{stroke:#fff}
 .btn:active{transform:scale(.985)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.count{font-size:12.5px;color:var(--sub);margin:12px 2px 8px;font-weight:700}
-.count em{font-style:normal;color:var(--teal)}
-
-/* ---------- center cards ---------- */
-.cc{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:13px 14px;margin:0 0 9px;
-}
-.cc-h{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
-.cc-h b{font-size:15.5px;letter-spacing:-.4px;line-height:1.35}
-.dot{
-  flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;
-  background:var(--soft);color:var(--teal);white-space:nowrap;letter-spacing:-.2px;
-}
-.dot.warn{background:#FBE3C4;color:#7A4304}
-@media (prefers-color-scheme: dark){.dot.warn{background:#4A3617;color:#F5CE96}}
-.cc-m{font-size:12.5px;color:var(--sub);margin:5px 0 0;line-height:1.45}
-.cc-m b{color:var(--ink);font-weight:700}
-.cc-b{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.cc-b .btn{min-height:38px;padding:7px 12px;font-size:13.5px}
-
-/* ---------- service cards ---------- */
-.sv{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:12px 13px;margin:0 0 8px;
-}
-.sv-t{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
-.sv-t b{font-size:14.5px;line-height:1.4;letter-spacing:-.4px}
-.sv p{margin:4px 0 0;font-size:13px;color:#40534E;line-height:1.5}
-@media (prefers-color-scheme: dark){.sv p{color:#B9CCC7}}
-.sv-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
-.sv-f .who{font-size:11.5px;color:var(--sub);min-width:88px;flex:1 1 90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sv-a{display:flex;align-items:center;gap:10px;flex:0 0 auto;white-space:nowrap}
-.sv-f a{font-size:12.5px;font-weight:800;color:var(--teal);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
-.chip{
-  flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;
-  background:#EDF1F2;color:#4C5E59;white-space:nowrap;letter-spacing:-.2px;
-}
-.chip.p{background:#E7F3F1;color:#0B5F58}
-.chip.c{background:#FBEDE4;color:#8A4B2A}
-@media (prefers-color-scheme: dark){
-  .chip{background:#263231;color:#B2C4BF}
-  .chip.p{background:#1C2F2C;color:#7ADFD0}
-  .chip.c{background:#3A2A20;color:#E4B492}
-}
-@media (min-width:720px){
-  #clist,#slist{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-  #clist .cc,#slist .sv{margin:0}
-}
-.empty{
-  text-align:center;padding:26px 14px;border-radius:16px;border:1px dashed var(--line);
-  font-size:13.5px;color:var(--sub);line-height:1.6;
-}
 
 /* ---------- 자가진단 2편 (p2) ---------- */
 .sc-start{padding:14px 15px 13px}
@@ -463,7 +371,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
 /* ---------- 접근성·인쇄 보강 ---------- */
 .skip{position:absolute;left:-999px;top:0;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:0 0 10px 0;z-index:10}
 .skip:focus{left:0}
-.btn:focus-visible,.lnk:focus-visible,.act:focus-visible,.mini:focus-visible,.back:focus-visible,.regionbar:focus-visible,.sv-f a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn:focus-visible,.lnk:focus-visible,.act:focus-visible,.back:focus-visible,.ph-sq:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .ph h2:focus{outline:none}
 .privacy{margin:8px 4px 0;font-size:12px;color:var(--sub);line-height:1.6}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -491,11 +399,6 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
         </div>
       </div>
       <div class="grid" id="grid"></div>
-      <button type="button" class="regionbar" id="pickregion">
-        <span class="rb-pin"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span class="rb-t"><small>내 지역</small><b id="myregion">아직 고르지 않음</b></span>
-        <span class="rb-go">고르기 ›</span>
-      </button>
     </div>
     <div class="ticker">
       <div class="tk">
@@ -509,7 +412,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
       </div>
     </div>
     <p class="basis" id="basisline"></p>
-    <p class="privacy">개인이 만든 안내 화면이며 근로복지공단 공식 서비스가 아닙니다. 노무·법률 자문이 아니므로 개별 사안은 공단·고용노동부 창구에서 확인하세요.<br>고른 지역만 이 기기에 저장하고 어디로도 보내지 않습니다. 위치는 가까운 센터를 계산할 때만 쓰고 저장하지 않습니다.</p>
+    <p class="privacy">개인이 만든 안내 화면이며 근로복지공단 공식 서비스가 아닙니다. 노무·법률 자문이 아니므로 개별 사안은 공단(1588-0075)·고용노동부(1350) 창구에서 확인하세요.</p>
   </section>
 
   <!-- ============ P1 ============ -->
@@ -523,58 +426,99 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
   <!-- ============ P5 ============ -->
   <section class="view" id="p5"></section>
 
-  <!-- ============ P6 고용복지+센터 ============ -->
+  <!-- ============ P6 공단·정부 공식 창구 ============ -->
   <section class="view" id="p6">
     <div class="ph">
       <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="ph-sq" style="--a:#FBC22E;--b:#EDA21A"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-      <div class="ph-txt"><h2 tabindex="-1">고용복지+센터 찾기</h2><p>전국 134곳 · 관할·전화·누리집</p></div>
+      <div class="ph-txt"><h2 tabindex="-1">공단·정부 공식 창구</h2><p>전화 한 통, 누리집 한 번</p></div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
+      <div><b>가까운 창구를 직접 찾습니다</b>아래 전화·누리집에서 사업장과 가까운 지사·센터를 찾을 수 있습니다. 상담 전에 사업장 주소와 사업자등록번호를 준비하면 빠릅니다.</div></div>
+
+    <div class="card">
+      <h3><span class="k">전화</span> 바로 거는 상담</h3>
+      <div class="acts">
+        <a class="act" href="tel:15880075"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.4 3.8h3l1.6 4-2 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2z"/></svg></span>
+          <span><b>1588-0075</b><small>근로복지공단 고객센터 · 고용·산재보험</small></span><span class="go">›</span></a>
+        <a class="act" href="tel:1350"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 13.6h2.6v5.2H6a1.6 1.6 0 0 1-1.5-1.6z"/><path d="M19.5 13.6h-2.6v5.2H18a1.6 1.6 0 0 0 1.5-1.6z"/><path d="M16.9 18.8v.7a2 2 0 0 1-2 2h-2.2"/></svg></span>
+          <span><b>1350</b><small>고용노동부 고객상담센터 · 노동상담·신고</small></span><span class="go">›</span></a>
+      </div>
     </div>
 
     <div class="card">
-      <div class="tworow">
-        <label class="field"><span>시·도</span><select id="csido"></select></label>
-        <label class="field"><span>시·군·구</span><select id="csg"></select></label>
+      <h3><span class="k">누리집</span> 가까운 지사·센터 찾기</h3>
+      <div class="acts">
+        <a class="act" href="https://www.work24.go.kr"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>고용24</b><small>고용센터·고용복지+센터 찾기</small></span><span class="go">›</span></a>
+        <a class="act" href="https://www.comwel.or.kr"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span>
+          <span><b>근로복지공단</b><small>지사·고객센터 안내</small></span><span class="go">›</span></a>
+        <a class="act" href="https://www.4insure.or.kr"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M12 9v5.2M9.4 11.6h5.2"/></svg></span>
+          <span><b>4대사회보험 정보연계센터</b><small>가입·보험료 조회</small></span><span class="go">›</span></a>
       </div>
-      <div class="row">
-        <button type="button" class="btn" id="geoBtn"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>내 위치에서 가까운 곳</button>
-        <button type="button" class="btn" id="clearRegion">저장한 지역 지우기</button>
-      </div>
-      <p class="fine" id="geoMsg" role="status">위치를 쓰려면 위 버튼을 누르세요. 누르지 않아도 시·도로 찾을 수 있습니다.</p>
     </div>
 
-    <div id="cnear"></div>
-    <p class="count" id="ccount" role="status"></p>
-    <div id="clist"></div>
-    <div style="text-align:center;margin:2px 0 6px"><button type="button" class="btn" id="cmore" hidden>더 보기</button></div>
-    <p class="fine">원자료에 도로명주소가 있는 곳은 카드에 함께 적었고, 나머지는 지도(좌표)로 위치를 확인할 수 있습니다. 누리집 주소는 2026. 12. 3. 자동 점검에서 모두 열린 것을 확인했습니다. 남의 사이트로 넘어가거나 오류 화면이 뜨는 주소는 목록에서 뺐습니다. 주소가 바뀌는 곳이 있어 방문 전에 전화로 확인하세요.</p>
-    <p class="fine" id="ccredit"></p>
+    <p class="fine">전화번호·주소는 2026. 12. 기준 공단·정부 안내에서 확인해 적었습니다. 기관 이전·통합으로 창구가 바뀔 수 있으니 방문 전에 전화로 확인하세요.</p>
   </section>
 
-  <!-- ============ P7 지원사업 ============ -->
+  <!-- ============ P7 공단·정부 지원사업 ============ -->
   <section class="view" id="p7">
     <div class="ph">
       <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="ph-sq" style="--a:#4FBBF6;--b:#2B95DD"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16.5" cy="16" r="3"/><path d="M19 18.4L21 20.6"/></svg></div>
-      <div class="ph-txt"><h2 tabindex="-1">공단·지역 지원사업</h2><p id="p7sub">근로자·소상공인·일자리</p></div>
+      <div class="ph-txt"><h2 tabindex="-1">공단·정부 지원사업</h2><p>두루누리 · 푸른씨앗 · 기업지원금</p></div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24"><path d="M12 4.2l8.4 15H3.6z"/><path d="M12 9.6v4.2M12 17.1v.1"/></svg>
+      <div><b>신청 전에 요건을 확인하세요</b>지원 대상·금액·기간은 해마다 바뀝니다. 아래 원문에서 올해 기준을 확인하고 신청하세요.</div></div>
+
+    <div class="card">
+      <h3><span class="k">두루누리</span> 사회보험료 지원</h3>
+      <ul class="bul">
+        <li>근로자 <b>10명 미만</b> 사업장이 대상이고, 고용보험·국민연금 보험료의 <b>80%</b>를 지원합니다(2026년 기준).</li>
+        <li>월평균보수·신규 가입 요건이 있어 신청 전에 대상 여부를 확인해야 합니다. 산재보험·건강보험은 지원 대상이 아닙니다.</li>
+        <li>지원은 신청한 달부터 적용되는 것이 보통이라, 대상이면 미루지 말고 신청하는 편이 좋습니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px"><a class="lnk span2" href="https://www.4insure.or.kr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg>4대사회보험 정보연계센터에서 확인·신청</a></div>
     </div>
 
     <div class="card">
-      <label class="field"><span>검색</span><input type="search" id="sq" placeholder="예: 소상공인, 고용보험료, 직업훈련" autocomplete="off"></label>
-      <label class="field"><span>지역</span><select id="ssido"></select></label>
-      <div class="row">
-        <button type="button" class="mini" data-quick="comwel">근로복지공단 사업</button>
-        <button type="button" class="mini" data-quick="nation">전국 사업</button>
-        <button type="button" class="mini" data-quick="mine">내 지역</button>
-        <button type="button" class="mini" data-quick="reset">초기화</button>
+      <h3><span class="k">푸른씨앗</span> 중소기업퇴직연금기금</h3>
+      <ul class="bul">
+        <li>상시 <b>50인 미만</b> 사업장이 가입할 수 있는 공적 기금형 퇴직연금입니다. 2027. 1. 1.부터 100인 미만까지 넓어집니다.</li>
+        <li>가입신청일 기준 <b>30인 이하</b>이면서 전년도 고용보험 월평균보수 281만 원 미만인 사업장은 사업주 부담금의 <b>10%</b>를 지원받습니다(2026년 고시 기준).</li>
+      </ul>
+      <div class="links" style="margin-top:10px">
+        <a class="lnk span2" href="https://pension.comwel.or.kr/fund"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13.4c0-3.2 2.6-5.4 6.4-5.4 0 3.8-2.6 5.4-6.4 5.4z"/><path d="M12 13.4c0-3.2-2.6-5.4-6.4-5.4 0 3.8 2.6 5.4 6.4 5.4z"/></svg>푸른씨앗 누리집(가입 신청)</a>
+        <a class="lnk" href="tel:16610075"><svg viewBox="0 0 24 24"><path d="M6.4 3.8h3l1.6 4-2 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2z"/></svg>1661-0075</a>
       </div>
     </div>
 
-    <p class="count" id="scount" role="status"></p>
-    <div id="slist"></div>
-    <div style="text-align:center;margin:4px 0 6px"><button type="button" class="btn" id="smore" hidden>더 보기</button></div>
-    <p class="fine">사업 내용은 2026. 12. 3. 정리본입니다. 요건·기간·금액은 바뀔 수 있으니 신청 전에 원문(정부24·복지로)에서 확인하세요. 근로복지공단 사업은 공단 상담 1588-0075로도 확인할 수 있습니다.</p>
-    <p class="fine" id="scredit"></p>
+    <div class="card">
+      <h3><span class="k">고용24</span> 기업지원금 통합 안내</h3>
+      <ul class="bul">
+        <li>고용장려금·채용지원금 등 기업 지원금을 한곳에서 찾아 신청할 수 있습니다.</li>
+        <li>사업장 정보로 받을 수 있는 지원금을 조회해 볼 수 있습니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px"><a class="lnk span2" href="https://www.work24.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>고용24에서 기업지원금 찾기</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">정부24</span> 보조금·복지·기업 공고</h3>
+      <ul class="bul">
+        <li><b>보조금24</b>에서 사업장·개인에게 해당하는 정부 혜택을 한 번에 조회합니다.</li>
+        <li><b>복지로</b>에서 복지서비스를 찾고 신청합니다.</li>
+        <li><b>기업마당</b>에서 중소기업 지원사업 공고를 확인합니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px">
+        <a class="lnk" href="https://plus.gov.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>보조금24</a>
+        <a class="lnk" href="https://www.bokjiro.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>복지로</a>
+        <a class="lnk" href="https://www.bizinfo.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>기업마당</a>
+      </div>
+    </div>
+
+    <p class="fine">지원 금액·요건·기간은 매년 바뀝니다. 신청 전에 4대사회보험 정보연계센터·푸른씨앗·고용24·정부24·복지로·기업마당의 원문을 확인하세요. 2026. 12. 기준.</p>
   </section>
 
   <!-- ============ P8 안내문 ============ -->
@@ -583,7 +527,7 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
 </main>
 
 <script>
-const DATA = {"asof":"2026-12-03","src":"korea-public-office-sites, 하온랩(free0z), CC BY 4.0","sido":["서울특별시","부산광역시","대구광역시","인천광역시","전남광주통합특별시","대전광역시","울산광역시","세종특별자치시","경기도","강원특별자치도","충청북도","충청남도","전북특별자치도","경상북도","경상남도","제주특별자치도"],"centers":[{"n":"강북성북고용복지+센터","s":"서울특별시","g":["강북구","성북구"],"p":"02-3406-0900","u":"https://www.work.go.kr/gangbukseongbuk","a":"","lat":37.6211,"lng":127.0287,"sc":"official","st":"200"},{"n":"서울강남고용복지+센터","s":"서울특별시","g":["강남구"],"p":"02-3468-4794","u":"https://www.work.go.kr/seoulgangnam","a":"","lat":37.5046,"lng":127.0507,"sc":"official","st":"200"},{"n":"서울강서고용복지+센터","s":"서울특별시","g":["강서구"],"p":"02-2063-6700","u":"https://www.work.go.kr/seoulgangseo/main.do","a":"","lat":37.5628,"lng":126.8526,"sc":"official","st":"200"},{"n":"서울고용복지+센터","s":"서울특별시","g":["동대문구","종로구","중구"],"p":"02-2004-7301","u":"https://www.work.go.kr/seoul","a":"","lat":37.5672,"lng":126.9871,"sc":"official","st":"200"},{"n":"서울관악고용복지+센터","s":"서울특별시","g":["관악구","구로구","금천구","동작구"],"p":"02-3282-9200","u":"https://www.work.go.kr/seoulgwanak","a":"","lat":37.4855,"lng":126.8982,"sc":"official","st":"200"},{"n":"서울남부고용복지+센터","s":"서울특별시","g":["양천구","영등포구"],"p":"02-2639-2300","u":"https://www.work.go.kr/seoulnambu","a":"","lat":37.5248,"lng":126.891,"sc":"official","st":"200"},{"n":"서울동부고용복지+센터","s":"서울특별시","g":["강동구","송파구"],"p":"02-2142-8924","u":"https://www.work.go.kr/seouldongbu","a":"","lat":37.4951,"lng":127.1224,"sc":"official","st":"200"},{"n":"서울북부고용복지+센터","s":"서울특별시","g":["노원구","도봉구","중랑구"],"p":"02-2171-1700","u":"https://www.work.go.kr/seoulbukbu","a":"","lat":37.6534,"lng":127.0582,"sc":"official","st":"200"},{"n":"서울서부고용복지+센터","s":"서울특별시","g":["마포구","서대문구","용산구","은평구"],"p":"02-2077-6000","u":"https://www.work.go.kr/seoulseobu","a":"","lat":37.5423,"lng":126.9478,"sc":"official","st":"200"},{"n":"서초고용복지+센터","s":"서울특별시","g":["서초구"],"p":"02-580-4900","u":"https://www.work.go.kr/seoulseocho","a":"","lat":37.4842,"lng":127.0108,"sc":"official","st":"200"},{"n":"성동광진고용복지+센터","s":"서울특별시","g":["성동구","광진구"],"p":"02-2047-9900","u":"https://www.work.go.kr/seongdonggwangjin/main.do","a":"","lat":37.5415,"lng":127.0575,"sc":"official","st":"200"},{"n":"부산고용복지+센터","s":"부산광역시","g":["남구","동구","부산진구","서구","연제구","영도구","중구"],"p":"051-860-1919","u":"https://www.work.go.kr/busan","a":"","lat":35.178,"lng":129.0746,"sc":"official","st":"200"},{"n":"부산동부고용복지+센터","s":"부산광역시","g":["금정구","기장군","동래구","수영구","해운대구"],"p":"051-760-7100","u":"https://www.work.go.kr/busandongbu","a":"","lat":35.166,"lng":129.1152,"sc":"official","st":"200"},{"n":"부산북부고용복지+센터","s":"부산광역시","g":["강서구","북구","사상구"],"p":"051-330-9900","u":"https://www.work.go.kr/busanbukbu","a":"","lat":35.2356,"lng":129.0094,"sc":"official","st":"200"},{"n":"부산사하고용복지+센터","s":"부산광역시","g":["사하구"],"p":"051-520-4900","u":"https://www.work.go.kr/busansaha","a":"","lat":35.1058,"lng":128.9647,"sc":"official","st":"200"},{"n":"대구강북고용복지+센터","s":"대구광역시","g":["군위군","북구"],"p":"053-606-8000","u":"https://www.work.go.kr/daegugangbuk","a":"","lat":35.924,"lng":128.5473,"sc":"official","st":"200"},{"n":"대구고용복지+센터","s":"대구광역시","g":["수성구","중구"],"p":"053-667-6000","u":"https://www.work.go.kr/daegu","a":"","lat":35.8653,"lng":128.6274,"sc":"official","st":"200"},{"n":"대구달성고용복지+센터","s":"대구광역시","g":["고령군","달성군"],"p":"053-605-9510","u":"https://www.work.go.kr/daegudalseong/main.do","a":"","lat":35.7297,"lng":128.454,"sc":"official","st":"200"},{"n":"대구동부고용복지+센터","s":"대구광역시","g":["동구"],"p":"053-667-6900","u":"https://www.work.go.kr/daegudongbu/main.do","a":"","lat":35.8814,"lng":128.6168,"sc":"official","st":"200"},{"n":"대구서부고용복지+센터","s":"대구광역시","g":["남구","달서구","서구"],"p":"053-605-6500","u":"https://www.work.go.kr/daeguseobu","a":"","lat":35.8588,"lng":128.5567,"sc":"official","st":"200"},{"n":"강화고용복지센터","s":"인천광역시","g":["강화군"],"p":"032-540-7990","u":"https://www.work.go.kr/ganghwa/main.do","a":"","lat":37.7454,"lng":126.4868,"sc":"official","st":"200"},{"n":"인천고용복지+센터","s":"인천광역시","g":["영종구ㆍ제물포구ㆍ미추홀구ㆍ연수구ㆍ남동구 및 옹진군"],"p":"032-460-4701","u":"https://www.work.go.kr/incheon/main.do","a":"","lat":37.4508,"lng":126.6995,"sc":"official","st":"200"},{"n":"인천북부고용복지+센터","s":"인천광역시","g":["계양구","부평구"],"p":"032-540-5641","u":"https://www.work.go.kr/incheonbukbu","a":"","lat":37.5395,"lng":126.735,"sc":"official","st":"200"},{"n":"인천서부고용복지+센터","s":"인천광역시","g":["서해구·검단구․강화군"],"p":"032-540-2001","u":"https://www.work.go.kr/incheonseobu/main.do","a":"","lat":37.5951,"lng":126.7165,"sc":"official","st":"200"},{"n":"광양고용복지+센터","s":"전남광주통합특별시","g":["광양시"],"p":"061-798-1900","u":"https://www.work.go.kr/gwangyang/main.do","a":"","lat":34.9465,"lng":127.7031,"sc":"official","st":"200"},{"n":"광주고용복지+센터","s":"전남광주통합특별시","g":["동구ㆍ서구ㆍ남구ㆍ북구","전라남도 나주시ㆍ화순군ㆍ곡성군ㆍ구례군ㆍ담양군ㆍ장성군"],"p":"062-609-8500","u":"https://www.work.go.kr/gwangju","a":"","lat":35.1554,"lng":126.9082,"sc":"official","st":"200"},{"n":"광주광산고용복지+센터","s":"전남광주통합특별시","g":["광산구","전라남도 영광군ㆍ함평군"],"p":"062-960-3200","u":"https://www.work.go.kr/gwangjugwangsan/main.do","a":"","lat":35.1797,"lng":126.8104,"sc":"official","st":"200"},{"n":"나주고용복지센터","s":"전남광주통합특별시","g":["나주시"],"p":"061-280-0184~7","u":"https://www.work.go.kr/naju/main.do","a":"","lat":34.9964,"lng":126.7098,"sc":"official","st":"200"},{"n":"목포고용복지+센터","s":"전남광주통합특별시","g":["목포시ㆍ신안군ㆍ진도군ㆍ무안군ㆍ영암군"],"p":"061-280-0500","u":"https://www.work.go.kr/mokpo","a":"","lat":34.7976,"lng":126.4281,"sc":"official","st":"200"},{"n":"무안고용복지센터","s":"전남광주통합특별시","g":["무안군"],"p":"061-280-0161","u":"https://www.work.go.kr/muan/main.do","a":"","lat":34.9898,"lng":126.4768,"sc":"official","st":"200"},{"n":"순천고용복지+센터","s":"전남광주통합특별시","g":["순천시ㆍ보성군ㆍ고흥군"],"p":"061-720-9114","u":"https://www.work.go.kr/suncheon","a":"","lat":34.952,"lng":127.5159,"sc":"official","st":"200"},{"n":"여수고용복지+센터","s":"전남광주통합특별시","g":["여수시"],"p":"061-650-0155","u":"https://www.work.go.kr/yeosu","a":"","lat":34.7521,"lng":127.6742,"sc":"official","st":"200"},{"n":"영광고용복지센터","s":"전남광주통합특별시","g":["영광군"],"p":"061-280-0158","u":"https://www.work.go.kr/yeonggwang/main.do","a":"","lat":35.2779,"lng":126.5118,"sc":"official","st":"200"},{"n":"영암고용복지센터","s":"전남광주통합특별시","g":["영암군"],"p":"061-280-0190","u":"https://www.work.go.kr/yeongam/main.do","a":"","lat":34.7965,"lng":126.6981,"sc":"official","st":"200"},{"n":"해남고용복지+센터","s":"전남광주통합특별시","g":["강진군ㆍ해남군ㆍ완도군ㆍ장흥군"],"p":"061-530-2900","u":"https://www.work.go.kr/haenam","a":"","lat":34.5709,"lng":126.6037,"sc":"official","st":"200"},{"n":"화순고용복지센터","s":"전남광주통합특별시","g":["화순군"],"p":"061-280-0155","u":"https://www.work.go.kr/hwasun/main.do","a":"","lat":35.0554,"lng":126.9887,"sc":"official","st":"200"},{"n":"대전고용복지+센터","s":"대전광역시","g":["대전광역시","충청남도 금산군"],"p":"042-480-6000","u":"https://www.work.go.kr/daejeon","a":"","lat":36.3464,"lng":127.3856,"sc":"official","st":"200"},{"n":"울산고용복지+센터","s":"울산광역시","g":["남구","울주군"],"p":"052-228-1919","u":"https://www.work.go.kr/ulsan","a":"","lat":35.5343,"lng":129.3413,"sc":"official","st":"200"},{"n":"울산동부고용복지+센터","s":"울산광역시","g":["동구","북구","중구"],"p":"052-259-3400","u":"https://www.work.go.kr/ulsandongbu/main.do","a":"","lat":35.4898,"lng":129.4311,"sc":"official","st":"200"},{"n":"세종고용복지+센터","s":"세종특별자치시","g":["세종특별자치시"],"p":"044-865-3219","u":"https://www.work.go.kr/sejong","a":"","lat":36.6015,"lng":127.3032,"sc":"official","st":"200"},{"n":"가평고용복지센터","s":"경기도","g":["가평군"],"p":"031-580-0901","u":"https://www.work.go.kr/gapyeong/main.do","a":"","lat":37.8344,"lng":127.5108,"sc":"official","st":"200"},{"n":"경기광주고용복지+센터","s":"경기도","g":["광주시","양평군"],"p":"031-799-2760","u":"https://www.work.go.kr/gyeongingwangju","a":"","lat":37.4122,"lng":127.2607,"sc":"official","st":"200"},{"n":"고양고용복지+센터","s":"경기도","g":["고양시 덕양구","고양시 일산동구","고양시 일산서구"],"p":"031-920-3937","u":"https://www.work.go.kr/goyang","a":"","lat":37.6642,"lng":126.7659,"sc":"official","st":"200"},{"n":"광명고용복지+센터","s":"경기도","g":["광명시"],"p":"02-2680-1500","u":"https://www.work.go.kr/gwangmyeong","a":"","lat":37.4784,"lng":126.8636,"sc":"official","st":"200"},{"n":"구리고용복지+센터","s":"경기도","g":["구리시"],"p":"031-560-5800","u":"https://www.work.go.kr/guri","a":"","lat":37.6051,"lng":127.1405,"sc":"official","st":"200"},{"n":"군포고용복지센터","s":"경기도","g":["군포시"],"p":"031-463-7610","u":"https://www.work.go.kr/gunpo/main.do","a":"","lat":37.3527,"lng":126.9458,"sc":"official","st":"200"},{"n":"김포고용복지+센터","s":"경기도","g":["김포시"],"p":"031-999-0900","u":"https://www.work.go.kr/gimpo","a":"","lat":37.6447,"lng":126.6671,"sc":"official","st":"200"},{"n":"남양주고용복지+센터","s":"경기도","g":["남양주시"],"p":"031-560-1919","u":"https://www.work.go.kr/namyangju","a":"","lat":37.6337,"lng":127.2078,"sc":"official","st":"200"},{"n":"동두천고용복지+센터","s":"경기도","g":["동두천시","연천군","철원군"],"p":"031-860-1700","u":"https://www.work.go.kr/dongducheon","a":"","lat":37.8988,"lng":127.0591,"sc":"official","st":"200"},{"n":"부천고용복지+센터","s":"경기도","g":["부천시"],"p":"032-320-8900","u":"https://www.work.go.kr/bucheon","a":"","lat":37.5031,"lng":126.7814,"sc":"official","st":"200"},{"n":"성남고용복지+센터","s":"경기도","g":["성남시 분당구","성남시 수정구","성남시 중원구"],"p":"031-739-3177","u":"https://www.work.go.kr/seongnam","a":"","lat":37.349,"lng":127.1095,"sc":"official","st":"200"},{"n":"수원고용복지+센터","s":"경기도","g":["경기도 수원시","화성시 동탄구·병점구(병점1∼2동·진안동·반월동)"],"p":"031-231-7864","u":"https://www.work.go.kr/suwon","a":"","lat":37.2777,"lng":127.0315,"sc":"official","st":"200"},{"n":"시흥고용복지+센터","s":"경기도","g":["시흥시"],"p":"031-496-1900","u":"https://www.work.go.kr/siheung","a":"","lat":37.3512,"lng":126.7429,"sc":"official","st":"200"},{"n":"안산고용복지+센터","s":"경기도","g":["안산시 단원구","안산시 상록구"],"p":"031-412-6600","u":"https://www.work.go.kr/ansan","a":"","lat":37.3186,"lng":126.8275,"sc":"official","st":"200"},{"n":"안성고용복지+센터","s":"경기도","g":["안성시"],"p":"031-686-1705","u":"https://www.work.go.kr/anseong","a":"","lat":37.0012,"lng":127.2678,"sc":"official","st":"200"},{"n":"안양고용복지+센터","s":"경기도","g":["군포시","안양시 동안구","안양시 만안구"],"p":"031-463-0700","u":"https://www.work.go.kr/anyang","a":"","lat":37.3988,"lng":126.9208,"sc":"official","st":"200"},{"n":"양주고용복지+센터","s":"경기도","g":["양주시"],"p":"031-849-2300","u":"https://www.work.go.kr/yangju","a":"","lat":37.7854,"lng":127.0449,"sc":"official","st":"200"},{"n":"양평고용복지센터","s":"경기도","g":["양평군"],"p":"031-740-6780","u":"https://www.work.go.kr/yangpyeong/main.do","a":"","lat":37.4946,"lng":127.5014,"sc":"official","st":"200"},{"n":"여주고용복지센터","s":"경기도","g":["여주시"],"p":"031-740-6790","u":"https://www.work.go.kr/yeoju/main.do","a":"","lat":37.2971,"lng":127.6359,"sc":"official","st":"200"},{"n":"오산고용복지+센터","s":"경기도","g":["오산시"],"p":"031-8024-9805","u":"https://www.work.go.kr/osan","a":"","lat":37.1589,"lng":127.0773,"sc":"official","st":"200"},{"n":"용인고용복지+센터","s":"경기도","g":["용인시 기흥구","용인시 수지구","용인시 처인구"],"p":"031-289-2210","u":"https://www.work.go.kr/yongin","a":"","lat":37.2711,"lng":127.1261,"sc":"official","st":"200"},{"n":"의왕고용복지+센터","s":"경기도","g":["과천시","의왕시"],"p":"031-463-7460","u":"https://www.work.go.kr/uiwang/main.do","a":"","lat":37.3962,"lng":126.9844,"sc":"official","st":"200"},{"n":"의정부고용복지+센터","s":"경기도","g":["의정부시","포천시"],"p":"031-828-0900","u":"https://www.work.go.kr/uijeongbu","a":"","lat":37.7387,"lng":127.0405,"sc":"official","st":"200"},{"n":"이천고용복지+센터","s":"경기도","g":["여주시","이천시"],"p":"031-644-3820","u":"https://www.work.go.kr/icheon","a":"","lat":37.2864,"lng":127.4496,"sc":"official","st":"200"},{"n":"파주고용복지+센터","s":"경기도","g":["파주시"],"p":"031-860-0401","u":"https://www.work.go.kr/paju","a":"","lat":37.7649,"lng":126.7747,"sc":"official","st":"200"},{"n":"평택고용복지+센터","s":"경기도","g":["평택시"],"p":"031-646-1205","u":"https://www.work.go.kr/pyeongtaek","a":"","lat":37.0532,"lng":127.0604,"sc":"official","st":"200"},{"n":"포천고용복지센터","s":"경기도","g":["포천시"],"p":"031-850-7690","u":"https://www.work.go.kr/pocheon/main.do","a":"","lat":37.8926,"lng":127.1998,"sc":"official","st":"200"},{"n":"하남고용복지+센터","s":"경기도","g":["하남시"],"p":"031-730-7000","u":"https://www.work.go.kr/hanam","a":"","lat":37.5547,"lng":127.1865,"sc":"official","st":"200"},{"n":"화성고용복지+센터","s":"경기도","g":["화성시(진안동·병점1·2동·반월동·동탄1~9동 제외)"],"p":"031-290-0800","u":"https://www.work.go.kr/hwaseong","a":"","lat":37.2169,"lng":126.9584,"sc":"official","st":"200"},{"n":"강릉고용복지+센터","s":"강원특별자치도","g":["강릉시","동해시"],"p":"033-610-1919","u":"https://www.work.go.kr/gangneung","a":"","lat":37.7572,"lng":128.89,"sc":"official","st":"200"},{"n":"동해고용복지센터","s":"강원특별자치도","g":["동해시"],"p":"033-539-1901","u":"https://www.work.go.kr/donghae/main.do","a":"","lat":37.4853,"lng":129.1111,"sc":"official","st":"200"},{"n":"삼척고용복지+센터","s":"강원특별자치도","g":["삼척시"],"p":"033-570-1900","u":"https://www.work.go.kr/samcheok","a":"","lat":37.4422,"lng":129.1682,"sc":"official","st":"200"},{"n":"속초고용복지+센터","s":"강원특별자치도","g":["고성군","속초시","양양군"],"p":"033-630-1919","u":"https://www.work.go.kr/sokcho","a":"","lat":38.1924,"lng":128.5792,"sc":"official","st":"200"},{"n":"영월고용복지+센터","s":"강원특별자치도","g":["영월군","정선군","평창군"],"p":"033-371-6260","u":"https://www.work.go.kr/yeongwol","a":"","lat":37.1842,"lng":128.4685,"sc":"official","st":"200"},{"n":"원주고용복지+센터","s":"강원특별자치도","g":["원주시","횡성군"],"p":"033-769-0900","u":"https://www.work.go.kr/wonju","a":"","lat":37.332,"lng":127.9486,"sc":"official","st":"200"},{"n":"춘천고용복지+센터","s":"강원특별자치도","g":["가평군","양구군","인제군","춘천시","홍천군","화천군"],"p":"033-250-1900","u":"https://www.work.go.kr/chuncheon","a":"","lat":37.8523,"lng":127.7452,"sc":"official","st":"200"},{"n":"태백고용복지+센터","s":"강원특별자치도","g":["태백시"],"p":"033-552-8605","u":"https://www.work.go.kr/taebaek","a":"","lat":37.1696,"lng":128.9916,"sc":"official","st":"200"},{"n":"홍천고용복지센터","s":"강원특별자치도","g":["홍천군"],"p":"033-439-1902","u":"https://www.work.go.kr/hongcheon/main.do","a":"","lat":37.6887,"lng":127.885,"sc":"official","st":"200"},{"n":"옥천고용복지+센터","s":"충청북도","g":["영동군","옥천군"],"p":"043-730-4100","u":"https://www.work.go.kr/okcheon","a":"","lat":36.3035,"lng":127.5695,"sc":"official","st":"200"},{"n":"음성고용복지+센터","s":"충청북도","g":["음성군"],"p":"043-880-8600","u":"https://www.work.go.kr/eumseong/main.do","a":"","lat":36.9913,"lng":127.5856,"sc":"official","st":"200"},{"n":"제천고용복지+센터","s":"충청북도","g":["단양군","제천시"],"p":"043-640-9310","u":"https://www.work.go.kr/jecheon","a":"","lat":37.1302,"lng":128.2069,"sc":"official","st":"200"},{"n":"진천고용복지센터","s":"충청북도","g":["진천군"],"p":"043-229-0790","u":"https://www.work.go.kr/jincheon/main.do","a":"","lat":36.9042,"lng":127.5346,"sc":"official","st":"200"},{"n":"청주고용복지+센터","s":"충청북도","g":["괴산군","보은군","증평군","진천군","청주시 상당구","청주시 서원구","청주시 청원구","청주시 흥덕구"],"p":"043-230-6700","u":"https://www.work.go.kr/cheongju","a":"","lat":36.6362,"lng":127.4593,"sc":"official","st":"200"},{"n":"충주고용복지+센터","s":"충청북도","g":["충주시"],"p":"043-850-4000","u":"https://www.work.go.kr/chungju","a":"","lat":36.974,"lng":127.9236,"sc":"official","st":"200"},{"n":"공주고용복지+센터","s":"충청남도","g":["공주시"],"p":"041-851-8501","u":"https://www.work.go.kr/gongju","a":"","lat":36.4717,"lng":127.1338,"sc":"official","st":"200"},{"n":"금산고용복지센터","s":"충청남도","g":["금산군"],"p":"041-731-8690","u":"https://www.work.go.kr/geumsan/main.do","a":"","lat":36.1023,"lng":127.4893,"sc":"official","st":"200"},{"n":"논산고용복지+센터","s":"충청남도","g":["계룡시","논산시"],"p":"041-731-8600","u":"https://www.work.go.kr/nonsan","a":"","lat":36.1856,"lng":127.0981,"sc":"official","st":"200"},{"n":"당진고용복지센터","s":"충청남도","g":["당진시"],"p":"041-620-7456","u":"https://www.work.go.kr/dangjin/main.do","a":"","lat":36.89,"lng":126.644,"sc":"official","st":"200"},{"n":"보령고용복지+센터","s":"충청남도","g":["보령시","부여군","서천군","청양군","홍성군"],"p":"041-930-6200","u":"https://www.work.go.kr/boryeong","a":"","lat":36.3427,"lng":126.5996,"sc":"official","st":"200"},{"n":"부여고용복지센터","s":"충청남도","g":["부여군"],"p":"041-930-6236","u":"https://www.work.go.kr/buyeo/main.do","a":"","lat":36.2775,"lng":126.9102,"sc":"official","st":"200"},{"n":"서산고용복지+센터","s":"충청남도","g":["서산시","태안군"],"p":"041-661-5600","u":"https://www.work.go.kr/seosan","a":"","lat":36.7719,"lng":126.4524,"sc":"official","st":"200"},{"n":"서천고용복지센터","s":"충청남도","g":["서천군"],"p":"041-930-6244","u":"https://www.work.go.kr/seocheon/main.do","a":"","lat":36.0755,"lng":126.6949,"sc":"official","st":"200"},{"n":"아산고용복지+센터","s":"충청남도","g":["아산시"],"p":"041-570-5500","u":"https://www.work.go.kr/asan","a":"","lat":36.7765,"lng":127.0548,"sc":"official","st":"200"},{"n":"예산고용복지센터","s":"충청남도","g":["예산군"],"p":"041-620-9511","u":"https://www.work.go.kr/yesan/main.do","a":"","lat":36.6798,"lng":126.8455,"sc":"official","st":"200"},{"n":"천안고용복지+센터","s":"충청남도","g":["당진시","예산군","천안시 동남구","천안시 서북구"],"p":"041-620-7400","u":"https://www.work.go.kr/cheonan","a":"","lat":36.8259,"lng":127.1413,"sc":"official","st":"200"},{"n":"태안고용복지센터","s":"충청남도","g":["태안군"],"p":"041-661-5691","u":"https://www.work.go.kr/taean/main.do","a":"","lat":36.7467,"lng":126.3065,"sc":"official","st":"200"},{"n":"홍성고용복지센터","s":"충청남도","g":["홍성군"],"p":"041-930-6200","u":"https://www.work.go.kr/hongseong/main.do","a":"","lat":36.5996,"lng":126.6489,"sc":"official","st":"200"},{"n":"고창고용복지센터","s":"전북특별자치도","g":["고창군"],"p":"063-580-0540","u":"https://www.work.go.kr/gochang/main.do","a":"","lat":35.4346,"lng":126.7118,"sc":"official","st":"200"},{"n":"군산고용복지+센터","s":"전북특별자치도","g":["군산시"],"p":"063-450-0600","u":"https://www.work.go.kr/gunsan","a":"","lat":35.9695,"lng":126.7382,"sc":"official","st":"200"},{"n":"김제고용복지+센터","s":"전북특별자치도","g":["김제시"],"p":"063-540-8400","u":"","a":"","lat":35.7987,"lng":126.8936,"sc":"none","st":""},{"n":"남원고용복지+센터","s":"전북특별자치도","g":["남원시","순창군"],"p":"063-630-3900","u":"https://www.work.go.kr/namwon","a":"","lat":35.4069,"lng":127.3823,"sc":"official","st":"200"},{"n":"부안고용복지+센터","s":"전북특별자치도","g":["고창군","부안군"],"p":"063-580-0501","u":"https://www.work.go.kr/buan","a":"","lat":35.7264,"lng":126.7368,"sc":"official","st":"200"},{"n":"익산고용복지+센터","s":"전북특별자치도","g":["익산시"],"p":"063-840-6500","u":"https://www.work.go.kr/iksan","a":"","lat":35.952,"lng":126.9536,"sc":"official","st":"200"},{"n":"전주고용복지+센터","s":"전북특별자치도","g":["무주군","완주군","임실군","장수군","전주시 덕진구","전주시 완산구","진안군"],"p":"063-270-9100","u":"https://www.work.go.kr/jeonju","a":"","lat":35.8311,"lng":127.1361,"sc":"official","st":"200"},{"n":"정읍고용복지+센터","s":"전북특별자치도","g":["정읍시"],"p":"063-530-7500","u":"https://www.work.go.kr/jeongeup","a":"","lat":35.5789,"lng":126.8576,"sc":"official","st":"200"},{"n":"경산고용복지+센터","s":"경상북도","g":["경산시","영천시","청도군"],"p":"053-667-6800","u":"https://www.work.go.kr/gyeongsan","a":"","lat":35.8312,"lng":128.7408,"sc":"official","st":"200"},{"n":"경주고용복지+센터","s":"경상북도","g":["경주시"],"p":"054-778-2500","u":"https://www.work.go.kr/gyeongju","a":"","lat":35.8559,"lng":129.2193,"sc":"official","st":"200"},{"n":"구미고용복지+센터","s":"경상북도","g":["구미시","칠곡군 석적읍 중리 구미국가산업단지"],"p":"054-440-3300","u":"https://www.work.go.kr/gumi","a":"","lat":36.12,"lng":128.346,"sc":"official","st":"200"},{"n":"김천고용복지+센터","s":"경상북도","g":["김천시"],"p":"054-429-8900","u":"https://www.work.go.kr/gimcheon","a":"","lat":36.1363,"lng":128.1163,"sc":"official","st":"200"},{"n":"문경고용복지+센터","s":"경상북도","g":["문경시","상주시"],"p":"054-559-8200","u":"https://www.work.go.kr/mungyeong","a":"","lat":36.5905,"lng":128.1826,"sc":"official","st":"200"},{"n":"상주고용복지센터","s":"경상북도","g":["상주시"],"p":"054-559-8280","u":"https://www.work.go.kr/sangju/main.do","a":"","lat":36.4125,"lng":128.1622,"sc":"official","st":"200"},{"n":"안동고용복지+센터","s":"경상북도","g":["안동시","영양군","예천군","의성군","청송군"],"p":"054-851-8061","u":"https://www.work.go.kr/andong","a":"","lat":36.571,"lng":128.7041,"sc":"official","st":"200"},{"n":"영주고용복지+센터","s":"경상북도","g":["봉화군","영주시"],"p":"054-639-1122","u":"https://www.work.go.kr/yeongju","a":"","lat":36.8199,"lng":128.6288,"sc":"official","st":"200"},{"n":"영천고용복지센터","s":"경상북도","g":["영천시"],"p":"054-778-2591","u":"https://www.work.go.kr/yeongcheon/main.do","a":"","lat":35.9607,"lng":128.9354,"sc":"official","st":"200"},{"n":"예천고용복지센터","s":"경상북도","g":["예천군"],"p":"054-851-8180","u":"https://www.work.go.kr/yecheon/main.do","a":"","lat":36.6501,"lng":128.442,"sc":"official","st":"200"},{"n":"의성고용복지센터","s":"경상북도","g":["의성군"],"p":"054-851-8150","u":"https://www.work.go.kr/uiseong/main.do","a":"","lat":36.355,"lng":128.6946,"sc":"official","st":"200"},{"n":"칠곡고용복지+센터","s":"경상북도","g":["성주군","칠곡군"],"p":"054-970-1919","u":"https://www.work.go.kr/chilgok","a":"","lat":35.9879,"lng":128.3995,"sc":"official","st":"200"},{"n":"포항고용복지+센터","s":"경상북도","g":["영덕군","울릉군","울진군","포항시 남구","포항시 북구"],"p":"054-280-3000","u":"https://www.work.go.kr/pohang","a":"","lat":36.0234,"lng":129.3579,"sc":"official","st":"200"},{"n":"거제고용복지+센터","s":"경상남도","g":["거제시"],"p":"055-730-1919","u":"https://www.work.go.kr/geoje","a":"","lat":34.8892,"lng":128.621,"sc":"official","st":"200"},{"n":"거창고용복지+센터","s":"경상남도","g":["거창군","함양군","합천군"],"p":"055-949-6589","u":"https://www.work.go.kr/geochang","a":"","lat":35.6817,"lng":127.9061,"sc":"official","st":"200"},{"n":"고성고용복지센터","s":"경상남도","g":["고성군"],"p":"055-650-1842","u":"https://www.work.go.kr/goseong/main.do","a":"","lat":34.9769,"lng":128.3259,"sc":"official","st":"200"},{"n":"김해고용복지+센터","s":"경상남도","g":["김해시"],"p":"055-330-6400","u":"https://www.work.go.kr/gimhae","a":"","lat":35.2299,"lng":128.8845,"sc":"official","st":"200"},{"n":"마산고용복지+센터","s":"경상남도","g":["의령군","창녕군","창원시 마산합포구","창원시 마산회원구","함안군"],"p":"055-259-1500","u":"https://www.work.go.kr/masan","a":"","lat":35.2293,"lng":128.576,"sc":"official","st":"200"},{"n":"밀양고용복지+센터","s":"경상남도","g":["밀양시"],"p":"055-350-2800","u":"https://www.work.go.kr/miryang","a":"","lat":35.4987,"lng":128.7464,"sc":"official","st":"200"},{"n":"사천고용복지센터","s":"경상남도","g":["사천시"],"p":"055-760-6590","u":"https://www.work.go.kr/sacheon/main.do","a":"","lat":35.0791,"lng":128.0954,"sc":"official","st":"200"},{"n":"양산고용복지+센터","s":"경상남도","g":["양산시"],"p":"055-379-2400","u":"https://www.work.go.kr/yangsan","a":"","lat":35.339,"lng":129.028,"sc":"official","st":"200"},{"n":"진주고용복지+센터","s":"경상남도","g":["사천시","산청군","진주시"],"p":"055-753-9090","u":"https://www.work.go.kr/jinju/main.do","a":"","lat":35.1941,"lng":128.0869,"sc":"official","st":"200"},{"n":"창녕고용복지센터","s":"경상남도","g":["창녕군"],"p":"055-278-9250","u":"https://www.work.go.kr/changnyeong/main.do","a":"","lat":35.5425,"lng":128.4921,"sc":"official","st":"200"},{"n":"창원고용복지+센터","s":"경상남도","g":["창원시 성산구","창원시 의창구","창원시 진해구"],"p":"055-239-0900","u":"https://www.work.go.kr/changwon","a":"","lat":35.2204,"lng":128.6805,"sc":"official","st":"200"},{"n":"통영고용복지+센터","s":"경상남도","g":["고성군","통영시"],"p":"055-650-1800","u":"https://www.work.go.kr/tongyeong","a":"","lat":34.877,"lng":128.4207,"sc":"official","st":"200"},{"n":"하동고용복지+센터","s":"경상남도","g":["남해군","하동군"],"p":"055-880-5510","u":"https://www.work.go.kr/hadong","a":"","lat":35.0306,"lng":127.9015,"sc":"official","st":"200"},{"n":"함안고용복지센터","s":"경상남도","g":["함안군"],"p":"055-278-9210","u":"https://www.work.go.kr/haman/main.do","a":"","lat":35.2787,"lng":128.4096,"sc":"official","st":"200"},{"n":"제주고용복지+센터","s":"제주특별자치도","g":["제주시","서귀포시"],"p":"064-759-2450","u":"https://www.work.go.kr/jeju","a":"","lat":33.5044,"lng":126.5271,"sc":"official","st":"200"},{"n":"제주고용복지+센터","s":"제주특별자치도","g":["서귀포시"],"p":"064-710-4490","u":"https://www.work.go.kr/jeju/main.do","a":"","lat":33.2649,"lng":126.5681,"sc":"official","st":"200"}],"services":[["산재근로자 직업훈련","N","","","재취업을 위한 직업훈련 신청 시 훈련비용 및 훈련수당 지원 · (직업훈련비용) 1인당 12개월 이내 2회까지 지원…","g|594459|149200000016","근로복지공단 1588-0075","","comwel",1],["생활안정자금(융자)","N","","","저소득 노동자 등에 대한 생활안정자금(의료비, 혼례비, 장례비, 노부모부양비, 자녀양육비, 소액생계비)을 장기 저리로 융자(연 1…","g|105992|149200000009","근로복지공단 1588-0075","","comwel",1],["생활안정자금(융자)(이차보전)","N","","","근로자, 특수형태근로종사자, 1인 자영업자가 혼례·자녀 양육 등을 대출할 대, 대출 이자의 일부를 근로복지공단이 지원해 금융부담을…","b|WLF00006264|01","1588-0075","","comwel",1],["자영업자 실업급여","N","","","고용보험 가입(고용산재보험료징수법 제49조의2) · 근로자를 사용하지 아니하거나 50명 미만의 근로자를 사용하는 사업주* 중…","g|797986|149200005008","고용보험가입(근로복지공단) 1588-0075","","comwel",1],["근로복지공단 생활안정자금 대출이자 지원","C","경상남도","창원시","지원대상 : 근로복지공단 생활안정자금, 체불근로자생계비 융자 실행 창원시민 · 지원내용 : 융자금에 대한 최초 거치기간 1년분 이자…","g|1001214|567000000106","지역경제과","055-225-3296","comwel",1],["전북 소상공인 든든보험 지원","P","전북특별자치도","","자영업자 사회보험료 지원 ❍ 지원대상 · (고용보험) 자영업자 고용보험에 가입한 도내 자영업자 · (산재보험) 중소기업 사업주…","g|2159798|654000000035","(재)전북특별자치도경제통상진흥원(지원 신청)","063-717-1305","comwel",1],["1인 소상공인 고용보험료 지원사업","P","충청북도","","자영업자 고용보험료의 기준보수등급별 10%를 지원합니다.","b|WLF00005639|02","충북소상공인지원센터","","comwel",1],["고용보험 미적용자 출산급여","N","","","출산급여 · 출산급여 총 150만원 일괄 지급(월 50만원 x 3월분) · 유산, 사산의 경우는 임신 기간에 따라 급여 수준 상이 ·…","g|746900|149200000153","고용노동부 고객상담센터 1350","","",2],["고용창출장려금(일자리 함께하기, 국내복귀기업 지원, 신중년 적합직무 지원)","N","","","(일자리함께하기 지원) 일자리함께하기 제도를 도입․확대하여 근로자수가 증가한 경우 증가근로자 수 1인당 연간 최대 480~960만원…","g|999014|SD0000003276","고용노동부 고객상담센터 1350","","",2],["국가공무원 채용시험 사회적 취약계층 응시수수료 면제","N","","","국가공무원 채용시험 응시수수료 면제 · 5급 이상 공무원 채용시험 : 1만원 · 외교관후보자 선발시험 : 1만원 · 6·7급 공무원…","g|785585|SD0000005852","인사혁신처 인재채용국 공개채용과","044-201-8255","",2],["기업가형 소상공인 지원 협약보증","N","","","보증한도 : (기업가형 소상공인) 업체당 최대 4억원 이내, (예비 기업가형 소상공인) 업체당 최대 2억원 이내 * 취급 금융회사 :…","g|2156517|142100000070","신용보증재단중앙회(보증기획부) 1588-7365","","",2],["노인일자리 및 사회활동 지원","N","","","노인공익활동사업 : 노인이 자기만족과 성취감 향상 및 지역사회 공익증진을 위해 자발적으로 참여하는 봉사활동(노노케어…","g|577852|SSE000000100","보건복지상담센터 129","","",2],["소기업·소상공인 신용보증 지원","N","","","소기업·소상공인 등이 금융기관 등에 대하여 부담하는 각종 채무에 대한 보증 · 주요 보증 제도 · 일반보증 : 담보력이 부족한 중소기업…","g|606474|SD0000018904","신용보증재단중앙회 보증지원부 1588-7365","","",2],["소기업·소상공인 전환보증","N","","","보증한도 : 전차보증 기보증잔액 이내 · 취급 금융회사 8개 시중은행(국민, 농협, 신한, 우리, 하나, 기업, SC제일…","g|2156520|142100000073","신용보증재단중앙회(보증기획부) 1588-7365","","",2],["소상공인 도약지원","N","","","신제품 개발, 비즈니스모델, 고도화, 유형별 특화 프로그램 등 소상공인이 기업가로 성장할 수 있는 사업화를 통합적으로 지원","g|2149022|142100000052","중소기업통합콜센터 1357","","",2],["소상공인 온·오프라인 교육","N","","","1. 소상공인 교육 : 소상공인 및 예비창업자의 점포경영 및 창업에 필요한 경영지식, 기술 고도화 등 이론‧실습 교육을 온‧오프라인…","g|78964|SD0000001491","소상공인시장진흥공단","042-363-7728","",2],["소상공인 재기지원","N","","","(경영개선지원)경영위기 소상공인을 대상으로 경영진단 결과에 따라 후속사업(교육, 사업화, 폐업) 지원 · (원스톱폐업지원) 사업정리…","g|511130|142000000088","소상공인시장진흥공단 재기지원실","042-363-7701","",2],["소상공인 정책자금 융자 지원(일반경영안정자금, 특별경영안정자금, 성장기반자금 등)","N","","","정책목적에 따라 일반경영안정자금, 특별경영안정자금, 성장기반자금 등 지원","g|39748|SD0000007429","소상공인시장진흥공단 금융지원실","042-363-7203","",2],["소상공인 협업활성화 지원","N","","","소상공인 협동조합 공동사업(공동브랜드 개발, 공동마케팅, 공동연구개발, 공동 네트워크, 공동장소 임차)에 소요되는 비용을 한도 내에서…","g|78963|SD0000001492","소상공인시장진흥공단","042-363-7922","",2],["소상공인, 중소기업, 중견기업, 대기업등 무역 보험 지원","N","","","수출 보험 · 수입 보험 · 수출신용보증 · 기타 보험(환변동보험, 부품·소재 신뢰성 보험 등)","g|608639|SD0000016528","무역보험공사 고객센터 1588-3884","","",2],["외국인 고용허가제","N","","","고용허가제 · 내국인을 구하지 못한 중소기업이 정부로부터 고용허가서를 발급받아 합법적으로 비전문 외국인력을 고용할 수 있는 제도 ·…","g|698221|149200000040","고용노동부 고객상담센터 1350","","",2],["외국인근로자 등 의료지원","N","","","입원 및 수술(당일 외래 수술 포함) · 산전 진찰 : 산전 진찰에 따른 검사의 경우, 보건복지부 고시에 의한 요양급여 대상 검사 및…","g|999148|SD0000006941","보건복지부 공공의료과","044-202-2539","",2],["청년일자리도약장려금","N","","","청년을 신규채용한 기업과 청년을 지원하여 청년일자리 창출 촉진 · (수도권) 취업애로청년을 채용한 중소기업에 1년간 최대 720만원 ·…","g|809404|149200005016","고용노동부 고객상담센터 1350","","",2],["출산육아기 고용안정장려금","N","","","육아휴직 지원금 · 피보험자인 근로자에게 육아휴직을 30일 이상 허용한 우선지원대상기업 사업주에게 휴직 근로자 1인당 월 30만원 지원…","g|999040|WII000001060","고용노동부 고객상담센터 1350","","",2],["100세시대 어르신일자리 사업","P","강원특별자치도","","어르신 욕구에 맞는 다양한 일자리(공익형, 특화형, 인턴형, 취업형) 제공공익형 : 만 65세이상 어르신에게 공공시설 봉사…","b|WLF00001818|02","강원특별자치도 노인복지과","033-249-2677","",3],["소상공인 경영안정자금 이차보전 지원","P","강원특별자치도","","소상공인 경영안정자금 · 지원대상 : 도내 소상공인 * 도소매 및 서비스업(5인 미만), 제조건설운수광업(10인 미만) · 지원조건 :…","g|1005855|642000000724","강원특별자치도 소상공인과","033-249-3212","",3],["장애인 고용촉진장려금 지원","P","강원특별자치도","","1인당 월 경증장애인 45만원, 중증장애인 80만원 지원","b|WLF00003347|02","강원특별자치도 장애인복지과","033-249-4348","",3],["중증장애인 강원형 일자리 지원","P","강원특별자치도","","장애인 근로자 명의 계좌 입금","b|WLF00005472|02","강원특별자치도 장애인복지과","033-249-4348","",3],["1인 소상공인 고용보험료 지원","P","경기도","","근로자가 없는 1인 소상공인이 가입 후 납입한 자영업자 고용보험료의 20~30%, 분기별 지원(최대 5년)","g|1004112|641000000157","경기도시장상권진흥원 1600-8001","","",3],["경기도 소상공인 사업정리 지원","P","경기도","","사업정리 컨설팅 및 사업정리 지원금","b|WLF00004768|02","경기도시장상권진흥원 1600-8001","","",3],["경기청년 일자리 매치업 플러스","P","경기도","","근무 여건이 좋은 중소기업과 일 경험을 희망하는 청년을 매칭하여 일자리 미스매치 해소 및 취업률 향상과 양질의 일자리 창출 · 참여자…","g|2128820|641000000669","경기도일자리재단","031-270-6648","",3],["소상공인 경영환경개선사업","P","경기도","","도내 창업 3년 이상 소상공인의 경영환경개선 비용 일부 지원 · 점포환경개선(최대 3백만원), 시스템 개선(최대 2백만원)…","g|808911|641000000185","경기도시장상권진흥원 1600-8001","","",3],["소상공인 상담센터 운영","P","경기도","","행정지원, 상담(법무, 노무, 세무), 정책안내 등 소상공인 지원","g|2159581|641000000808","경기도소상공인연합회 수원센터","031-202-8254","",3],["소상공인 청년창업원스텝","P","경기도","","예비창업자 대상 단계별 창업지원 [예비창업자] 교육 및 진단 → 단계별 컨설팅 → 사업화지원 → 창업자금보증 이자비 지원(3%…","g|2156429|641000000699","경기도시장상권진흥원 1600-8001","","",3],["소상공인 통합교육","P","경기도","","소상공인 경영역량강화화교육 · AI활용 교육, 노무·회계 교육 등 소상공인 경영역량강화를 위한 오프라인 교육 운영 · 소상공인 전문가…","g|2156430|641000000700","경기도시장상권진흥원 1600-8001","","",3],["영세 소상공인 노란우산 가입지원","P","경기도","","도내 연매출 3억원 이하 영세 소상공인 노란우산 신규가입 지원 · 당해 신규가입 후 장려금 지원 신청 · 공제부금 납입시 월 1만원…","g|808910|641000000184","노란우산공제 1666-9988","","",3],["패션 및 가구 소상공인 마케팅 촉진 지원","P","경기도","","사업목적 : 패션 및 가구 소상공인 축제 및 홍보 등 마케팅 지원 · 지원대상 · (패션) 도내 섬유(패션) 유통업체 밀집지역 등 ·…","g|2159803|641000000822","경기도 경제실 기업육성과","031-8030-2723","",3],["경남 소상공인 고용보험료 지원사업","P","경상남도","","보험료 납부실적 및 등급 확인 후 본인 명의 통장 계좌입금(분기별)","b|WLF00001678|02","경남신용보증재단","055-715-5137","",3],["경남 소상공인 산재보험료 지원사업","P","경상남도","","보험료 납부실적 및 등급 확인 후 본인 명의 통장 계좌입금(분기별)","b|WLF00001362|02","경남신용보증재단","055-715-5137","",3],["경상남도 소상공인 고용 및 산재보험료 지원","P","경상남도","","고용보험료 지원 : 납부한 월 고용보험료의 전 등급 20%, 3년간(분기별 환급) · 산재보험료 지원 : 납부한 월 산재보험료의…","g|809105|648000001087","경남신용보증재단","055-715-5137","",3],["소상공인 디지털 인프라 지원(사업장별 디지털기기 구입비 최대 200만원 지원)","P","경상남도",""," 0 지원규모 : 디지털기기 구입비 최대 200만원 지원(공급가액의 70% 이내, 다만, QR오더에 한정하여 공급가액의 90% 이내)…","g|2148216|648000001139","소상공인정책과","055-211-3424","",3],["소상공인 소규모 경영환경 개선지원(사업장별 시설개선비 최대 200만원 지원)","P","경상남도",""," 0 지원규모 : 사업장별 시설개선비 최대 200만원 지원(공급가액의 70% 이내) · (환경개선) 인테리어(내·외부), 간판 교체…","g|809108|648000001090","소상공인정책과","055-211-3424","",3],["중장년 채용장려금 지원","P","경상남도","","신중년 구직자를 고용한 기업에 고용장려금* 지원 * 근로자 1인 당 월 50만 원 씩 5개월(250만 원)지원","g|2160044|648000001158","경상남도 행정과","055-211-3793","",3],["발달장애인 직업훈련연계주택 운영 지원","P","경상북도","","교육 이수 중 시설 거주","b|WLF00004373|02","한국장애인고용공단 경북발달장애인훈련센터","054-440-1600","",3],["소상공인 노란우산공제 희망장려금 지원","P","경상북도","","소상공인 노란우산공제 희망장려금 지원 · 매월 공제부금 납임시마다 2만원씩 장려금 지원 · 노란우산공제 가입일로부터 1년간…","g|809113|647000000165","민생경제과","054-880-2656","",3],["소상공인 새바람 체인지업 사업","P","경상북도","","도내 소상공인 대상으로 전문 컨설팅을 제공하여 영업환경 개선 및 매출 증대 방안에 대한 솔루션 제공 · 전문 컨설팅 · 홍보지원 ·…","g|809002|647000000163","민생경제과","054-880-2632","",3],["소상공인육성지금지원업체이차보전","P","경상북도","","소상공인육성자금(경북버팀금융) 이차보전 지원 · 담보력이 부족한 지역 소상공인에게 신용보증을 통한 융자지원 및 대출이자 지원으로…","g|809602|647000000166","경북신용보증재단 구미지점","054-476-3214","",3],["청년근로자 사랑채움","P","경상북도","","지원내용 : 청년근로자 자산형성 지원(2년 만기예금, 1,080만원+이자) · 청년 480만원(매월 20만원…","g|1001957|647000000123","청년정책과","054-880-2760","",3],["청년근로자 행복카드 지원","P","경상북도","","1인당 복지포인트 100만원 지원(1인 1회 한정) ※ 예산소진 시까지 선착순 모집","g|1002150|647000000127","청년정책과","054-880-2760","",3],["중소기업 정규직 채용지원","P","대구광역시","","지역 제조업 중소기업에서 중장년 인턴채용 후 정규직전환 시점 및 6개월 이상 고용유지 시점에 지원금 지급 (26.4…","g|1004676|627000000143","(사)대구경영자총협회","053-565-5656","",3],["1인 소상공인 고용보험료 지원","P","대전광역시","","월 납부 고용보험료의 20~30%, 월 납부 산재보혐료의 50% 지원 (선 납부, 후 지원)","b|WLF00000877|02","대전일자리경제진흥원","042-380-3065","",3],["2026년 소상공인 경영회복 지원","P","대전광역시","","ㅇ (신청기간) 2026. 2. 9.(월) 10시 ~ 2026. 3. 31.(화) 18시 / 하반기 추후 공고 예정 · 온라인 신청 2…","g|2163217|630000000672","대전신용보증재단 경영회복지원단","042-716-5670","",3],["대전 소상공인 출산 및 양육 지원사업","P","대전광역시","","소상공인 육아휴직자 대체인력 인건비 지원 · 사업주의 임신, 출산으로 인한 휴업 또는 종사자의 임신…","g|2149119|630000000662","소상공정책과","042-270-3652","",3],["대전광역시 청년근로자 기숙사(대전청년하우스) 입주 안내","P","대전광역시","","? 신청자격 : 청년근로자 및 중소기업 ❍ 청년근로자 : 「대전광역시 청년 기본조례」 제2조에 따른 청년으로서 대전광역시에 소재하는…","g|2163226|630000000681","대전청년하우스","042-863-2030","",3],["소상공인 노란우산공제 정액장려금 지원","P","대전광역시","","매월 공제부금 납입시마다 가입자 계좌로 3만원씩 추가 적립가입일로부터 최대1년간 36만원 지원","b|WLF00002544|02","중소기업중앙회 대전세종충남지역본부","042-864-0910","",3],["소상공인 무료 법률서비스 지원","P","대전광역시","","지원대상 : 대전 관내 사업장을 둔 소상공인 · 지원내용 : 법률 상담, 법률서식 작성, 화해·중재·분쟁조정, 소송 지원","g|2163218|630000000673","대전일자리경제진흥원 소상공지원팀","042-380-3065","",3],["부산 4050 채용 촉진 지원사업","P","부산광역시","","신규채용 기업에 인건비 일부 지원(월80만원*6개월)","b|WLF00006064|02","부산광역시 일자리노동과","051-888-4386","",3],["부산형 시니어 적합직무 채용 지원사업","P","부산광역시","","사업참여 적격 기업 선정 후 상생협약 체결, 사업참여 대상 시니어 근로자의 고용유지 확인 시 분기별로 지원금 기업명의 계좌로 지급…","b|WLF00006133|02","부산광역시 일자리노동과","051-888-4381","",3],["소상공인 법률서비스 지원","P","부산광역시","","소상공인 법률상담 지원 ❍ 지원대상 : 부산시 소재의 소상공인 ❍ 지원제외 대상 : 부산시 소상공인 자금지원 제외대상 업종 ※…","g|808919|626000000151","부산시소상공인종합지원센터 1833-3665","","",3],["신중년 일자리 지원사업 (부산광역시)","P","부산광역시","","참여자의 경력과 전문성을 활용한 사회봉사적 성격의 사회공헌형 사업- 돌봄지원, 통역지원, 관광안내…","b|WLF00002325|02","부산광역시 노인복지과","051-888-3884","",3],["미래 청년 일자리","P","서울특별시","","AI·온라인콘텐츠, 제로웨이스트, 소셜벤처 3개 분야 일자리 매칭 주 5일 8시간 근무, 최대 6개월간 월 246만원(서울시 생활임금)…","g|2147904|611000019622","서울특별시 미래청년기획관 청년정책담당관","022-133-4307","",3],["소상공인 고용보험 가입 지원","P","서울특별시","","자영업자 고용보험에 가입한 서울특별시에 사업장을 둔 소상공인에게 고용보험료 일부 지원(월별 환급) · 최대 5년간 보험료 납부액의…","g|1003324|611000000134","서울신용보증재단 1577-6119","","",3],["소상공인 고용보험 가입지원","P","서울특별시","","최대 5년간 월 납부 자영업자 고용보험료의 20% 환급 지원","b|WLF00000847|02","서울시 자영업지원센터 0215776119","","",3],["소상공인 전용 노란우산 공제 가입 지원","P","서울특별시","","사업기간 : 2016~계속 ※ 당초 한시적 지원(’16~’18년)에서 지속 지원으로 변경 · 지원대상 : 사업장이 서울에 소재한…","g|808915|611000000164","중소기업중앙회","022-124-4382","",3],["소상공인 경영안정자금","P","울산광역시","","지원내용 : 울산신용보증재단의 보증지원 통해, 협약 금융기관에서 저리 대출 지원 ※ 상세내역 신청 차수 공고문 참조 · 대출금리의 2…","g|809010|631000000135","울산광역시 기업지원과","052-229-2794","",3],["소상공인 경영환경개선 지원","P","울산광역시","","점포 환경개선, 홍보 및 광고, 위생 및 안전관리 비용 중 일정액 지원","g|809014|631000000138","울산광역시 기업지원과","052-229-2824","",3],["소상공인 고용보험료 지원사업","P","울산광역시","","기준보수액 1~7등급 구간에 따른 고용보험료 납부액의 최대 30% 지급","b|WLF00004786|02","울산경제일자리진흥원","052-283-7195","",3],["장애인 행복일자리","P","울산광역시","","18세 이상 발달장애인에게 사회복지시설 및 공공기관 등 맞춤형 일자리 제공(9개월 참여)","g|1006218|631000000131","장애인복지과","052-229-4862","",3],["소상공인 경영환경 개선 지원","P","인천광역시","","소상공인 경영환경개선 지원 · 생애주기별 맞춤형 지원(창업초기 지원, 판로개척, 종합컨설팅, 폐업 및 사업전환 지원) · 경영환경…","g|809008|628000000169","인천시소상공인종합지원센터","032-715-4215","",3],["소상공인 보증지원제도","P","인천광역시","","내용 : 소상공인을 대상으로 신용보증서 발급을 통해 금융기관으로부터 금융지원(정책자금 대출)을 제공하는 행정서비스 · 목적 :…","g|808916|628000000171","인천광역시","032-440-1742","",3],["소상공인전용 노란우산공제 가입장려금 지원","P","인천광역시","","(지원대상) 인천광역시 소재 연매출액 3억원 이하 소상공인 사업자 * '19년 가입장려금 지원사업 시행일 이후 노란우산 신규가입자…","g|808914|628000000170","인천시청 소상공인정책과","032-440-1745","",3],["인천형 중증장애인 맞춤형 복지일자리","P","인천광역시","","근로시간에 따른 보수 지급","b|WLF00005887|02","인천광역시 각 군구 노인장애인복지과","","",3],["권리중심 중증장애인 일자리사업","P","전남광주통합특별시","","근로시간 : (근로 15시간 + 주휴 3시간) * 4.345주 = 78.21시간 - 월급여 : 10…","b|WLF00006158|02","전남광주통합특별시 장애인복지과","062-613-3271","",3],["북한이탈주민 전남형 일자리 지원","P","전남광주통합특별시","","전남광주통합특별시에 거주 중인 북한이탈주민들의 고용안정성 향상을 위해 각종 지원금 지급 · 취업생활 안정자금 지원 : 신규 취업한…","g|1002688|646000000130","호남권 통일플러스센터","061-286-6772","",3],["빛고을50+일자리사업","P","전남광주통합특별시","","(활동시간) 월 최대 52시간(주 14시간) 연 260시간까지 인정(활동비) 시간당 13,303원(2025년 광주광역시 생활임금)","b|WLF00004698|02","전남광주통합특별시 복지건강국 고령사회정책과","062-613-3072","",3],["소상공인 특례보증","P","전남광주통합특별시","","지원대상 : 전남광주통합특별시 옛 광주지역 내에서 사업을 영위 중인 소기업 및 소상공인 중 개인신용평점 350점 이상인 대표자 *…","g|1001452|629000000110","광주신용보증재단","062-950-0036","",3],["소상공인공제(노란우산공제) 가입(희망)장려금 지원","P","전남광주통합특별시","","전남광주통합특별시(구 전라남도) 노란우산 가입장려금 · (지원목적) 소상공인 공제 노란우산 가입장려금 지원을 통해 소상공인의 폐업·노령…","g|809100|646000000204","중소기업중앙회 광주전남지역본부","062-955-9966","",3],["전남형 신중년 희망 일자리장려금 지원","P","전남광주통합특별시","","지원대상 : 전남에 주소를 둔 만 46세 이상 65세 미만으로 중소기업(시군별 공고를 통해 선정)에 취업한 자 · 지원내용 :…","g|1003088|646000000148","목포시","061-270-8794","",3],["조선업 퇴직자 희망채용 장려금 지원","P","전남광주통합특별시","","ㅁ 지원대상: 국내 조선업 관련 기업의 퇴직자 조선업체 재 취업자 · 도내 조선업 관련 기업 퇴직자 중 적용 기준일 이후 조선업 신규…","g|2114250|646000000230","목포시","061-270-8871","",3],["영세소상공인 노란우산 가입지원","P","전북특별자치도","","노란우산 신규가입일로부터 월 2만원씩 최대 1년간 지급","g|1003745|645000000133","중소기업중앙회전북본부","063-214-6606","",3],["영세소상공인 카드수수료 지원","P","전북특별자치도","","전북특별자치도내 연매출 3억원 이하의 소상공인 카드매출액의 0.4% 지원(최대 30만원) · 신청방법 등 문의사항은 시군을 통해…","g|1002856|645000000124","전주시","063-281-2373","",3],["전북 청년 1인 소상공인농어업인 출산급여 지원사업","P","전북특별자치도","","본인 출산 시 90만원, 배우자 출산 시 출산휴가지원금 80만원","b|WLF00006524|02","전북특별자치도 인구청년정책과","063-280-3942","",3],["지역공동체 일자리사업 지원","P","전북특별자치도","","취업취약계층에 직접일자리 제공","g|1003091|645000000128","금융사회적경제과","063-280-4162","",3],["청년 1인 소상공인·농어업인 출산급여 지원","P","전북특별자치도","","청년 1인 소상공인‧농어업인 본인 또는 배우자 출산 시 출산 급여 본인 90만 원, 배우자 80만 원 지급","g|2159787|654000000028","전북특별자치도 인구청년정책과","063-280-3942","",3],["노인고용촉진장려금 지원","P","제주특별자치도","","도내에 주소지를 둔 65세 이상 노인 1인 고용 시 월 20만원 지원 · 업체당 최대 5인 지원 · 분기별 지급(4월, 7월, 10월…","g|1000304|650000000220","서귀포시 복지위생국 노인복지과","064-760-2515","",3],["소상공인 노란우산공제 가입장려금 지원","P","제주특별자치도","","노란우산 가입장려금 지원 · 지원대상: 연매출액 3억원 이하 소상공인 · 지원내용: 노란우산 신규가입 및 가입 장려금 신청 시 매월…","g|810800|650000000329","중소기업중앙회 제주지역본부","064-758-8580","",3],["일자리창출 소상공인 사회보험료 지원","P","제주특별자치도","","❍ 사업기간 : 2026. 1월 ~ 12월 ❍ 사 업 비 : 250백만원(사회보장적수혜금) ❍ 지원대상 : 정부 두루누리 사회보험료…","g|811000|650000000330","노동일자리과","064-710-3795","",3],["장애인 고용촉진장려금 지원","P","제주특별자치도","","안정적인 일자리 제공 및 고용유지를 통해 장애인의 자랩생활 기반을 강화하고 최저임금인상에 따른 영세업체의 부담비용 경감을 위하여…","g|1005949|650000000312","장애인복지과","064-760-4983","",3],["제주 콘텐츠 청년 일자리 빌드업 지원사업","P","제주특별자치도","","(인건비) 신규 청년 정규직 채용시 1인당 월 최대 180만원 지원(교통비) 읍면 지역 기업 취업 청년 대상 월 최대 10만원 지원","b|WLF00006690|02","재단법인 제주콘텐츠진흥원","064-735-0641","",3],["노인 고용장려금 지원","P","충청남도","","관내 중소기업 중 노인(만 60세 이상)을 신규 채용 후 1개월 이상 고용 시 최저임금의 최대 30% 보조","g|1000762|644000000179","저출산보건복지실 노인복지과","041-635-4215","",3],["노인일자리 고용장려금 지원","P","충청남도","","민간기업이 근로자에게 지급하는 최저임금의 30% 지원","b|WLF00005382|02","충청남도 보건복지국 노인정책과","041-635-4215","",3],["소상공인 사회보험료 지원","P","충청남도","","근로자를 10인 미만으로 고용한 도내 소상공인 사업주에 국민, 고용 사회보험료 사업주 부담분(20%) 지급 ※ 정부 두루누리 사회보험…","g|1005916|644000000229","충남도청 콜센터 041-120","041-635-2212","",3],["노인일자리 지원","P","충청북도","","지원내용 · 공익활동, 역량활용, 등 노인일자리 지원 · 공익: 참여자활동비 29만원/인/월 · 역량: 참여자활동비 63…","g|1006335|643000000139","충청북도 노인복지과","043-220-3073","",3],["소상공인공제(노란우산공제) 가입(희망)장려금","P","충청북도","","노란우산공제 신규가입 소상공인 1년간 월1만원 희망장려금 지급","g|809200|643000000144","소상공인정책과","043-220-2564","",3],["충청북도 소상공인 금융대출금 이차보전 지원","P","충청북도","","자금규모 : 2,000억원(금융협력자금) · 지원대상 : 도내 사업등록 후 영업중인 소상공인 · 지원내용 : 창업…","g|1006405|643000000140","충청북도 소상공인정책과","043-220-2562","",3],["삼척형 일자리 안심공제 지원사업","C","강원특별자치도","삼척시","월50만원(기업15, 근로자15, 삼척시20)을 5년 간 적립 후 만기 시 적립금 3,000만원과 공제부금 이자를 근로자에게 지급","b|WLF00006370|02","삼척시청 경제과","033-570-3354","",4],["소상공인 경영환경 개선지원","C","강원특별자치도","영월군","대상 : 관내소상공인 · 지원 : 경영환경 개선 최대 800만원 지원 (총사업비의 80%범위 이내) · 홍보물제작 : 포장박스, 홍보지…","g|1005435|427000000239","경제과","033-370-2754","",4],["장애인 고용촉진장려금 지원","C","강원특별자치도","화천군","도내 장애인을 고용한 상시근로자 수 5인~50인 미만의 사업주에게 월 경증장애인 45만원, 중증장애인 80만원 지원","g|1001877|431000000110","주민복지과","033-440-2334","",4],["중증장애인 지역연계형 일자리사업","C","강원특별자치도","춘천시","근로조건 및 급여 · 장애인 참여자: 1일 3시간 주15시간 근무, 월 815,280원","b|WLF00005666|02","강원특별자치도 춘천시 복지국 장애인복지과","033-250-4794","",4],["청년 일자리 근속장려금 지원사업","C","강원특별자치도","홍천군","지원내용: 청년근로자 1인당 최대 300만원 3회 분할 지원(참여자로 선정된 후, 근속 후 회차 마다 지급 신청 본인 별도) -…","b|WLF00004864|02","홍천군 경제진흥과 청년지원팀","033-430-2897","",4],["춘천형 권리중심 중증장애인 공공일자리사업","C","강원특별자치도","춘천시","참 여 자: 1일 3시간(주 15시간) 근무, 월 815,280원","b|WLF00005665|02","강원특별자치도 춘천시 복지국 장애인복지과","033-250-4794","",4],["춘천형 일자리 안심공제","C","강원특별자치도","춘천시","월 50만원(공제부금: 기업 15만원, 근로자 15만원, 춘천시 지원금 20만원)을 5년간 적립 후 만기 시 적립금(3천만원+이자)…","b|WLF00005662|02","강원특별자치도 춘천시 경제진흥국 기업지원과","033-250-3827","",4],["홍천형 일자리 안심공제 지원사업","C","강원특별자치도","홍천군","3년형 또는 5년형 지급","b|WLF00005709|02","홍천군청 경제진흥과 일자리팀","033-430-2842","",4],["화천군 장애인일자리사업","C","강원특별자치도","화천군","당해연도 최저시급에 한함","b|WLF00006741|02","화천군 주민복지과 장애인복지부서","033-440-2323","",4],["횡성형 일자리 안심공제 지원사업","C","강원특별자치도","횡성군","월50만원(기업15, 근로자15, 횡성군20)을 5년 간 적립 후 만기 시 적립금 3,000만원과 공제부금 이자를 근로자에게 지급","b|WLF00006734|02","횡성군청 경제정책과","033-340-2062","",4],["횡성형 청년일자리(전입근로수당.정착지원금)","C","강원특별자치도","횡성군","공고문 사업대상기업('산업집적활성화 및 공장설립에 관한 법률 시행령' 제2조 제1항에 따라 제조업체 중 상시근로자 5명 이상…","g|2128430|426100000003","횡성군청 경제정책과 일자리팀 340-2060","","",4],["경로당 활성화 일자리사업","C","경기도","가평군","경로당 운영 활성화 참여자 일자리 지원 · 읍면 경로당 분회 기능강화 사업","b|WLF00001337|02","가평군청 사회복지과 노인복지팀","031-580-2285","",4],["골목상권 및 소상공인 지원","C","경기도","의왕시","소상공인 경영환경 개선사업 · 지원대상: 의왕시 관내 소상공인 · 지원내용: 안전관리, 점포환경개선, 홍보(광고), 위생관리…","g|2123702|403000000153","의왕시청 지역경제위생과","031-345-2352","",4],["김포시 소상공인 특례보증 지원","C","경기도","김포시","특례보증 : 업체당 5천만원 이내 특례보증 지원","g|810204|409000000115","경기도신용보증재단 김포지점 1577-5900","","",4],["노인일자리 지원","C","경기도","시흥시","노인공익활동 노인일자리사업 참여자에게 활동비 지급 (26년 기준 월 290천원) · 근무시간 : 월 30시간 (일 3시간 이내) ·…","g|1001000|401000000103","노인복지과","031-310-2262","",4],["발달장애인 생활일자리","C","경기도","안양시","발달장애인 생활일자리 · 안양시 거주 18세이상 지적, 자폐성 등록 장애인에게 바리스타 및 보육, 요양보조 등 일자리 제공(1일 4시간…","g|803392|383000000140","장애인복지과","031-8045-5580","",4],["보훈회원 일자리 창출","C","경기도","성남시","보훈일자리 사업 현황- 보훈일자리 사업 : 220명","b|WLF00001547|02","성남시 복지정책과","031-729-2668","",4],["성남시 노무제공자, 예술인, 영세사업주 산재보험료 지원사업","C","경기도","성남시","산재보험료 본인 납부액의 90% 지원(직종별 월 지원상한액 이내)*직종별 월 지원상한액(2026년 기준)보험설계사: 9…","b|WLF00004835|02","경기도 성남시 고용과","031-729-8734","",4],["소상공인 대출이자차액 보전","C","경기도","김포시","지원대상 : 김포시에 사업장을 두고 사업자 등록 기준 3개월이 경과한 소상공인 대출한도 : 업체당 최대 5천만원 이내 지원내용 :…","g|2170221|409000000150","경기신용보증재단 김포지점 1577-5900","","",4],["소상공인 이차보전금 지원","C","경기도","의왕시","소상공인 특례보증 이자차액보전 지원 · 이자차액 보전 연 2% 이내, 3년 범위 지원","g|2110230|403000000150","의왕시청 지역경제위생과","031-345-2352","",4],["소상공인 특례보증 지원","C","경기도","의왕시","소상공인 특례보증 지원 · 소상공인이 신용보증기관으로부터 경영안정자금에 대한 특례보증을 받을 수 있도록 지원","g|810124|403000000134","의왕시청 지역경제위생과","031-345-2352","",4],["시흥시 소상공인 특례보증 및 이차보전 지원","C","경기도","시흥시","일반 소상공인 특례보증 · 특례보증 최대 5천만원 지원 · 이차보전 1년차 2%, 2~5년차 1% 지원 · 화재피해 소상공인 특례보증…","g|2169620|401000000500","경기신용보증재단 1577-5900","031-310-2609","",4],["신중년 고용지원 사업","C","경기도","화성시","참여기업 선정 및 지원금 지급- 신규 정규직 채용 1인당 최대 360만원 지원(기업당 최대 3명) - 최소 3개월 이상 고용유지 시…","b|WLF00006658|02","화성시 노사협력과","031-5189-6361","",4],["안양시 소상공인 이자보전 지원","C","경기도","안양시","(대출자금규모) 10억원 · (추진기간) 공고일로부터 대출규모 소진시까지 · (대출한도) 업체당 최고 2천만원 이내 · (이자보전)…","g|803631|383000000168","안양시 기업경제과","031-8045-5190","",4],["양평형활력일자리(공공근로)사업","C","경기도","양평군","임금단가 : 시간당 10,320원-35세 미만 : 주40시간-65세 미만 : 주25시간-65세 이상 : 주15시간","b|WLF00003866|02","양평군청 일자리경제과 노동일자리팀","031-770-2287","",4],["지역일자리창출지원(동특화사업)","C","경기도","안산시","1)임금단가 : 최저시급 - 교통·간식비 일 3,000원, 주휴 및 월차 수당 별도 지급 2) 근무시간 -일 8시간 이내 예산 및 동…","b|WLF00000965|02","안산시청 1666-1234","","",4],["홍익일자리사업추진","C","경기도","오산시","근무 시간 : 65세 미만 5시간/일, 65세 이상 3시간/일 주 1회 유급휴일 및 1개월 개근 시 1회 유급휴일 부여","b|WLF00003881|02","오산시 기업일자리과","031-8036-7591","",4],["화성시 소상공인 특례보증 수수료 지원","C","경기도","화성시","화성시 추천 소상공인 특례보증 대출 이용 소상공인들이 특례보증 보증서 발급 시 발생하는 수수료(대출 금액의 1%)를 최초 1회에 한해…","g|1001150|553000000103","경제정책과","031-5189-7220","",4],["결혼이민자 일자리 사업(어린이집 급식도우미)","C","경상남도","거제시","* 결혼이민자 일자리 사업(어린이집 급식도우미)","b|WLF00000138|02","거제시청 가족정책과","055-639-4940","",4],["공공근로 일자리 제공","C","경상남도","창녕군","정부의 일자리정책 패러다임에 맞춘 공공일자리사업 운영으로 취업 취약계층의 근로의욕 고취 및 경제적 자립 지원 도모","g|806371|541000000143","일자리경제과 일자리지원팀","055-530-1174","",4],["공공산림가꾸기 일자리 제공(숲가꾸기패트롤, 산림자원조사단)","C","경상남도","창녕군","숲가꾸기패트롤 · 각종 산림피해(위험목 피해 등 각종 산림재해 등)에 신속 대응하고 국민 생활에 지장을 주는 현장 민원 처리 등 ·…","g|806319|541000000120","창녕군청 산림녹지과","055-530-1677","",4],["기업체근로자 전입 지원","C","경상남도","산청군","기업체근로자 전입지원금 1인 30만원 지급 ※ 1회에 한하여 지원","g|1001137|545000000108","인구정책담당관","055-970-8962","",4],["기업체근로자 전입지원금","C","경상남도","하동군","2017.1.1. 이후 전입일 기준으로 2년 이상 계속하여 다른 시·군·구에 주민등록을 두고 있다가 군에 전입신고 하여 1년 이상…","g|2128445|544000000129","지역활력추진단 인구정책","055-880-2844","",4],["사천시 지역인재 고용장려금 지원 사업","C","경상남도","사천시","1인당 250만원, 기업당 연 최대 3명 지원","b|WLF00005773|02","사천시 지역경제과","055-831-3080","",4],["상수도요금 감면(소상공인)","C","경상남도","거창군","상수도 사용료 감면(3개월간 50%) · 「재난 및 안전관리 기본법」 제38조제2항에 따른 재난 위기경보 발령 시에「소상공인 보호 및…","g|2102507|547000000152","거창군 수도사업소","055-940-8410","",4],["외국인근로자 의료비 지원","C","경상남도","함안군","외국인근로자 진료비 지원 및 검사, 예방접종(간염) · 연 20만원 한도/1인","g|1006701|540000000134","보건소 건강증진과","055-580-3132","",4],["중소기업 및 소상공인 근로자 자녀 장학금 지원","C","경상남도","함양군","함양군 소재 중소기업에 근무하고, 군내에 주민등록이 되어 있는 자 중 다음의 자 · 대 학 생 : 당해 연도 1학기 평균평점이…","g|1002094|546000000115","일자리경제과","055-960-5188","",4],["창업 기업 신규 고용인력 보조금 지원","C","경상남도","창녕군","신규 투자를 통해 신규 고용창출시 신규 고용인력에 대한 고용보조금 지원","g|806424|541000000123","일자리경제과 기업유치팀","055-530-1694","",4],["청년 소상공인 점포 임차료 지원사업","C","경상남도","의령군","지역화폐(모바일 의령사랑상품권)","b|WLF00006470|02","의령군 소멸위기대응추진단","055-570-2930","",4],["하수도요금 감면(소상공인)","C","경상남도","거창군","하수도 사용료 감면(3개월간 50%) · 「재난 및 안전관리 기본법」 제38조제2항에 따른 재난 위기경보 발령 시에「소상공인 보호 및…","g|2102508|547000000153","거창군 수도사업소","055-940-8410","",4],["행복지기 일자리 지원","C","경상남도","창녕군","정부의 일자리정책 패러다임에 맞춘 공공일자리사업 운영으로 취업 취약계층의 근로의욕 고취 및 경제적 자립 지원 도모","g|806370|541000000141","일자리경제과 일자리지원팀","055-530-1174","",4],["공공일자리 제공(공공근로서비스, 지역공동체일자리)","C","경상북도","상주시","공공근로 사업 · 행정업무 보조, 환경정비 등 · 사 업 명: 2026년 하반기 공공근로사업 · 모집기간: '26. 6. 16…","g|2109301|511000000155","상주시청 인구정책실","054-537-7139","",4],["구미시 청년근로자 결혼장려금 지원","C","경상북도","구미시","30~45세 근로자, 자영업자, 공무원, 단시간 아르바이트생 등 100만원 카드형 구미사랑 지급(충전) (1차 50만원, 2차 50만원)","g|2137716|508000000705","구미시 노동복지과","054-480-6212","",4],["구미시 청년일자리 근속장려금 지원사업","C","경상북도","구미시","아래 조건을 모두 만족하는 자1. 구미시에 주소지를 둔 만19~45세 청년2. 구미시에 소재한 중소기업에 2년 이상 근속한 경우3…","b|WLF00006067|02","구미시청 일자리경제과","054-480-2602","",4],["노인일자리 및 사회활동지원(자체)","C","경상북도","청도군","[일자리사업명 : 노인일자리및사회활동지원(자체)] ㅇ 사업내용 · 공익형 : 취약계층지원활동 등 ㅇ 주요참여대상 : 65세 이상…","g|1000241|519000000102","사회보장과 노인복지담당","054-370-6166","",4],["소상공인 정책자금 이차보전","C","경상북도","영천시","소상공인시장진흥공단 정책자금 대출에 대한 이자 2.5% 2년 지원","g|806351|510000000132","영천시청 일자리노사과","054-330-6231","",4],["소상공인 특례보증 이차보전금 지원","C","경상북도","상주시","소상공인 특례보증 대출(3천만원 한도) 이자 연 4% 범위 내에서 2년간 지원","g|1000996|511000000111","상주시청 투자경제과","054-537-7409","",4],["영천시 청년근로자 월세 지원","C","경상북도","영천시","월세지원금 200,000원 최대 12회 매월 25일 지급","b|WLF00005860|02","영천시 일자리노사과","054-330-6707","",4],["유기질 퇴비 생산재료 지원","C","경상북도","봉화군","축분, 수피 등 자가퇴비 생산 재료 지원 톤당 40,000원(보조50%)","g|1006145|524000000174","농업기술과 친환경과학농업팀","054-679-6877","",4],["청년근로자 사랑채움 사업","C","경상북도","의성군","청년근로자 자산형성 지원 · 2년 만기예금, 960만원+이자 · 청년 적립금 480만원(매월 20만원…","g|2128356|515000000168","경상북도경제진흥원","054-470-8598","",4],["청년근로자 지역정착 행복원룸사업","C","경상북도","구미시","청년근로자 월 최대 10만원 지원","b|WLF00005990|02","경북경영자총협회","054-461-5522","",4],["대구 남구 주거지원형 일자리 인큐베이팅 하우스 사업","C","대구광역시","남구","시니어일자리 인큐베이팅 센터 '이룸채' 입주 대상자 선정 시 최대 4년까지 주거공간 제공 및 이룸채 1층 공동체사업단 노인일자리 제공…","b|WLF00006672|02","대구광역시 남구청 복지지원과","053-664-2525","",4],["중소 제조기업 근로자 기숙사 임차비 지원","C","대구광역시","달성군","기숙사 이용 근로자 1명 당 월 최대 30만원 한도 내 지원 · 사 업 명 : 중소 제조기업 근로자 기숙사 임차비 지원사업 · 사업기간…","g|1000105|348000000334","달성군 경제산업과","053-668-2623","",4],["대전 서구 고등 ·대학생 장학금(소상공인)","C","대전광역시","서구","중위소득 100% 이하의 소상공인 가정 자녀로 가정형편, 학업성적 등을 종합적으로 고려하여 지급 · 고등학생 100만원…","g|2110135|366000000127","자치행정과","042-288-2783","",4],["소상공인 경영안정자금지원","C","대전광역시","서구","❍ 사업목적: 경기침제로 피해가 극심한 소상공인의 애로 해소를 위하여 신용보증재단 등을 활용한 소상공인 경영안정자금 지원 ❍ 지원대상:…","g|2100002|366000000117","대전서구청지역경제과","042-288-2433","",4],["사회공헌일자리사업","C","부산광역시","사상구","최저시급 + 4대보험","b|WLF00002706|02","사상구청 일자리경제과","051-310-5204","",4],["50+ 사회공헌 일자리 지원","C","서울특별시","광진구","50+세대들에게 참신하고 유익한 일자리를 제공하여 지속적인 사회참여 기회를 제공 · 인생이모작 프로그램, 자격증 취득반 연계 일자리 지원","g|803505|304000000158","광진구 교육지원과","024-50-9767","",4],["강북구 배달플랫폼 종사자 고용보험료 지원 사업","C","서울특별시","강북구","지원기간 동안 배달플랫폼 종사자가 납부한 고용보험료의 50% 지원(월 최대 15,000원까지 지원)","b|WLF00006325|02","강북구청 일자리청년과","029-01-2647","",4],["고령자 취업 및 일자리사업 지원","C","서울특별시","마포구","프로그램 참여","b|WLF00002603|02","어르신동행과 어르신지원팀","023-153-8858","",4],["광진형 소상공인 특별보증추천 지원(광진형 특별융자)","C","서울특별시","광진구","담보력이 부족하여 자금조달에 어려움을 겪고 있는 광진구 소상공인에게 최대 7천만원까지 보증 지원 · 상환조건 : 서울신용보증재단 규정에…","g|803639|304000000165","서울신용보증재단 1577-6119","","",4],["도봉형 어르신 일자리사업","C","서울특별시","도봉구","활동조건: 월 30시간(1일 3시간, 10일) 만근 시, 활동비 290,000원 지급- 지급일: 익월 5일","b|WLF00005874|02","도봉구청 어르신장애인과","022-091-3057","",4],["소상공인 손실보상금 지원(현장신청 지원)","C","서울특별시","광진구","코로나19로 정부의 집합금지·영업시간 제한 방역조치를 이행한 소상공인에 대한 보상 · 업체별 손실규모에 비례해 맞춤형 보상금을 산정해…","g|803799|304000000186","광진구 지역경제과","024-50-7359","",4],["소상공인 손실보상금 지원(현장신청 지원)","C","서울특별시","성동구","코로나시기 어려움을 겪은 소상공인들에게 손실보상 지원","g|2161916|303000000326","손실보상시스템 1533-3300","","",4],["소상공인 영업소 출입 통행로로 사용하는 경우 도로점용료 감면(10%)","C","서울특별시","종로구","감면대상 · 차량진출입로 도로점용 수허가자 중 점용지에서 사업장을 운영하는 소상공인 · 소상공인 기준 : 아래 조건을 모두 충족하여야…","g|2100606|300000000137","재무과 재산관리2팀","022-148-1495","",4],["장애인 일자리 지원","C","서울특별시","도봉구","장애인 일자리 지원","b|WLF00001852|02","도봉구청 어르신장애인과","022-091-3075","",4],["장애인 일자리박람회","C","서울특별시","중랑구","구인업체와 구직자간 1:1 현장 면접 및 채용 개별맞춤형 취업상담, 직업훈련기관 안내 이력서 작성, 면접방법 등 취업지원 컨설팅","b|WLF00002795|02","중랑구청 장애인복지과","022-094-2472","",4],["종로구 동행일자리사업","C","서울특별시","종로구","동행일자리사업 개요 저소득 취업취약 계층에게 지역사회에 필요한 공공일자리를 직접 제공하여 생계를 한시적으로 지원하고 자활 의지를…","g|2100912|300000000164","종로구 일자리정책과","022-148-2305","",4],["취약계층을 위한 공공일자리 제공","C","서울특별시","영등포구","추진근거: 2026년 서울 동행일자리 사업 종합지침(2025.11.) · 사업기간: 2026. 1. ~ 12…","g|2167719|318000000414","일자리경제과","022-670-4124","",4],["취업 상담·알선 서비스 제공(종로 일자리플러스센터 운영)","C","서울특별시","종로구","전문직업상담사와 1:1 맞춤형 취업상담 · 구직능력 향상을 위한 직업훈련 안내 · 양질의 일자리 발굴 및 취업알선 · 취업역량강화를…","g|2100616|300000000149","일자리정책과","022-148-2304","",4],["플랫폼 배달노동자 산재보험 지원","C","서울특별시","영등포구","2026년 산재보험료 납부액의 90% 지원 (인당 10만원 한도)","b|WLF00006518|02","서울특별시 영등포구 일자리경제과","022-670-3441","",4],["플랫폼 종사자 고용산재보험료 지원 사업","C","서울특별시","도봉구","지원기간 동안 배달플랫폼 종사자가 납부한 고용보험료의 50% 지원(월 최대 15,000원까지 지원)","b|WLF00006329|02","도봉구 지역경제과","022-091-2864","",4],["행복일자리사업","C","서울특별시","광진구","광진구민 대상 공공일자리 제공 · 채용인원 : 368명(상반기 184명, 하반기 184명) · 채용분야 : 지역사회 문제해결을 위한…","g|803611|304000000161","광진구청 일자리청년과","024-50-7056","",4],["노인일자리 및 사회활동 지원사업","C","세종특별자치시","세종특별자치시","노인이 일자리와 사회활동을 통하여 활동적이고 생산적인 노후생활을 영위할 수 있도록 지원함으로써 노인의 건강과 복지를 증진","b|WLF00004019|02","세종시청 노인장애인과","044-300-3812","",4],["소상공인 신규채용 인건비 지원사업","C","울산광역시","울주군","❍ 자격 기준 - 소상공인 ∘ 울주군 관내에서 영업 중인 소상공인 ∘ 신청일 기준 상시근로자 5인 미만(제조, 운수, 건설…","b|WLF00006464|02","울산경제일자리진흥원","052-283-7168","",4],["소상공인 보증지원","C","인천광역시","연수구","담보가 부족한 기업 대상 신용보증서 발급을 통해 금융기관 등으로부터 자금을 지원 받을 수 있도록 하는 서비스","g|809017|352000000111","인천신용보증재단","032-811-9533","",4],["소상공인 보증지원제도","C","인천광역시","서해구","소기업, 소상공인 특례보증 지원사업 · 담보력이 부족한 관내 소기업 및 소상공인에 특례보증을 통한 저금리 신용대출 지원 · 보증한도 :…","g|809004|356000000117","서해구청 경제정책과","032-560-4435","",4],["소상공인 특례보증","C","인천광역시","계양구","사업개요 · 사업목적 : 담보력이 없는 소상공인의 은행대출 지원 · 사업기간 : ~ 한도자금 소진 시까지 · 보증한도 : 업체당…","g|809102|355000000112","계양구청 일자리정책과","032-450-5523","",4],["소상공인 특례협약보증 이차보전 지원","C","인천광역시","영종구","지원내용 · 특례보증 : 경영자금 2천만원 이내, 시설개선자금 3천만원 이내 · 협약보증 : 개소 당 1억 원 이내 · 이차보전 :…","g|808925|349000000116","인천광역시 영종구 경제지원과","032-760-7363","",4],["시각장애인 일자리","C","인천광역시","서해구","시각장애인 안마사가 경로당을 순환 방문하여 안마서비스 제공","g|1002928|356000000108","노인장애인과","032-560-4314","",4],["시각장애인 일자리 지원","C","인천광역시","계양구","시각장애인 안마사가 관내 경로당을 순회하며 어르신들에게 안마서비스 제공","g|1006380|355000000110","노인장애인복지과","032-450-5855","",4],["시간제청년근로자 장려금 지원","C","인천광역시","강화군","근무시간당 1천원, 1일 5시간 5천원, 월 10만원 한도 내에서 근무일수에 따라 장려금 지급 x 2년간 지급","g|1005376|357000000117","일자리경제과","032-930-3618","",4],["중소기업 및 소상공인 특례보증 대상 이차보전","C","인천광역시","옹진군","중소기업 및 소상공인 특례보증 대상 이차보전 · 특례보증을 통해 대출받은 소상공인에 이자 지원","g|809022|358000000125","경제정책과","032-899-2513","",4],["중소기업 및 소상공인 특례보증 지원사업","C","인천광역시","제물포구","담보가 부족한 기업 대상 신용보증재단 추천을 통해 금융기관 등으로부터 자금을 지원 받을 수 있도록하는 서비스 # 융자대상별 한도액 ·…","g|809020|350000000115","제물포구청 일자리경제과 기업지원팀","032-745-3134","",4],["2026년 디지털 소상공인 전환 지원사업","C","전남광주통합특별시","영광군","스마트기술 기기 도입 시 최대 1백만 원 한도 지원 ※ 세부내용: 영광군 대표누리집 공고문 참고","g|2110229|497000000137","영광군청 인구일자리과","061-350-5466","",4],["2026년 소상공인 온라인 판로 확대 지원","C","전남광주통합특별시","영광군","영광군 관내 소상공인에게 교육 및 컨설팅을 통한 온라인 판로 확대 지원","g|2133620|497000000639","일자리경제과 소상공인팀","061-350-5466","",4],["2026년 영광군 소상공인 경영안정자금 이차보전 지원","C","전남광주통합특별시","영광군","신청일(2026. 4. 1.)이후 영광군과 협약 체결된 금융기관과의 대출에 따른 이자 일부 지원 ※ 이차보전: 최대 2년간 3% ※…","g|2180620|497000000644","일자리경제과 소상공인팀","061-350-5466","",4],["2026년 영광군 소상공인 신용보증수수료 지원","C","전남광주통합특별시","영광군","영광군 소상공인 신용보증수수료 최대 0.8%(2년분) 지원","g|2180618|497000000643","일자리경제과 소상공인팀","061-350-5466","",4],["강진품애 청년일자리 장려금 지원사업","C","전남광주통합특별시","강진군","1인당 최대 100만 원 모바일 강진사랑상품권(제로페이) 지급 - (1차) 1년 이상 근속 시, 50만원 - (2차) 1년 6개월 이상…","b|WLF00004923|02","강진군 인구정책과","061-430-3077","",4],["디지털 소상공인 1만 양성사업 보조금 지원","C","전남광주통합특별시","보성군","디지털 전환 업체별 최대 100만원 한도 지원 · 기초지원: 스마트오더, 디지털메뉴 보드, 웨이팅 보드 등 · 중정지원: 무인판매기…","g|2116601|489000000415","보성군 경제교통과","061-850-5493","",4],["북구 소상공인 디딤돌 3무 특례보증 지원","C","전남광주통합특별시","북구","지원대상 : 북구 소상공인 · 지원내용 : 북구 소상공인 대상 3무 특례보증 대출 지원 · 무담보 : 2천만원 한도(재창업자 3천만원…","g|2188519|582000000001","소상공인지원과 금융지원팀 0624106683","","",4],["북구 저신용 소상공인 포용금융 이차보전 지원","C","전남광주통합특별시","북구","지원대상 : 북구 저신용 소상공인(5등급 이하) · 지원내용 : 금융기관 취급 서민금융형 상품의 2025. 3. 4…","g|2188520|582000000002","소상공인지원과 금융지원팀","062-410-6683","",4],["소상공인 융자금 보증수수료 지원","C","전남광주통합특별시","완도군","완도군 소상공인 융자금 이차보전금 지급 및 신용보증재단 보증서 발급 수수료 지원 · 이차보전금 : 최대 5천만원 x 3% x…","g|1003477|499000000128","경제교통과","061-550-5198","",4],["소상공인 지원","C","전남광주통합특별시","곡성군","소상공인 카드수수료 지원 : 연 매출 3억 이하 관내 주소지 및 사업장을 두고있는 소상공인, 전전년도 카드매출액의 0…","g|1005653|486000000122","도시경제과","061-360-8711","",4],["소상공인 지원","C","전남광주통합특별시","해남군","업체당 3천만원 이내(2년거치, 일시상환) 2년간 3%(연 최대 150만원) · 특례보증 대출 수수료(0…","g|1006406|493000000137","경제산업과","061-530-5353","",4],["소상공인 카드수수료 지원","C","전남광주통합특별시","서구","지원대상 : 2025년 연매출액 2억원 이하( 부가세포함) 관내 소상공인 · 지원내용 : 2025년 카드매출액의 0…","g|2174025|360000000259","광주서구청 민생경제과","062-601-0375","",4],["소상공인 카드수수료 지원","C","전남광주통합특별시","함평군","전년도 카드 매출액의 0.8% 지원(최대 40만원)","g|1000944|496000000109","인구경제과","061-320-1734","",4],["소상공인 특례보증 대출이자 지원","C","전남광주통합특별시","서구","전남광주통합특별시 서구에 사업장을 둔 소상공인이 금융기관에서 경영안정자금을 대출받을 수 있도록 광주신용보증재단이 특례보증서를 발급해주는…","g|2174316|360000000258","전남광주 통합특별시 서구청 민생경제과","062-601-0375","",4],["소상공인 희망길라잡이 운영","C","전남광주통합특별시","서구","☐ 지원내용 · 경영환경개선 : 점포당 최대 200만원 시설개선비 지원 · 옥외간판 교체, 내/외부 시설수리, 화장실 개선…","g|2174024|360000000257","민생경제과","062-601-0373","",4],["완도군 소상공인연합회 운영비 보조금 지원","C","전남광주통합특별시","완도군","완도군 소상공인연합회 법정운영비 보조","g|805992|499000000152","완도군 경제교통과","061-550-5198","",4],["중소조선기업 신규 채용 근로자 4대보험료 지원","C","전남광주통합특별시","영암군","사업기간 : 2026. 1. ~ 12. · 사업내용 : 2026년 영암군에 거주하고 있는 근로자를 신규 채용한 관내 중소조선기업에게…","g|2104639|494000000200","영암군청 기업지원과 기업지원팀","061-470-6884","",4],["관외 이동 근로자 및 학생 열차운임비 지원","C","전북특별자치도","익산시","지원대상 : 익산시에 주민등록을 두고 열차 정기승차권을 이용해 관외 지역으로 이동하는 근로자 및 학생(재학생) ※ 지원 대상자가…","g|2167919|468100000006","익산시청 기획예산과","063-859-5043","",4],["다이로움 일자리사업","C","전북특별자치도","익산시","일반노무( 불법광고물정비, 공원 및 가로변 환경정비 등)- 익산시 현안사업 근로지원","b|WLF00002171|02","익산시 청년일자리과","063-859-5292","",4],["보훈단체일자리사업","C","전북특별자치도","전주시","1) 지급금액 - 일자리 대상 : 1일 4시간 근무(1일43,880원 지급)","b|WLF00002104|02","전주시 복지환경국 생활복지과","063-281-5131","",4],["소상공인 아이돌봄지원사업","C","전북특별자치도","부안군","관내 소상공인 및 그 종사자 : 아이돌봄 지원 정부지원시간 초과 후 (가구당 480시간 이내 지원)- 생후 3개월이상- 12세 이하","b|WLF00006624|02","부안군 교육청소년과 드림스타트팀 0635804291","","",4],["소상공인 지원","C","전북특별자치도","순창군","총사업비 50%(부가가치세 제외), 최대 3천만원까지 지원 - 시설개보수, 주요장비, 비품구입비 등","g|1002270|477000000112","경제교통과","063-650-1336","",4],["순창군 경력단절여성 시간제일자리 지원사업","C","전북특별자치도","순창군","2026년도 기준 최저시급을 기준으로 참여근로자의 인건비 50%와 참여근로자의 4대보험금(사업장부담금)의 50%를 참여기업에게 지원","b|WLF00005636|02","순창군청 행정복지국 주민복지과 여성가족친화팀","063-650-1258","",4],["순창군 청년근로자 종자통장 지원사업","C","전북특별자치도","순창군","청년이 월 150,000원 적립시 행정에서 월 300,000원 매칭 지원 (2년만기)","b|WLF00005173|02","순창군청 행정복지국 정주정책과","063-650-1562","",4],["익산시 소상공인 역량강화 지원","C","전북특별자치도","익산시","소상공인의 상호우호 협력증대 및 역량강화 · 선진지견학을 통한 벤치마킹 및 해당지역 소상공인들과의 교류 실시","g|1003079|468000000119","소상공인과","063-859-5995","",4],["익산형 뉴딜일자리사업","C","전북특별자치도","익산시","기존 공공일자리와 다른 성격의 일자리 사업으로 단순생계형 일자리 사업에서 시민생활 편의제공과참여자에게 일경험 제공 및 직무능력 배양을…","b|WLF00004566|02","익산시 청년일자리과","063-859-7359","",4],["노인고용촉진장려금 지원","C","제주특별자치도","서귀포시","지원금액 : 1인 고용시 월 200,000원○ 지원인원 : 1개업체당 5인(월 1,000천원) 한도내○ 지원시기 : 분기별 익월 25일…","b|WLF00002005|02","서귀포시청 노인복지과","064-760-2515","",4],["장애인 고용촉진장려금 지원사업","C","제주특별자치도","서귀포시","장애인고용장려금 지원 단가(월) o 여성 : 장애의 정도가 심한 장애(65만원), 장애의 정도가 심하지 않은 장애(45만원) o 남성…","b|WLF00002026|02","서귀포시 장애인복지과","064-760-4961","",4],["저소득 한부모가족 자립지원(직업훈련비)","C","제주특별자치도","서귀포시","1인당/월 300천원/6개월이내","b|WLF00001727|02","서귀포시 여성가족과","064-760-2473","",4],["근로자 이주정착지원금 지급","C","충청남도","보령시","근로자 이주정착 지원금 · 1년 이상 주민등록 유지 의향시 전입세대원 1인당 50만원(1년 더 유지 의향 시 50만원을 추가로 신청…","g|1003929|451000000138","지역경제과","041-930-3718","",4],["소상공인 카드가맹점 카드수수료 지원","C","충청남도","공주시","전년도 총매출액 5억 이하 카드가맹점 중 사업자등록증 상의 소재지가 공주시인 소상공인카드매출액(최대 60만원 지원) · 카드 매출액…","g|2191225|450000000169","공주시청 경제과","041-840-8286","",4],["아산시 대체인력 근로자 인센티브 지원사업","C","충청남도","아산시","? 지원대상 및 기준 · (지원대상) · 고용노동부 육아휴직 대체인력 지원금을 지원받는(우선지원대상기업) 사업장에서 근무하는 육아휴직…","g|2188216|452000000353","일자리경제과","041-540-2047","",4],["예산형청년전입근로자정착지원","C","충청남도","예산군","월 최대 50만원 지원 (최대24개월) · 청년 전입근로자 전입근로수당 월 20만원 지원 · 가족 동반 전입 시(본인 포함 3인 이상)…","g|2128395|461000000307","경제과","041-339-7285","",4],["자활참여자 직업훈련비 지원","C","충청남도","서산시","지원내용 : 취·창업 관련 직업훈련비 및 자격증 취득비 지원 · 지원금액 : 1인 연 최대 100만원","g|1004693|453000000192","사회복지과 기초생활팀","041-660-2313","",4],["장애인 일자리 사업 안내","C","충청남도","서산시","일반형 일자리 : 만 18세 이상 장애인복지법상 등록된 미취업 장애인 · 복지일자리 · 참여형(만 18세 이상 장애인복지법상 등록된…","g|2188616|453000000445","경로장애인과","041-660-2258","",4],["중소기업(제조업) 청년근로자 교통비 지원","C","충청남도","보령시","모바일 보령사랑상품권(chak) 지급","b|WLF00006508|02","충청남도 보령시 지역경제과 기업유치지원팀","041-930-3736","",4],["지역우수인재 고용촉진 지원","C","충청남도","아산시","아산시과 협약 체결 후 지역 청년 채용일로부터 6개월 이상 고용 유지 중인 기업에 360만원의 고용보조금 지급","g|2169730|452000000328","아산시 일자리경제과","041-540-2147","",4],["천안형 청년 채용연계 프로그램 사업","C","충청남도","천안시","① 채용연계 프로그램 : 취업기술 향상 및 직장적응 프로그램 제공 + 기업정보제공 및 정규직채용연계 ② 취업러닝메이트 : 불안정한…","g|2170436|449000000522","천안청년센터 이음","041-900-2030","",4],["청년근로자 연봉 지원","C","충청남도","보령시","청년근로자 연봉지원 : 관내 5명 이상 중소, 중견 제조업체(보령시에 공장등록되어있어야함) 내국인 근로자 중 만18~만45세/ 세전연봉…","g|1006005|451000000148","지역경제과","041-930-3718","",4],["소상공인 경영개선(점포환경) 지원","C","충청북도","옥천군","소상공인 경영개선(점포환경) 지원 · 지원내용: 점포 환경개선, 내부시설 지원, 경영관리 물품, 안전·위생시설 등 ※ 물품 구입…","g|2116907|443000000662","옥천군 경제과","043-730-3713","",4],["소상공인 점포환경개선 지원","C","충청북도","충주시","소상공인 점포환경 개선 지원 · 지원대상 : 사업장 및 대표자 주소지를 충주시에 두고 6개월 이상 사업을 영위하고 있는 소상공인 ·…","g|1003570|439000000849","경제과","043-850-6015","",4],["외국인계절근로자 도입 운영 지원","C","충청북도","제천시","만 20세 이상 50세 이하 외국인계절근로자 · 제천시에 주소를 두고 결혼 후 2년 이상 경과한 이주여성의 가족 및 계절근로 MOU체결…","g|1003461|440000000115","농업정책과","043-641-6802","",4],["청년 소상공인 점포 임차료 지원","C","충청북도","보은군","월 최대 30만원(임차료) 지원 / 1년간 지원","g|2169538|442000000662","보은군 미래전략과","043-540-3708","",4],["한부모가족 세대주 직업훈련비 지원","C","충청북도","청주시","법정 저소득 한부모가족 세대주에게 직업훈련비 지원 · 1인 최대 200만원","g|1005505|571000000141","여성가족과","043-201-1782","",4]],"skipped":0};
+/* 외부 목록 자료 없음 — 공식 창구·지원사업 안내는 #p6·#p7 화면에 직접 적었습니다. */
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -615,8 +559,8 @@ const TILES = [
   { k: "p3", lb: "토탈서비스", h: "공단 토탈서비스", s: "웹 · 업무상담 · 전산오류", a: "#5B7BEE", b: "#3A54D8", ic: "headset" },
   { k: "p4", lb: "푸른씨앗<br>임금채권", h: "푸른씨앗 · 임금채권보장", s: "50인 미만 퇴직연금 · 대지급금", a: "#B848DA", b: "#8A26BD", ic: "sprout" },
   { k: "p5", lb: "재활보상", h: "산재 보상 · 재활", s: "산재보상 · 재활지원 · 사업주 의무", a: "#19A9D8", b: "#0C7CA6", ic: "shield" },
-  { k: "p6", lb: "고용복지+<br>센터", h: "고용복지+센터 찾기", s: "전국 134곳 · 관할·전화·지도", a: "#FBC22E", b: "#EDA21A", ic: "pin" },
-  { k: "p7", lb: "공단·지역<br>지원사업", h: "공단·지역 지원사업", s: "시·도별 검색 · 정부24·복지로 원문", a: "#4FBBF6", b: "#2B95DD", ic: "doc" },
+  { k: "p6", lb: "공단·정부<br>창구", h: "공단·정부 공식 창구", s: "전화·누리집 바로 연결", a: "#FBC22E", b: "#EDA21A", ic: "pin" },
+  { k: "p7", lb: "공단·정부<br>지원사업", h: "공단·정부 지원사업", s: "두루누리·푸른씨앗·기업지원금", a: "#4FBBF6", b: "#2B95DD", ic: "doc" },
   { k: "p8", lb: "근로자용<br>안내문", h: "근로자용 안내문", s: "사업주가 출력·공유하는 한 장", a: "#F474B7", b: "#DC3F92", ic: "print" },
 ];
 
@@ -626,18 +570,7 @@ $("#grid").innerHTML = TILES.map((t) => `
     <svg viewBox="0 0 24 24">${ICON[t.ic]}</svg></span><span class="lb">${t.lb}</span></button>`).join("");
 
 TILES.forEach((t) => { const el = document.getElementById(t.k); if (el && !el.dataset.built) el.dataset.built = "1"; });
-$("#basisline").innerHTML = `타일을 누르면 상세 안내가 열립니다. 고른 지역은 다음에 열 때도 기억합니다.<br>` +
-  `화면 기준 2026. 12. 12. · 고용복지+센터·지역 사업 자료: ${esc(DATA.src)} (${esc(ymd(DATA.asof))} 점검)`;
-
-function myRegionText() {
-  const s = get("hub.sido"), g = get("hub.sigungu");
-  return s ? (g ? s + " " + g : s) : "";
-}
-function paintRegion() {
-  const t = myRegionText();
-  $("#myregion").textContent = t || "아직 고르지 않음";
-  $("#myregion").style.color = t ? "var(--teal)" : "var(--sub)";
-}
+$("#basisline").innerHTML = `타일을 누르면 상세 안내가 열립니다. 화면 기준 2026. 12. 13.`;
 
 /* ---------- view switching ---------- */
 let current = "home";
@@ -674,7 +607,6 @@ document.addEventListener("click", (e) => {
   }
 });
 window.addEventListener("popstate", () => { show((location.hash || "#home").slice(1), { fromHash: true, from: current }); });
-$("#pickregion").addEventListener("click", () => { show("p6"); });
 
 /* ---------- detail bodies ---------- */
 const BACK = (t) => `
@@ -826,7 +758,7 @@ ${scAreasHTML()}
 
   <div class="sc-acts">
     <button type="button" class="btn pri" id="scReset">결과 다시 계산하기</button>
-    <button type="button" class="btn" data-go="p7">공단·지역 지원사업 보기</button>
+    <button type="button" class="btn" data-go="p7">공단·정부 지원사업 보기</button>
   </div>
 </div>
 
@@ -1153,222 +1085,8 @@ ${BACK(TILES[7])}
 })();
 
 
-/* ---------- P6: 고용복지+센터 ---------- */
-const csido = $("#csido"), csg = $("#csg");
-const sidoOpts = ['<option value="">시·도 전체</option>']
-  .concat(DATA.sido.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`)).join("");
-csido.innerHTML = sidoOpts;
-
-function fillSigungu() {
-  const s = get("hub.sido"), g = get("hub.sigungu");
-  if (!s) {
-    csg.innerHTML = '<option value="">시·도를 먼저 고르세요</option>';
-    csg.disabled = true;
-    csg.value = "";
-    return;
-  }
-  csg.disabled = false;
-  const list = SIGUNGU[s] || [];
-  if (g && !list.includes(g)) set("hub.sigungu", "");
-  csg.innerHTML = ['<option value="">시·군·구 전체</option>']
-    .concat(list.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`)).join("");
-  csg.value = list.includes(g) ? g : "";
-}
-
-/* 관할 표기(「A시ㆍB군」, 「경기도 수원시」, 「고양시 덕양구」)를 시·군·구 이름으로 풀어 쓴다 */
-const CROSS = { "철원군": "강원특별자치도", "고령군": "경상북도", "가평군": "경기도" }; /* 센터와 시·도가 다른 관할 */
-function gParts(c) {
-  const out = [];
-  c.g.forEach((raw) => {
-    let prov = c.s, inCity = false;
-    raw.replace(/\([^)]*\)/g, "").split(/[ㆍ·․,]|\s및\s/).forEach((p) => {
-      let w = p.trim().split(/\s+/).filter(Boolean);
-      if (w.length > 1 && /(도|특별시|광역시)$/.test(w[0])) { prov = DATA.sido.includes(w[0]) ? w[0] : c.s; w = w.slice(1); }
-      if (!w.length || DATA.sido.includes(w[0])) return;
-      if (w.length === 1 && inCity && /구$/.test(w[0])) return; /* 같은 시의 다른 구 */
-      inCity = w.length > 1 && /시$/.test(w[0]);
-      if (/(시|군|구)$/.test(w[0])) out.push({ prov: CROSS[w[0]] || prov, name: w[0] });
-    });
-  });
-  return out;
-}
-const SIGUNGU = {};
-DATA.centers.forEach((c) => {
-  c._g = gParts(c);
-  c._g.forEach((x) => { (SIGUNGU[x.prov] = SIGUNGU[x.prov] || []).push(x.name); });
-});
-Object.keys(SIGUNGU).forEach((k) => { SIGUNGU[k] = Array.from(new Set(SIGUNGU[k])).sort((a, b) => a.localeCompare(b, "ko")); });
-
-function matchCenters(sido, sigungu) {
-  let list = DATA.centers.filter((c) => (!sido ? true : c.s === sido));
-  let fellBack = false;
-  if (sigungu) {
-    const stem = sigungu.replace(/(특별시|광역시|특별자치시|특별자치도|시|군|구)$/, "");
-    const byName = (c) => stem.length >= 2 && c.n.startsWith(stem);
-    const own = (c) => c._g.some((x) => x.name === sigungu && x.prov === sido) || byName(c);
-    const hit = list.filter(own);
-    if (hit.length) list = hit;
-    else {
-      const anyHit = DATA.centers.filter((c) => c._g.some((x) => x.name === sigungu && x.prov === sido));
-      if (anyHit.length) { list = anyHit; fellBack = true; }
-    }
-  }
-  return { list, fellBack };
-}
-
-function centerCard(c, dist) {
-  const badge = !c.u
-    ? '<span class="dot warn">누리집 없음</span>'
-    : c.sc === "parent"
-      ? '<span class="dot warn">전용 페이지 없음</span>'
-      : '<span class="dot">누리집 확인</span>';
-  const j = c.g.length ? `관할 <b>${esc(c.g.join(" · "))}</b>` : "관할 지역 안내 없음";
-  const d = dist != null ? `<span> · 약 ${dist < 1 ? Math.round(dist * 1000) + "m" : dist.toFixed(1) + "km"}</span>` : "";
-  const web = c.u
-    ? `<a class="btn" href="${esc(c.u)}"><svg viewBox="0 0 24 24">${ICON.web}</svg>${c.sc === "parent" ? "시·군·구청" : "누리집"}</a>`
-    : "";
-  const map = c.lat && c.lng
-    ? `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}"><svg viewBox="0 0 24 24">${ICON.pin}</svg>지도</a>`
-    : "";
-  const tel = c.p ? `<a class="btn pri" href="tel:${esc(c.p.replace(/[^0-9]/g, ""))}">${esc(c.p)}</a>` : "";
-  return `<div class="cc">
-    <div class="cc-h"><b>${esc(c.n)}</b>${badge}</div>
-    <p class="cc-m">${j}${d}${c.a ? " · " + esc(c.a) : ""}</p>
-    ${c.sc === "parent" ? '<p class="cc-m">이 기관은 따로 만든 누리집이 없어 시·군·구청 첫 화면으로 연결합니다.</p>' : ""}
-    <div class="cc-b">${tel}${web}${map}</div></div>`;
-}
-
-let cShown = 12, cAll = [];
-function renderCenters() {
-  const s = get("hub.sido"), g = get("hub.sigungu");
-  const { list, fellBack } = matchCenters(s, g);
-  cAll = list;
-  const shown = list.slice(0, cShown);
-  $("#ccount").innerHTML = s
-    ? `<em>${esc(g || s)}</em> 관련 <em>${num(list.length)}곳</em>${fellBack ? " · 관할이 다른 시·도에 있는 센터" : ""}`
-    : `전국 <em>${num(DATA.centers.length)}곳</em> · 시·도를 고르면 좁혀집니다`;
-  $("#clist").innerHTML = list.length
-    ? shown.map((c) => centerCard(c)).join("")
-    : `<div class="empty">이 지역을 관할로 둔 센터를 찾지 못했습니다.<br>시·도를 「전체」로 두고 가까운 센터를 확인해 보세요.</div>`;
-  $("#cmore").hidden = list.length <= cShown;
-  $("#ccredit").textContent = "자료: " + DATA.src + " · 점검 " + ymd(DATA.asof);
-}
-$("#cmore").addEventListener("click", () => { cShown += 24; renderCenters(); });
-
-csido.addEventListener("change", () => {
-  set("hub.sido", csido.value);
-  set("hub.sigungu", "");
-  fillSigungu();
-  cShown = 12; paintRegion(); renderCenters(); renderServices();
-});
-csg.addEventListener("change", () => {
-  set("hub.sigungu", csg.value);
-  cShown = 12; paintRegion(); renderCenters(); renderServices();
-});
-
-$("#clearRegion").addEventListener("click", () => {
-  set("hub.sido", ""); set("hub.sigungu", "");
-  csido.value = ""; ssido.value = ""; $("#cnear").innerHTML = "";
-  fillSigungu(); cShown = 12; paintRegion(); renderCenters(); renderServices();
-  $("#geoMsg").textContent = "저장한 지역을 지웠습니다.";
-});
-
-/* ---------- 내 위치 ---------- */
-function haversine(a, b, c, d) {
-  const R = 6371, dLa = (c - a) * Math.PI / 180, dLo = (d - b) * Math.PI / 180;
-  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin(dLo / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
-$("#geoBtn").addEventListener("click", () => {
-  const msg = $("#geoMsg");
-  if (!navigator.geolocation) { msg.textContent = "이 기기에서는 위치를 쓸 수 없습니다. 시·도를 고르세요."; return; }
-  msg.textContent = "위치를 확인하는 중…";
-  navigator.geolocation.getCurrentPosition((pos) => {
-    const la = pos.coords.latitude, lo = pos.coords.longitude;
-    const near = DATA.centers
-      .filter((c) => c.lat && c.lng)
-      .map((c) => ({ c, d: haversine(la, lo, c.lat, c.lng) }))
-      .sort((x, y) => x.d - y.d).slice(0, 3);
-    $("#cnear").innerHTML = `<p class="count">내 위치에서 가까운 센터 <em>3곳</em></p>` +
-      near.map((n) => centerCard(n.c, n.d)).join("");
-    msg.textContent = "가까운 순서로 위에 표시했습니다. 정확한 주소는 전화로 확인하세요.";
-  }, () => {
-    msg.textContent = "위치를 받지 못했습니다. 시·도를 골라 찾으세요.";
-  }, { timeout: 8000, maximumAge: 60000 });
-});
-
-/* ---------- P7: 지원사업 ---------- */
-const ssido = $("#ssido"), sq = $("#sq");
-ssido.innerHTML = ['<option value="">지역 전체</option>']
-  .concat(DATA.sido.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`)).join("");
-$("#p7sub").textContent = `${num(DATA.services.length)}건 · 근로자·소상공인·일자리`;
-
-function svcURL(u) {
-  if (u.startsWith("b|")) { const [, id, tp] = u.split("|"); return "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=" + id + "&wlfareInfoReldBztpCd=" + tp; }
-  if (u.startsWith("g|")) { const [, seq, id] = u.split("|"); return "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=" + seq + "&bnefType=all&svcId=" + id; }
-  return u;
-}
-const SCOPE = { N: ["전국", ""], P: ["지역", "p"], C: ["지역", "c"] };
-const SHORT = { "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천",
-  "전남광주통합특별시": "광주·전남", "대전광역시": "대전", "울산광역시": "울산", "세종특별자치시": "세종",
-  "경기도": "경기", "강원특별자치도": "강원", "충청북도": "충북", "충청남도": "충남",
-  "전북특별자치도": "전북", "경상북도": "경북", "경상남도": "경남", "제주특별자치도": "제주" };
-let sShown = 18, sCache = [], sMode = "";
-
-function servicesFor() {
-  const sido = ssido.value, k = sq.value.trim().toLowerCase();
-  return DATA.services.filter((s) => {
-    if (sMode === "comwel" && s[8] !== "comwel") return false;
-    if (sMode === "nation" && s[1] !== "N") return false;
-    if (sido) {
-      if (s[1] === "P" && s[2] !== sido) return false;
-      if (s[1] === "C" && s[2] !== sido) return false;
-    }
-    if (k) {
-      const t = (s[0] + " " + s[4] + " " + s[2] + " " + s[3]).toLowerCase();
-      if (!t.includes(k)) return false;
-    }
-    return true;
-  });
-}
-
-function renderServices() {
-  sCache = servicesFor();
-  const list = sCache.slice(0, sShown);
-  $("#scount").innerHTML = `표시 <em>${num(list.length)}</em> / 전체 <em>${num(sCache.length)}</em>건` +
-    (sMode === "comwel" ? " · 근로복지공단 사업" : sMode === "nation" ? " · 전국 사업" : "");
-  $("#slist").innerHTML = list.length ? list.map((s) => {
-    const [lb, cls] = SCOPE[s[1]] || ["", ""];
-    const region = s[1] === "N" ? "전국" : (s[3] || SHORT[s[2]] || s[2] || "지역");
-    const who = s[6] || "공단·정부24";
-    const tel = s[7] ? `<a href="tel:${esc(s[7].replace(/[^0-9]/g, ""))}">${esc(s[7])}</a>` : "";
-    return `<div class="sv">
-      <div class="sv-t"><b>${esc(s[0])}</b><span class="chip ${cls}">${esc(region)}</span></div>
-      ${s[4] ? `<p>${esc(s[4])}</p>` : ""}
-      <div class="sv-f"><span class="who">${esc(who)}</span>
-        <span class="sv-a">${tel}<a href="${esc(svcURL(s[5]))}">원문 ›</a></span></div></div>`;
-  }).join("") : `<div class="empty">찾는 사업이 없습니다.<br>검색어를 짧게(예: 「소상공인」) 바꾸거나 지역을 「전체」로 두고 찾아 보세요.</div>`;
-  $("#smore").hidden = sCache.length <= sShown;
-}
-
-sq.addEventListener("input", () => { sMode = ""; sShown = 18; renderServices(); });
-ssido.addEventListener("change", () => {
-  if (ssido.value) set("hub.sido", ssido.value);
-  sShown = 18; renderServices(); paintRegion(); renderCenters();
-});
-$("#smore").addEventListener("click", () => { sShown += 24; renderServices(); });
-document.querySelectorAll("[data-quick]").forEach((b) => b.addEventListener("click", () => {
-  const q = b.dataset.quick;
-  document.querySelectorAll("[data-quick]").forEach((x) => x.style.borderColor = "");
-  sq.value = "";
-  if (q === "reset") { sMode = ""; ssido.value = ""; }
-  if (q === "comwel") { sMode = "comwel"; ssido.value = ""; }
-  if (q === "nation") { sMode = "nation"; ssido.value = ""; }
-  if (q === "mine") { sMode = ""; ssido.value = get("hub.sido") || ""; }
-  if (q !== "reset") b.style.borderColor = "var(--teal)";
-  sShown = 18; renderServices();
-}));
-$("#scredit").textContent = "자료: " + DATA.src + " · " + ymd(DATA.asof) + " 정리";
+/* ---------- P6·P7 ----------
+   공식 창구와 지원사업 안내는 위 화면(#p6, #p7)에 직접 적었습니다. */
 
 /* ---------- 안내문 파일 ---------- */
 $("#dlNotice").addEventListener("click", () => {
@@ -1404,20 +1122,12 @@ $("#printNotice").addEventListener("click", () => {
 })();
 
 /* ---------- init ---------- */
-csido.value = DATA.sido.includes(get("hub.sido")) ? get("hub.sido") : "";
-if (!csido.value && get("hub.sido")) set("hub.sido", "");
-fillSigungu();
-ssido.value = get("hub.sido") || "";
-paintRegion();
-renderCenters();
-renderServices();
 function hardenLinks(root) {
   root.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
 }
 hardenLinks(document);
 new MutationObserver(() => hardenLinks(document)).observe($("#main"), { childList: true, subtree: true });
 if (location.hash) show(location.hash.slice(1), { fromHash: true });
-if (get("hub.sido")) { $("#geoMsg").textContent = "저장해 둔 지역으로 먼저 찾아 두었습니다. 위치로 더 좁힐 수 있습니다."; }
 </script>
 </body>
 </html>

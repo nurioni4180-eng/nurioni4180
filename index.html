@@ -1,74 +1,1133 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우리 사업장 · 우리동네 톺아보기</title>
-<meta name="description" content="2027년 소득기반 고용보험 전환 안내와 우리동네 관공서·공공사업을 한 화면에서 찾는 정적 HTML 안내 화면입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 사업장 톺아보기 · 개선본</title>
+<meta name="description" content="2027 소득기반 전환, 푸른씨앗·두루누리, 공단·정부 창구와 지원사업을 한 화면에서 보는 사업장 안내 화면입니다. 개인이 만든 안내 자료이며 근로복지공단 공식 서비스가 아닙니다.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F766E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <style>
+:root{
+  --bg:#EDF4F2; --bg2:#F6FAF9; --card:#FFFFFF; --ink:#10201D; --sub:#5B6E69;
+  --line:#DEE8E5; --teal:#0F766E; --teal-2:#0B5A54; --soft:#E7F3F1;
+  --warn:#8A4B06; --warnbg:#FDF0DE; --tint:#F1F7F5;
+  --shadow:0 14px 40px -18px rgba(12,60,54,.35);
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --bg:#F6F3EC; --card:#FFFFFF; --ink:#211D17; --ink2:#5D574D; --ink3:#8B8478;
-    --line:rgba(33,29,23,.10); --brand:#0E7C6B; --brand-soft:#E4F3EF;
-    --shadow:0 18px 40px -28px rgba(38,32,24,.55);
+    --bg:#101A18; --bg2:#16211F; --card:#182523; --ink:#EAF2F0; --sub:#9DB3AD;
+    --line:#2A3A37; --teal:#3EC7B4; --teal-2:#7ADFD0; --soft:#1C2F2C;
+    --warn:#F0C588; --warnbg:#2B2318; --tint:#1A2624;
+    --shadow:0 16px 40px -20px rgba(0,0,0,.7);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#141210; --card:#1D1A16; --ink:#F3EFE7; --ink2:#C3BCB0; --ink3:#948C80;
-      --line:rgba(255,255,255,.10); --brand:#5FD3BE; --brand-soft:#14342E;
-      --shadow:0 18px 40px -28px rgba(0,0,0,.9);
-    }
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
-  }
-  main{max-width:720px; margin:0 auto; padding:56px 22px 72px}
-  h1{font-size:26px; line-height:1.35; margin:0 0 10px; letter-spacing:-.01em}
-  .lede{margin:0 0 34px; color:var(--ink2); font-size:15px}
-  .links{display:grid; gap:14px}
-  a.card{
-    display:block; text-decoration:none; color:inherit; background:var(--card);
-    border:1px solid var(--line); border-radius:22px; padding:22px 22px 20px;
-    box-shadow:var(--shadow); transition:transform .16s ease, border-color .16s ease;
-  }
-  a.card:hover, a.card:focus-visible{transform:translateY(-2px); border-color:var(--brand)}
-  .card .kicker{display:inline-block; font-size:12px; font-weight:700; color:var(--brand);
-    background:var(--brand-soft); border-radius:999px; padding:3px 10px; margin-bottom:10px}
-  .card h2{font-size:19px; margin:0 0 6px; letter-spacing:-.01em}
-  .card p{margin:0; color:var(--ink2); font-size:14px}
-  .card .go{display:block; margin-top:14px; font-size:13.5px; font-weight:700; color:var(--brand)}
-  footer{margin-top:38px; color:var(--ink3); font-size:12.5px; line-height:1.7}
-  footer a{color:var(--ink2)}
-  @media (prefers-reduced-motion: reduce){ a.card{transition:none} }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-size:16px; line-height:1.55;
+  font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all; overflow-wrap:anywhere;
+  background:
+    radial-gradient(900px 520px at 6% -12%, rgba(23,184,164,.18) 0%, transparent 62%),
+    radial-gradient(760px 460px at 102% 2%, rgba(96,132,236,.16) 0%, transparent 60%),
+    var(--bg);
+  min-height:100vh;
+  padding:16px 14px calc(30px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:840px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+
+/* ---------- home board ---------- */
+.board{
+  background:var(--card); border:1px solid var(--line); border-radius:28px;
+  padding:20px 16px 16px; box-shadow:var(--shadow);
+}
+.board-h{display:flex;align-items:center;gap:10px}
+.board-h h1{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif; font-weight:400;
+  font-size:clamp(21px,5.9vw,29px); letter-spacing:-.6px; margin:0; line-height:1.15;
+}
+.av{
+  width:clamp(48px,12.4vw,52px); height:clamp(48px,12.4vw,52px); border-radius:50%;
+  background:linear-gradient(160deg,#E4F7F2,#CFE6FF); padding:0; flex:0 0 auto; overflow:hidden;
+  box-shadow:0 6px 16px -7px rgba(15,118,110,.5), 0 0 0 1px rgba(15,118,110,.14);
+}
+.av svg{display:block;width:100%;height:100%}
+.av img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;
+  font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--teal);
+  background:var(--soft);border-radius:999px;padding:5px 11px;
+}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;margin-top:18px}
+.tile{
+  display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;
+  border-radius:22px;padding:4px 0 2px;transition:transform .16s ease;
+}
+.tile:active{transform:scale(.95)}
+.tile:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.sq{
+  width:100%;aspect-ratio:1/1;max-width:96px;border-radius:27%;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(152deg,var(--a),var(--b));
+  box-shadow:0 10px 20px -10px var(--b), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.sq::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(120% 80% at 18% 6%, rgba(255,255,255,.42), rgba(255,255,255,0) 58%);
+}
+.sq svg{width:42%;height:42%;position:relative;z-index:1;fill:none;stroke:#fff;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.lb{
+  font-family:Pretendard,system-ui,sans-serif;
+  font-size:clamp(11.5px,3.2vw,13.5px); font-weight:600; line-height:1.3; letter-spacing:-.45px;
+  color:#33443F; text-align:center; word-break:keep-all; max-width:100%;
+  min-height:2.6em;
+}
+@media (prefers-color-scheme: dark){.lb{color:#D3E2DE}}
+@media (min-width:600px){
+  .board{padding:26px 24px 22px;border-radius:32px}
+  .grid{gap:24px 26px;margin:22px auto 0;max-width:620px;grid-template-columns:repeat(4,minmax(0,112px));justify-content:center}
+  .lb{font-size:14px}
+  .sq{max-width:110px}
+}
+.ticker{
+  display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:13px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+}
+.tk{flex:1 1 0;min-width:0}
+.tk small{display:block;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:var(--teal);letter-spacing:-.5px;line-height:1.25}
+.tk b i{font-style:normal;font-size:12px;font-family:Pretendard,sans-serif;font-weight:700;margin-left:3px}
+.tk-sep{width:1px;align-self:stretch;background:var(--line)}
+.basis{margin:14px 4px 0;font-size:12px;color:var(--sub);line-height:1.6}
+
+/* ---------- views ---------- */
+.view{display:none}
+.view.on{display:block;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.ph-sq{
+  width:46px;height:46px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(152deg,var(--a),var(--b));
+  box-shadow:0 8px 16px -10px var(--b), inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden;
+}
+.ph-sq svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.ph-txt{min-width:0;flex:1 1 auto}
+.ph h2{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(18px,4.8vw,22px);margin:0;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph p{margin:1px 0 0;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{
+  width:42px;height:42px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 14px -12px rgba(0,0,0,.5);
+}
+.back svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.back:active{transform:scale(.95)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:15px 15px 14px;margin:0 0 11px;
+}
+.card h3{
+  font-family:Jua,sans-serif;font-weight:400;font-size:16.5px;margin:0 0 9px;
+  display:flex;align-items:center;gap:8px;letter-spacing:-.3px;
+}
+.card h3 .k{
+  font-family:Pretendard,sans-serif;font-size:11px;font-weight:800;color:var(--teal);
+  background:var(--soft);border-radius:7px;padding:3px 7px;letter-spacing:0;
+}
+.card p{margin:0;font-size:14.5px;color:#31433E}
+.card p+p{margin-top:8px}
+@media (prefers-color-scheme: dark){.card p{color:#C8D8D4}}
+.bul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px;color:#31433E}
+@media (prefers-color-scheme: dark){.bul{color:#C8D8D4}}
+.bul li{position:relative;padding-left:17px;line-height:1.5}
+.bul li::before{
+  content:"";position:absolute;left:3px;top:.58em;width:6px;height:6px;border-radius:2px;
+  background:var(--teal);opacity:.55;
+}
+.bul b{font-weight:700;color:var(--ink)}
+@media (prefers-color-scheme: dark){.bul b{color:#fff}}
+
+.note{
+  display:flex;gap:10px;border-radius:16px;padding:13px 14px;margin:0 0 11px;
+  background:var(--soft);font-size:14px;color:var(--teal-2);line-height:1.5;
+}
+.note div>b:first-child{display:block;font-size:14.5px;margin-bottom:2px}
+.note svg{width:20px;height:20px;flex:0 0 auto;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.note.pre{background:var(--warnbg);color:var(--warn)}
+.tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:-.2px;
+  padding:3px 7px;border-radius:7px;background:var(--soft);color:var(--teal);
+  vertical-align:1.5px;white-space:nowrap;
+}
+.tag.pre{background:#FBE3C4;color:#7A4304}
+@media (prefers-color-scheme: dark){.tag.pre{background:#4A3617;color:#F5CE96}}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:410px){.links{grid-template-columns:1fr}}
+.lnk{
+  display:flex;align-items:center;justify-content:flex-start;gap:9px;
+  padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.3px;
+}
+.lnk:active{transform:scale(.985)}
+.lnk svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lnk.span2{grid-column:1/-1}
+.acts{display:grid;gap:8px}
+.act{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;
+  border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;
+}
+.act .ico{
+  width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:var(--soft);
+  display:grid;place-items:center;
+}
+.act .ico svg{width:21px;height:21px;fill:none;stroke:var(--teal);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.act b{display:block;font-size:15.5px;letter-spacing:-.3px}
+.act small{display:block;font-size:12.5px;color:var(--sub);font-weight:400}
+.act .go{margin-left:auto;color:var(--sub);flex:0 0 auto}
+.fine{font-size:12px;color:var(--sub);line-height:1.55;margin:10px 2px 0}
+
+/* ---------- controls ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:10px 14px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;
+  letter-spacing:-.3px;cursor:pointer;
+}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.pri{background:#0F766E;border-color:#0F766E;color:#fff}
+.btn.pri svg{stroke:#fff}
+.btn:active{transform:scale(.985)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- 자가진단 2편 (p2) ---------- */
+.sc-start{padding:14px 15px 13px}
+.sc-start-h{display:flex;gap:10px;align-items:flex-start}
+.sc-start-h b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;letter-spacing:-.3px;line-height:1.3}
+.sc-start-h p{margin:3px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
+.sc-meter{height:8px;border-radius:999px;background:var(--soft);margin:12px 0 7px;overflow:hidden}
+.sc-meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#17B8A4,#0F766E);transition:width .3s ease}
+.sc-meter-l{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.2px}
+.sc-meter-l b{color:var(--teal)}
+.sc-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.sc-cta .btn{flex:1 1 140px}
+.sc-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 0;text-align:center}
+.sc-legend>div{display:grid;justify-items:center;gap:4px;min-width:0}
+.sc-legend b{font-weight:800;padding:3px 8px;border-radius:999px;font-size:11.5px;line-height:1.4}
+.sc-legend small{font-size:11px;color:var(--sub);line-height:1.3;letter-spacing:-.2px}
+.sc-legend>div:nth-child(1) b{background:#DCF5EE;color:#0A564F}
+.sc-legend>div:nth-child(2) b{background:#FCF0D8;color:#7C5306}
+.sc-legend>div:nth-child(3) b{background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-legend>div:nth-child(1) b{background:#153B35;color:#9BE9DB}
+  .sc-legend>div:nth-child(2) b{background:#3A2E18;color:#F0CE8E}
+  .sc-legend>div:nth-child(3) b{background:#3B241C;color:#F3B49C}
+}
+
+.sc-card{padding:14px 15px 16px}
+.sc-card-h{display:flex;gap:9px;align-items:flex-start}
+.sc-no{
+  flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--teal);
+  display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px;
+}
+.sc-card-h h3{margin:0;font-size:15.5px;line-height:1.35;display:block}
+.sc-card-h small{display:block;margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45;letter-spacing:-.2px}
+.sc-q{padding:0;margin-top:14px}
+.sc-q + .sc-q{border-top:1px solid var(--line);padding-top:13px}
+.sc-qt{display:flex;gap:7px;margin:0;font-size:14px;line-height:1.5;color:#31433E;letter-spacing:-.2px}
+@media (prefers-color-scheme: dark){.sc-qt{color:#C8D8D4}}
+.sc-qn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--teal);margin-top:3px;min-width:11px}
+.sc-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.sc-opt{
+  min-height:42px;padding:8px 4px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--sub);font-size:13px;font-weight:700;letter-spacing:-.3px;
+  cursor:pointer;transition:border-color .12s ease,background-color .12s ease,color .12s ease;
+}
+.sc-opt:active{transform:scale(.98)}
+.sc-opt:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sc-opt.on.good{border-color:#0F766E;background:#DCF5EE;color:#0A564F}
+.sc-opt.on.part{border-color:#C08A1E;background:#FCF0D8;color:#7C5306}
+.sc-opt.on.bad{border-color:#C0563A;background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-opt.on.good{background:#153B35;border-color:#3EC7B4;color:#9BE9DB}
+  .sc-opt.on.part{background:#3A2E18;border-color:#D9A94A;color:#F0CE8E}
+  .sc-opt.on.bad{background:#3B241C;border-color:#D97451;color:#F3B49C}
+}
+
+.sc-res{margin-top:2px}
+.sc-hero{
+  border-radius:20px;padding:15px 15px 13px;margin:0 0 11px;text-align:center;
+  background:linear-gradient(180deg,#E9F6F2,#F4FAF8);border:1px solid #D7EAE4;
+}
+@media (prefers-color-scheme: dark){
+  .sc-hero{background:linear-gradient(180deg,#162925,#132220);border-color:#263B37}
+}
+.sc-hero-k{margin:0;font-size:13px;font-weight:800;color:var(--teal-2);letter-spacing:-.2px}
+.sc-gauge{position:relative;width:min(230px,76%);margin:4px auto 0}
+.sc-gauge svg{display:block;width:100%;height:auto}
+.g-tr{fill:none;stroke:#DCE8E4;stroke-width:15;stroke-linecap:round}
+@media (prefers-color-scheme: dark){.g-tr{stroke:#2C423D}}
+.g-va{
+  fill:none;stroke:#0F766E;stroke-width:15;stroke-linecap:round;
+  transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1),stroke .3s ease;
+}
+.sc-hero[data-st="보통"] .g-va{stroke:#2F9E8B}
+.sc-hero[data-st="부족"] .g-va{stroke:#C08A1E}
+.sc-hero[data-st="취약"] .g-va{stroke:#C0563A}
+.sc-gnum{
+  position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:center;gap:2px;
+}
+.sc-gnum b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(36px,10.4vw,44px);line-height:1;letter-spacing:-1.5px}
+.sc-gnum span{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:2px}
+.sc-hero-s{margin:9px 0 0;font-size:13px;font-weight:700;color:var(--teal-2);line-height:1.5;letter-spacing:-.2px}
+.sc-hero-demo{
+  margin:9px 0 0;padding:8px 10px;border-radius:11px;background:var(--warnbg);color:var(--warn);
+  font-size:11.5px;font-weight:700;line-height:1.5;text-align:left;letter-spacing:-.2px;
+}
+
+.sc-bars{display:grid;gap:11px;margin-top:3px}
+.sc-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 42px 52px;align-items:center;gap:8px}
+.sc-bl{font-size:13px;font-weight:800;letter-spacing:-.3px}
+.sc-tr{height:9px;border-radius:999px;background:#E6EFEC;overflow:hidden;min-width:0}
+@media (prefers-color-scheme: dark){.sc-tr{background:#23332F}}
+.sc-tr i{display:block;height:100%;width:0;border-radius:999px;background:#0F766E;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.sc-bar[data-st="보통"] .sc-tr i{background:#2F9E8B}
+.sc-bar[data-st="부족"] .sc-tr i{background:#C08A1E}
+.sc-bar[data-st="취약"] .sc-tr i{background:#C0563A}
+.sc-bv{font-size:13px;font-weight:800;text-align:right;letter-spacing:-.3px}
+.sc-pill{font-size:11px;font-weight:800;text-align:center;padding:3px 0;border-radius:999px;letter-spacing:-.2px}
+.sc-bar[data-st="양호"] .sc-pill{background:#DCF5EE;color:#0A564F}
+.sc-bar[data-st="보통"] .sc-pill{background:#E2F2EF;color:#0D6B62}
+.sc-bar[data-st="부족"] .sc-pill{background:#FCF0D8;color:#7C5306}
+.sc-bar[data-st="취약"] .sc-pill{background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-bar[data-st="양호"] .sc-pill{background:#153B35;color:#9BE9DB}
+  .sc-bar[data-st="보통"] .sc-pill{background:#17332F;color:#86D6C9}
+  .sc-bar[data-st="부족"] .sc-pill{background:#3A2E18;color:#F0CE8E}
+  .sc-bar[data-st="취약"] .sc-pill{background:#3B241C;color:#F3B49C}
+}
+
+.sc-todos{margin-top:1px}
+.sc-todo{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;
+  width:100%;padding:9px 0;text-align:left;cursor:pointer;
+}
+.sc-todo + .sc-todo{border-top:1px solid var(--line)}
+.sc-todo:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.sc-cb{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.6px solid #C4D4CF;background:var(--card);
+  display:grid;place-items:center;transition:background-color .15s ease,border-color .15s ease;
+}
+@media (prefers-color-scheme: dark){.sc-cb{border-color:#3E5651}}
+.sc-cb svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.sc-todo[aria-checked="true"] .sc-cb{background:#0F766E;border-color:#0F766E}
+.sc-todo[aria-checked="true"] .sc-cb svg{opacity:1}
+.sc-tt{font-size:13.5px;line-height:1.45;color:var(--ink);letter-spacing:-.2px;min-width:0}
+.sc-todo[aria-checked="true"] .sc-tt{color:var(--sub)}
+.sc-bdg{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--tint);color:var(--sub);border:1px solid var(--line);letter-spacing:-.2px;
+}
+.sc-bdg.done{background:#DCF5EE;color:#0A564F;border-color:#BCE8DE}
+.sc-bdg.weak{background:#FBE1D9;color:#96361D;border-color:#F4CCC0}
+.sc-bdg.mid{background:#FCF0D8;color:#7C5306;border-color:#F2E0B8}
+.sc-bdg.link{background:var(--soft);color:var(--teal);border-color:transparent}
+@media (prefers-color-scheme: dark){
+  .sc-bdg.done{background:#153B35;color:#9BE9DB;border-color:#254B44}
+  .sc-bdg.weak{background:#3B241C;color:#F3B49C;border-color:#513026}
+  .sc-bdg.mid{background:#3A2E18;color:#F0CE8E;border-color:#4C3C1D}
+  .sc-bdg.link{background:#1C2F2C;color:#7ADFD0;border-color:transparent}
+}
+.sc-acts{display:grid;gap:8px;margin:12px 0 13px}
+.sc-acts .btn{width:100%}
+@media (min-width:760px){
+  .sc-res{display:grid;grid-template-columns:300px minmax(0,1fr);gap:11px;align-items:start}
+  .sc-hero{margin:0;grid-row:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .sc-res>.card{margin:0}
+  .sc-acts{grid-column:1/-1;grid-template-columns:1fr 1fr;margin:0 0 12px}
+}
+
+/* ---------- notice paper ---------- */
+.paper{
+  background:#fff;color:#16211E;border:1px solid #D8E2DF;border-radius:5px;
+  padding:20px 18px 18px;box-shadow:0 10px 26px -18px rgba(10,50,45,.5);
+  font-size:13.5px;line-height:1.62;
+}
+.paper .ph-top{border-bottom:2px solid #0F766E;padding-bottom:10px;margin-bottom:14px}
+.paper h3{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:0 0 3px;color:#0B3F3A;letter-spacing:-.5px}
+.paper .sub{font-size:11.5px;color:#5B6E69;margin:0}
+.paper h4{font-size:13.5px;margin:14px 0 6px;color:#0F766E;letter-spacing:-.3px}
+.paper ul{margin:0;padding-left:16px}
+.paper li{margin:2px 0}
+.paper table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+.paper th,.paper td{border:1px solid #DCE5E2;padding:6px 7px;text-align:left;vertical-align:top}
+.paper th{background:#F1F7F5;color:#0B4F49;font-weight:700;white-space:nowrap}
+.paper .foot{margin-top:14px;padding-top:9px;border-top:1px dashed #D8E2DF;font-size:11px;color:#4F605B;line-height:1.5}
+
+/* ---------- 접근성·인쇄 보강 ---------- */
+.skip{position:absolute;left:-999px;top:0;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:0 0 10px 0;z-index:10}
+.skip:focus{left:0}
+.btn:focus-visible,.lnk:focus-visible,.act:focus-visible,.back:focus-visible,.ph-sq:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ph h2:focus{outline:none}
+.privacy{margin:8px 4px 0;font-size:12px;color:var(--sub);line-height:1.6}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;padding:0}
+  body.print-notice .view:not(#p8),body.print-notice #p8>:not(.paper){display:none!important}
+  body.print-notice .paper{border:0;box-shadow:none;padding:0}
+  @page{size:A4;margin:16mm}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>우리 사업장 · 우리동네 톺아보기</h1>
-  <p class="lede">2027년 소득기반 고용보험 전환 안내와, 우리동네 관공서·공공사업을 한 화면에서 찾는 두 가지 정적 안내 화면입니다.</p>
+<a class="skip" href="#main">본문 바로가기</a>
+<noscript><p style="padding:16px">이 화면은 자바스크립트를 켜야 열립니다. 상담은 근로복지공단 1588-0075로 하세요.</p></noscript>
+<main class="wrap" id="main">
 
+  <!-- ============ HOME ============ -->
+  <section class="view on" id="home">
+    <div class="board">
+      <div class="eyebrow">2027 소득기반 전환 · 공단 업무 허브</div>
+      <div class="board-h">
+        <h1>우리 사업장 톺아보기</h1>
+        <div class="av" aria-hidden="true">
+          <img src="avatar.png" alt="">
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="ticker">
+      <div class="tk">
+        <small>2027. 1. 1. 소득기반 전환까지</small>
+        <b id="ddnum">—</b>
+      </div>
+      <div class="tk-sep"></div>
+      <div class="tk">
+        <small>시행예정(공포 전) 세부기준</small>
+        <b>8건</b>
+      </div>
+    </div>
+    <p class="basis" id="basisline"></p>
+    <p class="privacy">개인이 만든 안내 화면이며 근로복지공단 공식 서비스가 아닙니다. 노무·법률 자문이 아니므로 개별 사안은 공단(1588-0075)·고용노동부(1350) 창구에서 확인하세요.</p>
+  </section>
+
+  <!-- ============ P1 ============ -->
+  <section class="view" id="p1"></section>
+  <!-- ============ P2 ============ -->
+  <section class="view" id="p2"></section>
+  <!-- ============ P3 ============ -->
+  <section class="view" id="p3"></section>
+  <!-- ============ P4 ============ -->
+  <section class="view" id="p4"></section>
+  <!-- ============ P5 ============ -->
+  <section class="view" id="p5"></section>
+
+  <!-- ============ P6 공단·정부 공식 창구 ============ -->
+  <section class="view" id="p6">
+    <div class="ph">
+      <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ph-sq" style="--a:#FBC22E;--b:#EDA21A"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div class="ph-txt"><h2 tabindex="-1">공단·정부 공식 창구</h2><p>전화 한 통, 누리집 한 번</p></div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
+      <div><b>가까운 창구를 직접 찾습니다</b>아래 전화·누리집에서 사업장과 가까운 지사·센터를 찾을 수 있습니다. 상담 전에 사업장 주소와 사업자등록번호를 준비하면 빠릅니다.</div></div>
+
+    <div class="card">
+      <h3><span class="k">전화</span> 바로 거는 상담</h3>
+      <div class="acts">
+        <a class="act" href="tel:15880075"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.4 3.8h3l1.6 4-2 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2z"/></svg></span>
+          <span><b>1588-0075</b><small>근로복지공단 고객센터 · 고용·산재보험</small></span><span class="go">›</span></a>
+        <a class="act" href="tel:1350"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 13.6h2.6v5.2H6a1.6 1.6 0 0 1-1.5-1.6z"/><path d="M19.5 13.6h-2.6v5.2H18a1.6 1.6 0 0 0 1.5-1.6z"/><path d="M16.9 18.8v.7a2 2 0 0 1-2 2h-2.2"/></svg></span>
+          <span><b>1350</b><small>고용노동부 고객상담센터 · 노동상담·신고</small></span><span class="go">›</span></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">누리집</span> 가까운 지사·센터 찾기</h3>
+      <div class="acts">
+        <a class="act" href="https://www.work24.go.kr"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>고용24</b><small>고용센터·고용복지+센터 찾기</small></span><span class="go">›</span></a>
+        <a class="act" href="https://www.comwel.or.kr"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg></span>
+          <span><b>근로복지공단</b><small>지사·고객센터 안내</small></span><span class="go">›</span></a>
+        <a class="act" href="https://www.4insure.or.kr"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M12 9v5.2M9.4 11.6h5.2"/></svg></span>
+          <span><b>4대사회보험 정보연계센터</b><small>가입·보험료 조회</small></span><span class="go">›</span></a>
+      </div>
+    </div>
+
+    <p class="fine">전화번호·주소는 2026. 12. 기준 공단·정부 안내에서 확인해 적었습니다. 기관 이전·통합으로 창구가 바뀔 수 있으니 방문 전에 전화로 확인하세요.</p>
+  </section>
+
+  <!-- ============ P7 공단·정부 지원사업 ============ -->
+  <section class="view" id="p7">
+    <div class="ph">
+      <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="ph-sq" style="--a:#4FBBF6;--b:#2B95DD"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16.5" cy="16" r="3"/><path d="M19 18.4L21 20.6"/></svg></div>
+      <div class="ph-txt"><h2 tabindex="-1">공단·정부 지원사업</h2><p>두루누리 · 푸른씨앗 · 기업지원금</p></div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24"><path d="M12 4.2l8.4 15H3.6z"/><path d="M12 9.6v4.2M12 17.1v.1"/></svg>
+      <div><b>신청 전에 요건을 확인하세요</b>지원 대상·금액·기간은 해마다 바뀝니다. 아래 원문에서 올해 기준을 확인하고 신청하세요.</div></div>
+
+    <div class="card">
+      <h3><span class="k">두루누리</span> 사회보험료 지원</h3>
+      <ul class="bul">
+        <li>근로자 <b>10명 미만</b> 사업장이 대상이고, 고용보험·국민연금 보험료의 <b>80%</b>를 지원합니다(2026년 기준).</li>
+        <li>월평균보수·신규 가입 요건이 있어 신청 전에 대상 여부를 확인해야 합니다. 산재보험·건강보험은 지원 대상이 아닙니다.</li>
+        <li>지원은 신청한 달부터 적용되는 것이 보통이라, 대상이면 미루지 말고 신청하는 편이 좋습니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px"><a class="lnk span2" href="https://www.4insure.or.kr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg>4대사회보험 정보연계센터에서 확인·신청</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">푸른씨앗</span> 중소기업퇴직연금기금</h3>
+      <ul class="bul">
+        <li>상시 <b>50인 미만</b> 사업장이 가입할 수 있는 공적 기금형 퇴직연금입니다. 2027. 1. 1.부터 100인 미만까지 넓어집니다.</li>
+        <li>가입신청일 기준 <b>30인 이하</b>이면서 전년도 고용보험 월평균보수 281만 원 미만인 사업장은 사업주 부담금의 <b>10%</b>를 지원받습니다(2026년 고시 기준).</li>
+      </ul>
+      <div class="links" style="margin-top:10px">
+        <a class="lnk span2" href="https://pension.comwel.or.kr/fund"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13.4c0-3.2 2.6-5.4 6.4-5.4 0 3.8-2.6 5.4-6.4 5.4z"/><path d="M12 13.4c0-3.2-2.6-5.4-6.4-5.4 0 3.8 2.6 5.4 6.4 5.4z"/></svg>푸른씨앗 누리집(가입 신청)</a>
+        <a class="lnk" href="tel:16610075"><svg viewBox="0 0 24 24"><path d="M6.4 3.8h3l1.6 4-2 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2z"/></svg>1661-0075</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">고용24</span> 기업지원금 통합 안내</h3>
+      <ul class="bul">
+        <li>고용장려금·채용지원금 등 기업 지원금을 한곳에서 찾아 신청할 수 있습니다.</li>
+        <li>사업장 정보로 받을 수 있는 지원금을 조회해 볼 수 있습니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px"><a class="lnk span2" href="https://www.work24.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>고용24에서 기업지원금 찾기</a></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">정부24</span> 보조금·복지·기업 공고</h3>
+      <ul class="bul">
+        <li><b>보조금24</b>에서 사업장·개인에게 해당하는 정부 혜택을 한 번에 조회합니다.</li>
+        <li><b>복지로</b>에서 복지서비스를 찾고 신청합니다.</li>
+        <li><b>기업마당</b>에서 중소기업 지원사업 공고를 확인합니다.</li>
+      </ul>
+      <div class="links" style="margin-top:10px">
+        <a class="lnk" href="https://plus.gov.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>보조금24</a>
+        <a class="lnk" href="https://www.bokjiro.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>복지로</a>
+        <a class="lnk" href="https://www.bizinfo.go.kr"><svg viewBox="0 0 24 24"><path d="M7 12h10M13.4 8l4 4-4 4"/></svg>기업마당</a>
+      </div>
+    </div>
+
+    <p class="fine">지원 금액·요건·기간은 매년 바뀝니다. 신청 전에 4대사회보험 정보연계센터·푸른씨앗·고용24·정부24·복지로·기업마당의 원문을 확인하세요. 2026. 12. 기준.</p>
+  </section>
+
+  <!-- ============ P8 안내문 ============ -->
+  <section class="view" id="p8"></section>
+
+</main>
+
+<script>
+/* 외부 목록 자료 없음 — 공식 창구·지원사업 안내는 #p6·#p7 화면에 직접 적었습니다. */
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ymd = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ""); return m ? `${m[1]}. ${+m[2]}. ${+m[3]}.` : (t || ""); };
+const get = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+const num = (n) => n.toLocaleString("ko-KR");
+
+/* ---------- tiles ---------- */
+const ICON = {
+  clip: '<rect x="6" y="5" width="12" height="15" rx="2.5"/><path d="M9.2 5V3.4h5.6V5"/><path d="M9 12.2l2 2 4-4.2"/>',
+  pulse: '<path d="M3 12.5h3.6L9 7.5l3.2 9L15 12.5h6"/>',
+  headset: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 13.6h2.6v5.2H6a1.6 1.6 0 0 1-1.5-1.6z"/><path d="M19.5 13.6h-2.6v5.2H18a1.6 1.6 0 0 0 1.5-1.6z"/><path d="M16.9 18.8v.7a2 2 0 0 1-2 2h-2.2"/>',
+  sprout: '<path d="M12 21v-8"/><path d="M12 13.4c0-3.2 2.6-5.4 6.4-5.4 0 3.8-2.6 5.4-6.4 5.4z"/><path d="M12 13.4c0-3.2-2.6-5.4-6.4-5.4 0 3.8 2.6 5.4 6.4 5.4z"/>',
+  shield: '<path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M12 9v5.2M9.4 11.6h5.2"/>',
+  pin: '<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16.5" cy="16" r="3"/><path d="M19 18.4L21 20.6"/>',
+  print: '<path d="M7 8.4V3.6h10v4.8"/><rect x="3.8" y="8.4" width="16.4" height="7.6" rx="2"/><path d="M7 13.2h10v7.2H7z"/>',
+  phone: '<path d="M6.4 3.8h3l1.6 4-2 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 6a2 2 0 0 1 2-2.2z"/>',
+  web: '<circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/>',
+  alert: '<path d="M12 4.2l8.4 15H3.6z"/><path d="M12 9.6v4.2M12 17.1v.1"/>',
+  arrow: '<path d="M7 12h10M13.4 8l4 4-4 4"/>',
+};
+
+const TILES = [
+  { k: "p1", lb: "자가진단 1편", h: "2027 소득기반 전환", s: "2027. 1. 1. 시행 확정", a: "#17B8A4", b: "#0C8B80", ic: "clip" },
+  { k: "p2", lb: "자가진단 2편", h: "4영역 안정 운영 자가진단", s: "8문항 · 영역별 점수", a: "#F7B23B", b: "#EC8A1B", ic: "pulse" },
+  { k: "p3", lb: "토탈서비스", h: "공단 토탈서비스", s: "웹 · 업무상담 · 전산오류", a: "#5B7BEE", b: "#3A54D8", ic: "headset" },
+  { k: "p4", lb: "푸른씨앗<br>임금채권", h: "푸른씨앗 · 임금채권보장", s: "50인 미만 퇴직연금 · 대지급금", a: "#B848DA", b: "#8A26BD", ic: "sprout" },
+  { k: "p5", lb: "재활보상", h: "산재 보상 · 재활", s: "산재보상 · 재활지원 · 사업주 의무", a: "#19A9D8", b: "#0C7CA6", ic: "shield" },
+  { k: "p6", lb: "공단·정부<br>창구", h: "공단·정부 공식 창구", s: "전화·누리집 바로 연결", a: "#FBC22E", b: "#EDA21A", ic: "pin" },
+  { k: "p7", lb: "공단·정부<br>지원사업", h: "공단·정부 지원사업", s: "두루누리·푸른씨앗·기업지원금", a: "#4FBBF6", b: "#2B95DD", ic: "doc" },
+  { k: "p8", lb: "근로자용<br>안내문", h: "근로자용 안내문", s: "사업주가 출력·공유하는 한 장", a: "#F474B7", b: "#DC3F92", ic: "print" },
+];
+
+/* ---------- home ---------- */
+$("#grid").innerHTML = TILES.map((t) => `
+  <button type="button" class="tile" data-go="${t.k}" aria-label="${esc(t.lb.replace(/<br>/g, " "))}"><span class="sq" style="--a:${t.a};--b:${t.b}">
+    <svg viewBox="0 0 24 24">${ICON[t.ic]}</svg></span><span class="lb">${t.lb}</span></button>`).join("");
+
+TILES.forEach((t) => { const el = document.getElementById(t.k); if (el && !el.dataset.built) el.dataset.built = "1"; });
+$("#basisline").innerHTML = `타일을 누르면 상세 안내가 열립니다. 화면 기준 2026. 12. 13.`;
+
+/* ---------- view switching ---------- */
+let current = "home";
+const BASE_TITLE = document.title;
+const VIEW_IDS = ["home"].concat(TILES.map((t) => t.k));
+function show(k, opt) {
+  if (!VIEW_IDS.includes(k)) k = "home";
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === k));
+  const moved = current !== k;
+  current = k;
+  const t = TILES.find((x) => x.k === k);
+  document.title = t ? t.h + " | " + BASE_TITLE : BASE_TITLE;
+  window.scrollTo(0, 0);
+  if (opt && opt.fromHash) requestAnimationFrame(() => window.scrollTo(0, 0));
+  if (!(opt && opt.fromHash)) {
+    const h = k === "home" ? "" : "#" + k;
+    if (location.hash !== h) { try { history.pushState(null, "", h || location.pathname + location.search); } catch (e) {} }
+  }
+  if (moved) {
+    const f = k === "home" ? document.querySelector('#grid [data-go="' + (opt && opt.from || "") + '"]') : document.querySelector("#" + k + " h2");
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
+}
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]");
+  if (go) { show(go.dataset.go); return; }
+  if (e.target.closest("[data-back]")) { show("home", { from: current }); return; }
+  /* prompt: 링크는 대화형 앱 안에서 시트로 열립니다. 앱 밖에서는 요청 문구를 그대로 보여 줍니다. */
+  const pr = e.target.closest('a[href^="prompt:"]');
+  if (pr) {
+    const text = decodeURIComponent(pr.getAttribute("href").slice(7));
+    const msg = pr.closest(".card, .row").parentNode.querySelector("[data-promptmsg]");
+    if (msg) msg.textContent = "요청 문구: " + text;
+  }
+});
+window.addEventListener("popstate", () => { show((location.hash || "#home").slice(1), { fromHash: true, from: current }); });
+
+/* ---------- detail bodies ---------- */
+const BACK = (t) => `
+  <div class="ph">
+    <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ph-sq" style="--a:${t.a};--b:${t.b}"><svg viewBox="0 0 24 24">${ICON[t.ic]}</svg></div>
+    <div class="ph-txt"><h2 tabindex="-1">${esc(t.h)}</h2><p>${esc(t.s)}</p></div>
+  </div>`;
+
+/* ---------- 자가진단 2편: 문항 · 배점 ---------- */
+const SC_KEY = "woori_hub_v2.sc_";
+const SC_PTS = { good: 100, part: 55, bad: 15 };
+const SC_LBL = { good: "양호", part: "확인필요", bad: "취약" };
+const SC_AREAS = [
+  { k: "a1", short: "임금", name: "임금 지급 여력 · 체불 위험", hint: "지급일과 임금명세서, 최근 6개월 지급 흐름과 여유 자금", qs: [
+    { k: "q1", t: "임금 지급일을 정해 두고 매월 그날에 지급하며, 임금명세서도 교부하고 있나요?" },
+    { k: "q2", t: "최근 6개월 안에 임금이 늦어진 달이 없고, 한 달 치 임금을 지급할 여유 자금이 있나요?" }
+  ]},
+  { k: "a2", short: "퇴직", name: "퇴직금 적립 상태", hint: "적립 방식과 매월 적립, 퇴직 후 14일 안 지급", qs: [
+    { k: "q3", t: "퇴직연금(DC·DB)·푸른씨앗에 적립하거나, 퇴직금 정산액을 매달 떼어 두고 있나요?" },
+    { k: "q4", t: "전용 계좌에 매월 적립하고, 퇴직 후 14일 안에 지급할 수 있나요?" }
+  ]},
+  { k: "a3", short: "산재", name: "산재 · 안전 취약 지점", hint: "신고 상태와 보상 경로, 야간 근무와 사고 대응", qs: [
+    { k: "q5", t: "산재보험 신고 상태와, 산재가 났을 때 보상 신청 경로를 알고 있나요?" },
+    { k: "q6", t: "야간·단독 근무 안전조치가 있고, 사고 때 처리할 담당자가 정해져 있나요?" }
+  ]},
+  { k: "a4", short: "신고", name: "보험 신고 · 부과 준비 상태", hint: "취득신고, 2027년 매월 보수 신고, 두루누리", qs: [
+    { k: "q7", t: "채용 시 취득신고를 입사한 달의 다음 달 15일까지 하고 있나요?" },
+    { k: "q8", t: "2027년 매월 보수 신고를 준비하고, 두루누리 지원 대상인지 확인했나요?" }
+  ]}
+];
+const SC_QS = SC_AREAS.reduce((acc, a) => acc.concat(a.qs), []);
+const SC_TODO = [
+  { k: "t1", a: "a1", t: "임금 지급일과 임금명세서 서식을 정리해 매월 같은 날 지급하기", tag: "공단 지원 연계" },
+  { k: "t2", a: "a2", t: "퇴직연금(DC·DB)·푸른씨앗 적립 내역 확인하기", tag: "공단 지원 연계" },
+  { k: "t3", a: "a3", t: "산재보험 신고 상태와 보상 신청 경로 확인하기", tag: "공단 지원 연계" },
+  { k: "t4", a: "a3", t: "사고 대응 담당자와 비상 연락망 정해 두기", tag: "자가 점검" },
+  { k: "t5", a: "a4", t: "취득신고·매월 보수 신고 일정을 달력에 등록하기", tag: "자가 점검" },
+  { k: "t6", a: "a4", t: "두루누리 지원 대상인지 확인하고 신청하기", tag: "공단 지원 연계" },
+  { k: "t7", a: "", t: "근로자용 안내문을 출력해 사업장에 게시하기", tag: "자가 점검" }
+];
+const SC_DEMO = { q1: "part", q2: "bad", q3: "good", q4: "good", q5: "part", q6: "part", q7: "good", q8: "part" };
+const scStage = (s) => (s >= 80 ? "양호" : s >= 60 ? "보통" : s >= 40 ? "부족" : "취약");
+const scIdx = (k) => SC_QS.findIndex((q) => q.k === k) + 1;
+
+function scAreasHTML() {
+  return SC_AREAS.map((a, i) => `
+  <div class="card sc-card">
+    <div class="sc-card-h"><span class="sc-no">${i + 1}</span><div style="min-width:0">
+      <h3>${esc(a.name)}</h3><small>${esc(a.hint)}</small>
+    </div></div>
+    ${a.qs.map((q) => `
+    <div class="sc-q" data-q="${q.k}">
+      <p class="sc-qt"><span class="sc-qn">${scIdx(q.k)}</span><span>${esc(q.t)}</span></p>
+      <div class="sc-opts" role="radiogroup" aria-label="문항 ${scIdx(q.k)}. ${esc(q.t)}">
+        ${["good", "part", "bad"].map((v) => `<button type="button" class="sc-opt ${v}" role="radio" aria-checked="false" data-ans="${q.k}" data-v="${v}">${SC_LBL[v]}</button>`).join("")}
+      </div>
+    </div>`).join("")}
+  </div>`).join("");
+}
+
+const P = {
+  p1: () => `
+${BACK(TILES[0])}
+<div class="note"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  <div><b>2027. 1. 1. 시행이 확정됐습니다</b>가입·부과 기준이 근로시간에서 <b>소득</b>으로 바뀌는 개편입니다. 확정 법률 3건을 기준으로 정리했고, 세부 기준 8건은 아직 <b>시행예정(공포 전)</b>입니다.</div></div>
+
+<div class="card">
+  <h3><span class="k">바뀌는 것</span> 사업장이 준비할 세 가지</h3>
+  <ul class="bul">
+    <li>가입·적용 제외 기준이 <b>근로시간(월 60시간)</b>에서 <b>소득 기준</b>으로 바뀝니다. 2027. 1. 1. 전에 취득한 사람은 최초 이직 전까지 자격이 유지됩니다.</li>
+    <li>보험료를 <b>월 보수 기준</b>으로 부과하고, 사업장은 <b>매월 보수 신고</b>를 합니다. 2026년분 보수총액은 2027. 3. 15.까지 신고합니다.</li>
+    <li><b>상용근로소득 간이지급명세서</b>를 2027. 1. 1. 지급분부터 매월(지급일이 속한 달의 다음 달 말일까지) 제출합니다. 신고한 소득자료와 국세 자료가 서로 맞아야 합니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">확정 / 미확정</span> 어디까지 확정됐나</h3>
+  <ul class="bul">
+    <li><b>확정</b> · 2027. 1. 1. 시행, 소득 기준 적용 제외, 월 보수 기준 부과와 매월 보수 신고 <span class="tag">확정</span></li>
+    <li><b>시행예정(공포 전)</b> · 월 소득 80만 원 기준, 보수 합산 신청, 노무제공자 4개 직종 확대, 실업급여 보험료율 1.8%→2.0% <span class="tag pre">시행예정</span></li>
+  </ul>
+  <p style="margin-top:9px">시행령·시행규칙 8건이 공포되기 전이라, 위 기준을 사업주에게 <b>확정 절차</b>로 안내하면 안 됩니다. 공포 여부는 국가법령정보센터에서 확인하세요. 이 화면은 2026. 12. 12. 기준이며 스스로 갱신되지 않습니다.</p>
+  <div class="links" style="margin-top:10px"><a class="lnk span2" href="https://www.law.go.kr"><svg viewBox="0 0 24 24">${ICON.web}</svg>국가법령정보센터에서 공포 여부 확인</a></div>
+</div>
+
+<div class="card">
+  <h3><span class="k">바로 가기</span> 설명 사이트와 자료</h3>
   <div class="links">
-    <a class="card" href="woori-hub-v2/">
-      <span class="kicker">사업주용</span>
-      <h2>우리 사업장 톺아보기</h2>
-      <p>2027년 전환 자가진단, 푸른씨앗·임금채권, 산재 보상, 고용복지+센터, 지역 지원사업, 근로자용 안내문.</p>
-      <span class="go">열기 →</span>
-    </a>
-    <a class="card" href="woori-town-hub/">
-      <span class="kicker">지역·생활</span>
-      <h2>우리동네 톺아보기</h2>
-      <p>전국 관공서 7,820곳과 복지·공공사업 11,427건을 고른 시·군·구 기준으로 찾아봅니다.</p>
-      <span class="go">열기 →</span>
-    </a>
+    <a class="lnk span2" href="https://woori-demo.vercel.app/"><svg viewBox="0 0 24 24">${ICON.web}</svg>「우리 사업장 바로알기」 사이트</a>
+    <a class="lnk" href="https://woori-demo.vercel.app/calc"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>모의계산기</a>
+    <a class="lnk" href="https://woori-demo.vercel.app/video"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>직원 교육영상(7분)</a>
+    <a class="lnk" href="https://woori-demo.vercel.app/forms"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>표준서식 작성</a>
+    <a class="lnk" href="https://woori-demo.vercel.app/guide"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>1쪽 안내문 PDF</a>
+    <a class="lnk span2" href="https://woori-demo.vercel.app/basis"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>개정 근거(12. 9. 개정)</a>
+  </div>
+</div>
+<p class="fine">2026. 12. 11. 기준 사이트(woori-demo.vercel.app) 구성입니다. 링크는 새 창으로 열립니다. 2026. 12. 12.에 일곱 경로가 모두 사이트에 있는 것을 확인했습니다.</p>`,
+
+  p2: () => `
+${BACK(TILES[1])}
+<div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
+  <div><b>8문항 · 4영역 · 5분</b>사업주가 직접 답하는 안정 운영 자가진단입니다. 점수보다 <b>어느 영역이 약한지</b>를 보는 데 씁니다.</div></div>
+
+<div class="card sc-start">
+  <div class="sc-start-h"><div style="min-width:0">
+    <b>문항에 답하면 바로 점수가 나옵니다</b>
+    <p>답은 이 기기에만 저장하고, 사업장 이름·사업자번호는 받지 않습니다.</p>
+  </div></div>
+  <div class="sc-meter"><i id="scProgBar"></i></div>
+  <div class="sc-meter-l"><span id="scProgTxt">0 / 8문항 답함</span><span>4영역 × 2문항</span></div>
+  <div class="sc-cta">
+    <button type="button" class="btn" id="scDemo">예시 점수로 미리보기</button>
+    <button type="button" class="btn pri" id="scJump" hidden>내 결과 보기</button>
+  </div>
+  <div class="sc-legend">
+    <div><b>양호</b><small>이미 하고 있음</small></div>
+    <div><b>확인필요</b><small>일부만·가끔</small></div>
+    <div><b>취약</b><small>거의 못 함</small></div>
+  </div>
+</div>
+
+${scAreasHTML()}
+
+<div class="sc-res" id="scRes" hidden>
+  <div class="sc-hero" id="scHero" data-st="">
+    <p class="sc-hero-k">우리 사업장 안정 점수</p>
+    <div class="sc-gauge">
+      <svg viewBox="0 0 200 112" aria-hidden="true">
+        <path class="g-tr" d="M16 104 A84 84 0 0 1 184 104"/>
+        <path class="g-va" id="scArc" d="M16 104 A84 84 0 0 1 184 104"/>
+      </svg>
+      <div class="sc-gnum"><b id="scTotal">0</b><span>점</span></div>
+    </div>
+    <p class="sc-hero-s" id="scHeroSub" aria-live="polite"></p>
+    <p class="sc-hero-demo" id="scDemoNote" hidden>예시 점수로 본 미리보기입니다. 문항을 누르면 내 답으로 돌아가고, 8문항을 다 답하면 내 사업장 점수가 됩니다.</p>
   </div>
 
-  <footer>
-    개인이 만든 안내 자료이며 근로복지공단 등 기관의 공식 서비스가 아닙니다. 제도 내용은 기준일 이후 바뀔 수 있으므로 신청·판단 전에는 공고문과 원문 법령을 확인하세요.<br>
-    관공서·사업 자료: korea-public-office-sites, 하온랩(free0z), CC BY 4.0 · <a href="https://github.com/nurioni4180-eng/nurioni4180#readme">저장소 안내 보기</a>
-  </footer>
-</main>
+  <div class="card">
+    <h3>영역별 안정 수준</h3>
+    <div class="sc-bars" id="scBars"></div>
+    <p class="fine" style="margin-top:11px">영역 점수는 2문항을 같은 비중으로 계산하고, 총점은 네 영역의 평균입니다. 단계는 양호 80~100 · 보통 60~79 · 부족 40~59 · 취약 0~39입니다.</p>
+  </div>
+
+  <div class="card">
+    <h3>지금 할 수 있는 개선 항목 <span class="k" id="scTodoCnt">0/7 완료</span></h3>
+    <div class="sc-todos" id="scTodos"></div>
+  </div>
+
+  <div class="sc-acts">
+    <button type="button" class="btn pri" id="scReset">결과 다시 계산하기</button>
+    <button type="button" class="btn" data-go="p7">공단·정부 지원사업 보기</button>
+  </div>
+</div>
+
+<div class="card"><h3><span class="k">두루누리</span> 10명 미만 사업장 보험료 80% 지원</h3>
+  <ul class="bul">
+    <li>근로자 <b>10명 미만</b> 사업장에서 월평균보수 <b>270만 원 미만</b>인 신규 가입 근로자와 그 사업주에게 <b>고용보험·국민연금</b> 보험료의 <b>80%</b>를 지원합니다(2026년 기준). 산재보험·건강보험은 대상이 아닙니다.</li>
+    <li>신규 가입 이력, 재산·소득 제외 기준 등 세부 요건이 있어, 신청 전에 대상 여부를 확인해야 합니다.</li>
+    <li>지원은 신청한 달부터 적용되는 것이 보통이라, 대상이면 미루지 말고 신청하는 편이 좋습니다.</li>
+  </ul>
+  <div class="links" style="margin-top:10px">
+    <a class="lnk" href="https://www.4insure.or.kr"><svg viewBox="0 0 24 24">${ICON.web}</svg>4대보험 정보연계센터</a>
+    <a class="lnk" href="tel:15880075"><svg viewBox="0 0 24 24">${ICON.phone}</svg>1588-0075</a>
+  </div>
+</div>
+<p class="fine">두루누리 요건은 4대보험 정보연계센터 안내를 기준으로 확인해 주세요. 금액·요건은 매년 바뀝니다.</p>
+<p class="fine">점수는 참고용이며 법적 판단을 대신하지 않습니다. 문항 구성은 「우리 사업장 바로알기 2 · 자가진단」의 4영역을 2문항씩 줄인 8문항 판입니다. 2026. 12. 13. 기준.</p>`,
+
+  p3: () => `
+${BACK(TILES[2])}
+<div class="card">
+  <h3><span class="k">연결</span> 바로 쓰는 창구</h3>
+  <div class="acts">
+    <a class="act" href="https://total.comwel.or.kr"><span class="ico"><svg viewBox="0 0 24 24">${ICON.web}</svg></span>
+      <span><b>토탈서비스</b><small>고용·산재보험 신고·조회·증명서</small></span><span class="go">›</span></a>
+    <a class="act" href="tel:15880075"><span class="ico"><svg viewBox="0 0 24 24">${ICON.phone}</svg></span>
+      <span><b>1588-0075</b><small>고용·산재보험 업무 상담</small></span><span class="go">›</span></a>
+    <a class="act" href="tel:18336000"><span class="ico"><svg viewBox="0 0 24 24">${ICON.headset}</svg></span>
+      <span><b>1833-6000</b><small>전산 오류·시스템 장애</small></span><span class="go">›</span></a>
+  </div>
+</div>
+
+<div class="card">
+  <h3><span class="k">구분</span> 어디로 걸어야 하나</h3>
+  <ul class="bul">
+    <li><b>제도·요건·처리 결과</b>가 궁금하면 <b>1588-0075</b>(업무 상담)로.</li>
+    <li><b>사이트가 안 열리거나 화면이 멈추면</b> <b>1833-6000</b>(전산 오류)으로.</li>
+    <li><b>퇴직연금(푸른씨앗·DC·IRP)</b>은 전용 번호 <b>1661-0075</b>입니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">안내</span> 접속이 막힐 때</h3>
+  <p>공단·관공서 사이트는 해외 회선이나 외부망에서 접속이 막히는 경우가 있습니다. 브라우저에 흰 화면이나 <b>400 오류</b>가 뜨면 사내망이나 국내 회선에서 다시 열어 보세요. 전화 상담은 그대로 됩니다.</p>
+</div>
+<p class="fine">토탈서비스 주소·상담 번호는 공단 안내 기준으로 적었습니다. 2026. 12. 기준.</p>`,
+
+  p4: () => `
+${BACK(TILES[3])}
+<div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
+  <div><b>가입과 지원금은 다릅니다</b>푸른씨앗에 가입되는 사업장과 <b>재정지원금</b>을 받는 사업장의 기준이 다릅니다. 31~49인 사업장은 가입은 되지만 지원금 대상이 아닙니다.</div></div>
+
+<div class="card">
+  <h3><span class="k">푸른씨앗</span> 가입 대상</h3>
+  <ul class="bul">
+    <li>상시 <b>50인 미만</b> 사업장이 가입할 수 있고, <b>2027. 1. 1.</b>부터 100인 미만까지 넓어집니다(근로자퇴직급여 보장법 부칙).</li>
+    <li>사업주가 낸 부담금으로 기금을 운용해 근로자에게 퇴직급여를 지급하는 공적 기금형 퇴직연금입니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">지원금</span> 재정지원 대상과 한도</h3>
+  <ul class="bul">
+    <li>가입신청일 기준 <b>상시 30인 이하</b>이면서 <b>전년도 고용보험 월평균보수 281만 원 미만</b>인 사업장 <span class="tag">고시 제2025-130호</span></li>
+    <li>사업주 부담금의 <b>10%</b>를 지원하고, 수수료는 <b>3년간 0원</b>입니다.</li>
+    <li>위 고시는 <b>2026. 12. 31.</b>까지 적용됩니다. 2027년 기준을 정하는 새 고시는 <b>시행예정(공포 전)</b>이라 확정 기준으로 안내할 수 없습니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">안내</span> 신청·문의</h3>
+  <div class="links">
+    <a class="lnk span2" href="https://pension.comwel.or.kr/fund"><svg viewBox="0 0 24 24">${ICON.web}</svg>푸른씨앗 누리집(가입 신청)</a>
+    <a class="lnk" href="tel:16610075"><svg viewBox="0 0 24 24">${ICON.phone}</svg>1661-0075</a>
+    <a class="lnk" href="https://total.comwel.or.kr"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>토탈서비스</a>
+  </div>
+  <p style="margin-top:9px">퇴직연금 전용 상담은 <b>1661-0075</b>(평일 09:00~18:00)입니다. 업무 상담 1588-0075와 번호가 다릅니다.</p>
+</div>
+
+<div class="card">
+  <h3><span class="k">임금채권</span> 임금채권보장 · 대지급금</h3>
+  <ul class="bul">
+    <li>사업주가 도산·파산 등으로 임금을 지급하지 못할 때, 국가가 사업주를 대신해 근로자에게 <b>대지급금</b>을 지급합니다.</li>
+    <li>대상은 법에서 정한 범위(최종 3개월분 임금 등)이고, 사업장·체불 내용에 따라 달라집니다.</li>
+    <li>근로자 본인이 공단에 신청합니다. 필요 서류와 인정 범위는 지사에서 확인하세요.</li>
+  </ul>
+  <div class="links" style="margin-top:10px">
+    <a class="lnk" href="tel:15880075"><svg viewBox="0 0 24 24">${ICON.phone}</svg>1588-0075</a>
+    <a class="lnk" href="https://total.comwel.or.kr"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>신청 안내</a>
+  </div>
+</div>
+<p class="fine">제도 요건은 근로자퇴직급여 보장법·임금채권보장법과 공단 안내 기준입니다. 세부 판정은 신청 후 공단 확인이 필요합니다.</p>`,
+
+  p5: () => `
+${BACK(TILES[4])}
+<div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
+  <div><b>급여는 근로자에게, 신고는 사업주가</b>산재보상은 근로자에게 지급하는 산재보험 급여와, 사업주가 해야 할 신고·협조로 나뉩니다.</div></div>
+
+<div class="card">
+  <h3><span class="k">산재</span> 산재보험 보상과 재활</h3>
+  <ul class="bul">
+    <li>업무상 재해를 입으면 요양급여·휴업급여·장해급여 등 <b>산재보험 급여</b>를 받습니다.</li>
+    <li>치료 뒤에는 <b>직업복귀</b> 절차가 이어집니다. 재활운동, 직업훈련, 직장 복귀 지원, 재활보조기구 지급.</li>
+    <li>근로자도 직접 신청할 수 있습니다. 사업주가 신고하지 않아도 근로자가 신청할 수 있다는 점을 안내해 주세요.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">사업주</span> 재해가 나면 사업주가 할 일</h3>
+  <ul class="bul">
+    <li><b>재해 조사표 제출</b> · 사망이나 3일 이상 휴업이 필요한 재해가 나면 <b>1개월 안</b>에 산업재해조사표를 관할 지방고용노동관서에 냅니다(산업안전보건법).</li>
+    <li><b>요양급여 신청 협조</b> · 근로자의 요양급여 신청서에는 사업주 확인란이 있습니다. 사업주가 확인하지 않아도 근로자가 직접 신청할 수 있습니다.</li>
+    <li><b>직업복귀 안내</b> · 치료가 끝나면 재활운동·직업훈련·직장 복귀 지원을 근로자에게 안내합니다.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3><span class="k">사업</span> 산재근로자 직업훈련</h3>
+  <p>재해로 일하던 직장을 떠나야 할 때, 직업훈련으로 새 직무를 준비하도록 지원하는 근로복지공단 사업입니다. 대상·훈련 과정·훈련비는 공단 확인이 필요합니다.</p>
+  <div class="links" style="margin-top:10px">
+    <a class="lnk span2" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=594459&bnefType=all&svcId=149200000016"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>사업 원문(정부24)</a>
+  </div>
+</div>
+<p class="fine">산재보험 급여·사업주 신고 기준은 산업재해보상보험법·산업안전보건법과 공단 안내를 기준으로 적었습니다. 2026. 12. 기준.</p>`,
+
+  p8: () => `
+${BACK(TILES[7])}
+<div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8l4.5-4.5L16.5 8"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/></svg>
+  <div><b>사업주가 출력해 붙이고, 근로자에게 나눠 주는 한 장입니다</b>아래 내용은 화면에서 그대로 인쇄하거나 파일로 받아 A4 한 장으로 쓸 수 있습니다.</div></div>
+
+<div class="paper">
+  <div class="ph-top">
+    <h3>근로자 권리 · 신고 창구 안내</h3>
+    <p class="sub">2026. 12. 기준 · 사업장 게시용</p>
+  </div>
+
+  <h4>1. 임금과 수당</h4>
+  <ul>
+    <li>임금은 근로계약에서 정한 지급일에 <b>통화로 직접</b> 지급받습니다.</li>
+    <li>최저임금 이상을 받고, 5인 이상 사업장은 연장·야간·휴일 근로에 가산수당이 붙습니다.</li>
+    <li>임금명세서(근로시간·임금 구성·공제 내역)를 매월 받을 수 있습니다.</li>
+  </ul>
+
+  <h4>2. 퇴직금과 퇴직연금</h4>
+  <ul>
+    <li>1년 이상 근무하고 주 15시간 이상 일했다면 퇴직급여 대상입니다.</li>
+    <li>퇴직 후 <b>14일 안</b>에 지급하는 것이 원칙입니다(합의로 연장 가능).</li>
+    <li>퇴직연금(DC·DB)·푸른씨앗에 적립된 경우 적립 내역을 확인할 수 있습니다.</li>
+  </ul>
+
+  <h4>3. 4대보험과 산재</h4>
+  <ul>
+    <li>고용·산재보험은 채용 시 사업주가 취득신고를 합니다. 가입 여부는 공단에서 확인할 수 있습니다.</li>
+    <li>업무상 재해를 입으면 <b>산재보험 급여</b>(요양·휴업·장해)를 신청할 수 있습니다. 사업주 신고가 없어도 근로자가 직접 신청할 수 있습니다.</li>
+  </ul>
+
+  <h4>4. 신고 · 상담 창구</h4>
+  <table>
+    <tr><th>하고 싶은 일</th><th>연결 곳</th></tr>
+    <tr><td>임금체불 진정, 근로계약·해고 상담, 직장 내 괴롭힘 신고</td><td>고용노동부 1350 · 관할 지방노동관서</td></tr>
+    <tr><td>고용·산재보험 가입 확인, 보험료·급여 조회</td><td>근로복지공단 1588-0075 · 토탈서비스</td></tr>
+    <tr><td>퇴직연금·푸른씨앗 적립금 확인</td><td>근로복지공단 1661-0075</td></tr>
+    <tr><td>체불 임금 대지급금 신청</td><td>근로복지공단 관할 지사 · 1588-0075</td></tr>
+    <tr><td>직장 내 성희롱 상담</td><td>고용노동부 1350 · 한국여성인권진흥원</td></tr>
+  </table>
+
+  <h4>5. 2027년부터 달라지는 것</h4>
+  <ul>
+    <li>고용보험이 <b>근로시간이 아니라 소득</b>을 기준으로 적용·부과됩니다(2027. 1. 1. 시행 확정).</li>
+    <li>보험료는 사업주가 매월 신고하는 보수를 기준으로 부과됩니다.</li>
+    <li>세부 기준(월 소득 80만 원 등)은 <b>시행예정(공포 전)</b>이라 확정 전에는 안내 문구가 바뀔 수 있습니다.</li>
+  </ul>
+
+  <p class="foot">이 안내문은 제도 요약이며 법적 판단을 대신하지 않습니다. 개별 사안은 위 상담 창구에서 확인하세요. · 2026. 12. 12. 작성</p>
+</div>
+
+<div class="row" style="margin-top:12px">
+  <button type="button" class="btn pri" id="dlNotice"><svg viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5L16.5 10"/><path d="M4.5 17.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/></svg>인쇄용 파일 받기</button>
+  <button type="button" class="btn" id="printNotice"><svg viewBox="0 0 24 24">${ICON.print}</svg>바로 인쇄·PDF 저장</button>
+  <a class="btn" href="prompt:「우리 사업장 톺아보기」 근로자용 안내문을 A4 한 장 PDF로 만들어 주세요."><svg viewBox="0 0 24 24">${ICON.arrow}</svg>PDF로 부탁하기</a>
+</div>
+<p class="fine" id="dlMsg" role="status">「바로 인쇄·PDF 저장」을 누르면 안내문만 A4 한 장으로 인쇄합니다. 인쇄 창에서 「PDF로 저장」을 고를 수 있습니다.</p>
+<p class="fine" data-promptmsg role="status"></p>`,
+};
+
+["p1", "p2", "p3", "p4", "p5", "p8"].forEach((k) => { document.getElementById(k).innerHTML = P[k](); });
+
+/* ---------- P2: 8문항 자가진단 동작 ---------- */
+(function selfCheck() {
+  const root = document.getElementById("p2");
+  if (!root) return;
+  const res = document.getElementById("scRes");
+  const bar = document.getElementById("scProgBar");
+  const ptxt = document.getElementById("scProgTxt");
+  const jump = document.getElementById("scJump");
+  let demo = false;
+
+  const saved = () => {
+    const o = {};
+    SC_QS.forEach((q) => { const v = get(SC_KEY + q.k); if (v) o[q.k] = v; });
+    return o;
+  };
+
+  function calc(ans) {
+    const areas = SC_AREAS.map((a) => {
+      const vals = a.qs.map((q) => SC_PTS[ans[q.k]]).filter((n) => n);
+      return {
+        k: a.k, short: a.short,
+        score: vals.length ? Math.round(vals.reduce((x, y) => x + y, 0) / vals.length) : 0,
+        done: vals.length === a.qs.length
+      };
+    });
+    const doneAreas = areas.filter((a) => a.done);
+    const total = doneAreas.length ? Math.round(doneAreas.reduce((s, a) => s + a.score, 0) / doneAreas.length) : 0;
+    const answered = SC_QS.filter((q) => SC_PTS[ans[q.k]]).length;
+    return { areas, total, answered };
+  }
+
+  function scrollTo(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { window.scrollTo(0, el.offsetTop || 0); }
+  }
+
+  function paint(r) {
+    const st = scStage(r.total);
+    const hero = document.getElementById("scHero");
+    hero.dataset.st = st;
+    document.getElementById("scTotal").textContent = r.total;
+    const weak = r.areas.slice().sort((a, b) => a.score - b.score)[0];
+    const allGood = r.areas.every((a) => a.score >= 80);
+    document.getElementById("scHeroSub").textContent = allGood
+      ? st + " 단계 · 네 영역 모두 양호합니다"
+      : st + " 단계 · 가장 취약한 영역은 " + weak.short + "(" + weak.score + "점)";
+    document.getElementById("scDemoNote").hidden = !demo;
+
+    const arc = document.getElementById("scArc");
+    const len = (arc.getTotalLength && arc.getTotalLength()) || 264;
+    arc.style.strokeDasharray = len;
+    arc.style.strokeDashoffset = len * (1 - r.total / 100);
+
+    document.getElementById("scBars").innerHTML = r.areas.map((a) => `
+      <div class="sc-bar" data-st="${scStage(a.score)}">
+        <span class="sc-bl">${esc(a.short)}</span>
+        <span class="sc-tr"><i style="width:${a.score}%"></i></span>
+        <b class="sc-bv">${a.score}점</b>
+        <span class="sc-pill">${scStage(a.score)}</span>
+      </div>`).join("");
+
+    const stageOf = {};
+    r.areas.forEach((a) => { stageOf[a.k] = scStage(a.score); });
+    let doneN = 0;
+    document.getElementById("scTodos").innerHTML = SC_TODO.map((t) => {
+      const on = !!get(SC_KEY + t.k);
+      if (on) doneN++;
+      let bd = "", cls = "";
+      if (on) { bd = "완료"; cls = "done"; }
+      else if (t.a && (stageOf[t.a] === "취약" || stageOf[t.a] === "부족")) {
+        const w = stageOf[t.a] === "취약";
+        bd = w ? "취약 항목" : "우선 점검";
+        cls = w ? "weak" : "mid";
+      } else {
+        bd = t.tag;
+        cls = t.tag === "공단 지원 연계" ? "link" : "";
+      }
+      return `<button type="button" class="sc-todo" role="checkbox" aria-checked="${on ? "true" : "false"}" data-todo="${t.k}">
+        <span class="sc-cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="sc-tt">${esc(t.t)}</span>
+        <span class="sc-bdg ${cls}">${bd}</span>
+      </button>`;
+    }).join("");
+    document.getElementById("scTodoCnt").textContent = doneN + "/" + SC_TODO.length + " 완료";
+  }
+
+  function render() {
+    const ans = demo ? SC_DEMO : saved();
+    const r = calc(ans);
+    root.querySelectorAll("[data-ans]").forEach((b) => {
+      const on = ans[b.dataset.ans] === b.dataset.v;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    bar.style.width = Math.round((r.answered / SC_QS.length) * 100) + "%";
+    ptxt.innerHTML = demo
+      ? "<b>예시 답변</b>으로 본 결과입니다"
+      : "<b>" + r.answered + "</b> / " + SC_QS.length + "문항 답함";
+    const complete = r.answered === SC_QS.length;
+    jump.hidden = !(complete && !demo);
+    res.hidden = !complete;
+    if (complete) paint(r);
+  }
+
+  root.addEventListener("click", (e) => {
+    const ansBtn = e.target.closest("[data-ans]");
+    if (ansBtn) {
+      if (demo) { demo = false; render(); return; }
+      const q = ansBtn.dataset.ans, v = ansBtn.dataset.v;
+      const cur = get(SC_KEY + q);
+      set(SC_KEY + q, cur === v ? "" : v);
+      render();
+      if (SC_QS.every((x) => get(SC_KEY + x.k)) && cur !== v) setTimeout(() => scrollTo(res), 80);
+      return;
+    }
+    const td = e.target.closest("[data-todo]");
+    if (td) {
+      set(SC_KEY + td.dataset.todo, get(SC_KEY + td.dataset.todo) ? "" : "1");
+      paint(calc(demo ? SC_DEMO : saved()));
+      return;
+    }
+    if (e.target.closest("#scDemo")) {
+      demo = true;
+      render();
+      setTimeout(() => scrollTo(res), 80);
+      return;
+    }
+    if (e.target.closest("#scJump")) { scrollTo(res); return; }
+    if (e.target.closest("#scReset")) {
+      demo = false;
+      SC_QS.forEach((q) => set(SC_KEY + q.k, ""));
+      render();
+      scrollTo(root);
+    }
+  });
+
+  render();
+})();
+
+
+/* ---------- P6·P7 ----------
+   공식 창구와 지원사업 안내는 위 화면(#p6, #p7)에 직접 적었습니다. */
+
+/* ---------- 안내문 파일 ---------- */
+$("#dlNotice").addEventListener("click", () => {
+  const css = "@page{size:A4;margin:16mm}body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#16211E;font-size:10.5pt;line-height:1.6}h1{font-size:17pt;margin:0 0 2px;color:#0B3F3A}hr{border:0;border-top:2px solid #0F766E;margin:8px 0 14px}h2{font-size:11.5pt;color:#0F766E;margin:14px 0 5px}ul{margin:0;padding-left:16px}li{margin:2px 0}table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:5px}th,td{border:1px solid #D8E2DF;padding:5px 6px;text-align:left}th{background:#F1F7F5;color:#0B4F49}small{color:#6C7F7A}";
+  const body = document.querySelector(".paper").innerHTML.replace(/class="ph-top"/, "");
+  const html = "<!doctype html><html lang='ko'><head><meta charset='utf-8'><title>근로자 권리·신고 창구 안내</title><style>" + css + "</style></head><body>" + body + "</body></html>";
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "근로자_권리_신고창구_안내.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("#dlMsg").textContent = "파일을 준비했습니다. 저장한 파일을 브라우저에서 열고 인쇄하면 A4 한 장으로 나옵니다.";
+});
+$("#printNotice").addEventListener("click", () => {
+  document.body.classList.add("print-notice");
+  const off = () => { document.body.classList.remove("print-notice"); window.removeEventListener("afterprint", off); };
+  window.addEventListener("afterprint", off);
+  window.print();
+});
+
+/* ---------- 시행까지 남은 날 ---------- */
+(function dday() {
+  const el = $("#ddnum");
+  if (!el) return;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = new Date(2027, 0, 1);
+  const days = Math.round((start - today) / 86400000);
+  el.innerHTML = days > 0 ? `${days}<i>일</i>` : `시행<i>중</i>`;
+})();
+
+/* ---------- init ---------- */
+function hardenLinks(root) {
+  root.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+}
+hardenLinks(document);
+new MutationObserver(() => hardenLinks(document)).observe($("#main"), { childList: true, subtree: true });
+if (location.hash) show(location.hash.slice(1), { fromHash: true });
+</script>
 </body>
 </html>
