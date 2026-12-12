@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리동네 톺아보기</title>
+<script src="data-sites.js" defer></script>
+<style>
+  :root{
+    --bg:#F6F3EC;
+    --card:#FFFFFF;
+    --ink:#211D17;
+    --ink2:#5D574D;
+    --ink3:#8B8478;
+    --line:rgba(33,29,23,.09);
+    --line2:rgba(33,29,23,.14);
+    --chip:#F1EDE4;
+    --brand:#0E7C6B;
+    --brand-soft:#E4F3EF;
+    --warn:#B4471F;
+    --warn-soft:#FBEAE2;
+    --shadow:0 18px 40px -28px rgba(38,32,24,.55);
+    --radius:26px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141210;
+      --card:#1D1A16;
+      --ink:#F3EFE7;
+      --ink2:#C3BCB0;
+      --ink3:#948C80;
+      --line:rgba(255,255,255,.09);
+      --line2:rgba(255,255,255,.16);
+      --chip:#272320;
+      --brand:#5FD3BE;
+      --brand-soft:#14342E;
+      --warn:#F0A183;
+      --warn-soft:#3A2119;
+      --shadow:0 18px 40px -28px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0 0 auto 0;
+    height:280px;
+    background:
+      radial-gradient(520px 200px at 8% -60px, rgba(31,169,139,.20), transparent 72%),
+      radial-gradient(420px 180px at 92% -80px, rgba(238,138,18,.14), transparent 72%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .app{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
+  .avatar{width:50px;height:50px;flex:0 0 auto;border-radius:50%;overflow:hidden;box-shadow:0 8px 18px -12px rgba(38,32,24,.7)}
+  .avatar svg{display:block;width:100%;height:100%}
+  .who{min-width:0}
+  h1{
+    font-family:Jua,Pretendard,system-ui,sans-serif;
+    font-size:24px;
+    line-height:1.2;
+    margin:0 0 6px;
+    letter-spacing:-.4px;
+    font-weight:400;
+  }
+  .region{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line2);
+    background:var(--card);
+    color:var(--ink);
+    border-radius:999px;
+    padding:5px 12px 5px 11px;
+    font-size:13.5px;font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .region:active{transform:scale(.98)}
+  .region .chev{color:var(--ink3);font-size:11px;line-height:1}
+
+  /* ---------- launcher ---------- */
+  .launch{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:20px 12px 18px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px 6px;
+  }
+  .tile{
+    display:flex;flex-direction:column;align-items:center;gap:9px;
+    background:none;border:0;padding:0;margin:0;
+    color:var(--ink);font:inherit;text-align:center;
+    text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    min-width:0;
+  }
+  .tile .ic{
+    width:100%;max-width:62px;aspect-ratio:1;
+    border-radius:20px;
+    display:grid;place-items:center;
+    box-shadow:0 10px 18px -12px rgba(30,25,18,.75), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .12s ease;
+  }
+  .tile:active .ic{transform:scale(.94)}
+  .tile svg{width:30px;height:30px;display:block}
+  .tile .lb{
+    font-size:12px;line-height:1.38;font-weight:600;
+    letter-spacing:-.3px;
+    word-break:keep-all;
+    color:var(--ink);
+  }
+  .tile.off .ic{filter:grayscale(.55);opacity:.55}
+  .tile.off .lb{color:var(--ink3)}
+
+  .launch-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:18px 6px 0;padding-top:14px;border-top:1px dashed var(--line2);
+    font-size:12.5px;color:var(--ink2);
+  }
+  .launch-foot b{color:var(--ink);font-weight:700}
+  .launch-foot button{
+    border:0;background:var(--brand-soft);color:var(--brand);
+    font:inherit;font-weight:700;font-size:12.5px;
+    padding:6px 11px;border-radius:999px;cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){ .launch-foot button{color:#8CE6D4} }
+
+  /* ---------- section ---------- */
+  .sec{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px}
+  .sec-head h2{
+    font-family:Jua,Pretendard,system-ui,sans-serif;
+    font-weight:400;font-size:19px;margin:0;letter-spacing:-.3px;
+  }
+  .sec-head .cnt{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;
+    padding:2px 4px 10px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    border:1px solid var(--line2);
+    background:var(--card);
+    color:var(--ink2);
+    border-radius:999px;
+    padding:6px 12px;
+    font:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;white-space:nowrap;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--ink);border-color:var(--ink);color:var(--bg);
+  }
+
+  .search{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);
+    border:1px solid var(--line2);
+    border-radius:14px;
+    padding:0 12px;
+    margin:0 4px 12px;
+  }
+  .search svg{width:17px;height:17px;flex:0 0 auto;color:var(--ink3)}
+  .search input{
+    flex:1;min-width:0;
+    border:0;background:none;outline:none;
+    font:inherit;font-size:14.5px;color:var(--ink);
+    padding:11px 0;
+  }
+  .search input::placeholder{color:var(--ink3)}
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+
+  /* ---------- list items ---------- */
+  .list{display:flex;flex-direction:column;gap:8px;padding:0 2px}
+  .item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:12px 13px;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .item .body{flex:1;min-width:0}
+  .item .nm{
+    font-size:14.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35;
+    word-break:keep-all;
+  }
+  .item .meta{
+    margin-top:3px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+    word-break:keep-all;
+  }
+  .item .tel{margin-top:3px;font-size:12.5px;color:var(--ink3)}
+  /* 전화번호 링크는 손가락으로 누를 수 있게 최소 24px 높이를 준다(레이아웃은 padding으로만 늘림) */
+  .lnk{display:inline-block;min-height:24px;line-height:24px;padding:2px 0;color:var(--brand);text-decoration:none;font-weight:700}
+  @media (prefers-color-scheme: dark){ .lnk{color:#8CE6D4} }
+  .item .acts{
+    display:flex;flex-direction:column;gap:6px;flex:0 0 auto;
+  }
+  .mini{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid var(--line2);border-radius:10px;
+    background:var(--card);color:var(--ink);
+    font:inherit;font-size:12px;font-weight:700;
+    padding:6px 9px;text-decoration:none;cursor:pointer;
+    white-space:nowrap;
+  }
+  .mini.pri{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+  @media (prefers-color-scheme: dark){ .mini.pri{color:#8CE6D4} }
+  .mini.off{opacity:.4;pointer-events:none}
+
+  .badge{
+    display:inline-block;vertical-align:middle;
+    font-size:10.5px;font-weight:700;letter-spacing:-.2px;
+    padding:2px 6px;border-radius:6px;margin-left:5px;
+    background:var(--chip);color:var(--ink2);
+  }
+  .badge.warn{background:var(--warn-soft);color:var(--warn)}
+
+  .more{
+    display:block;width:100%;margin-top:10px;
+    border:1px dashed var(--line2);background:none;color:var(--ink2);
+    font:inherit;font-size:13.5px;font-weight:700;
+    border-radius:14px;padding:11px;cursor:pointer;
+  }
+  .empty{
+    text-align:center;color:var(--ink3);font-size:13.5px;
+    padding:26px 10px;
+  }
+  .credit{
+    margin:14px 6px 0;font-size:11.5px;line-height:1.6;color:var(--ink3);
+    word-break:keep-all;
+  }
+
+  /* ---------- services ---------- */
+  .linklist{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .linkrow{
+    display:flex;align-items:center;gap:10px;
+    padding:11px 13px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+  }
+  .linkrow:last-child{border-bottom:0}
+  .linkrow .lb{font-size:14px;font-weight:700;flex:0 0 auto;letter-spacing:-.2px}
+  .linkrow .nm{flex:1;min-width:0;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  .linkrow .go{color:var(--brand);font-size:11.5px;font-weight:800;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){ .linkrow .go{color:#8CE6D4} }
+
+  .svc-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:13px;
+  }
+  .svc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+  .tag{
+    font-size:10.5px;font-weight:700;letter-spacing:-.1px;
+    padding:2.5px 7px;border-radius:6px;
+    background:var(--chip);color:var(--ink2);
+  }
+  .tag.loc{background:var(--brand-soft);color:var(--brand)}
+  @media (prefers-color-scheme: dark){ .tag.loc{color:#8CE6D4} }
+  .svc-item h3{
+    margin:0;font-size:14.5px;line-height:1.4;font-weight:700;letter-spacing:-.2px;
+    word-break:keep-all;
+  }
+  .svc-item p{
+    margin:5px 0 0;font-size:13px;line-height:1.55;color:var(--ink2);
+    word-break:keep-all;
+  }
+  .svc-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:9px;padding-top:9px;border-top:1px dashed var(--line2);
+    font-size:12px;color:var(--ink3);
+  }
+  .svc-foot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- screen overlay ---------- */
+  .screen{
+    position:fixed;inset:0;z-index:40;
+    background:var(--bg);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .screen[hidden]{display:none}
+  .screen-in{
+    max-width:760px;margin:0 auto;
+    padding:calc(12px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));
+  }
+  .sc-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .back{
+    width:38px;height:38px;flex:0 0 auto;
+    border-radius:50%;border:1px solid var(--line2);
+    background:var(--card);color:var(--ink);
+    display:grid;place-items:center;cursor:pointer;
+    font-size:16px;line-height:1;
+  }
+  .sc-title{min-width:0}
+  .sc-title h2{
+    font-family:Jua,Pretendard,system-ui,sans-serif;
+    font-weight:400;font-size:21px;margin:0;letter-spacing:-.3px;
+  }
+  .sc-title p{margin:2px 0 0;font-size:12.5px;color:var(--ink3)}
+
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px;box-shadow:var(--shadow);margin-bottom:12px;
+  }
+  .hero .k{font-size:12px;color:var(--ink3);font-weight:700;letter-spacing:.2px}
+  .hero .v{font-size:19px;font-weight:800;letter-spacing:-.4px;margin-top:2px;word-break:keep-all}
+  .hero .a{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .stat-grid{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+    margin-bottom:14px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px 8px;text-align:center;
+  }
+  .stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.5px}
+  .stat span{display:block;font-size:11px;color:var(--ink3);margin-top:1px;line-height:1.3;word-break:keep-all}
+
+  .grp-title{
+    display:flex;align-items:center;gap:8px;
+    margin:18px 4px 8px;font-size:13px;font-weight:800;letter-spacing:-.2px;
+  }
+  .grp-title .n{
+    font-size:11.5px;font-weight:700;color:var(--ink3);
+  }
+  .sub-title{
+    margin:14px 4px 6px;font-size:11.5px;font-weight:700;color:var(--ink3);
+    letter-spacing:.2px;
+  }
+  details.morebox{
+    margin-top:14px;border:1px dashed var(--line2);border-radius:14px;
+    padding:0 12px;
+  }
+  details.morebox summary{
+    cursor:pointer;padding:11px 0;font-size:13px;font-weight:700;color:var(--ink2);
+    list-style:none;
+  }
+  details.morebox summary::-webkit-details-marker{display:none}
+  details.morebox summary::after{content:" ▾";color:var(--ink3)}
+  details.morebox[open] summary::after{content:" ▴"}
+  details.morebox .inner{padding-bottom:12px}
+
+  /* ---------- picker sheet ---------- */
+  .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .scrim{position:absolute;inset:0;background:rgba(18,14,10,.42);border:0;padding:0;cursor:pointer}
+  .panel{
+    position:relative;
+    width:100%;max-width:600px;
+    max-height:84vh;
+    background:var(--card);
+    border-radius:24px 24px 0 0;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;
+    box-shadow:0 -18px 50px -30px rgba(0,0,0,.6);
+  }
+  .panel > .search{flex:0 0 auto;margin:0 0 10px}
+  .panel h2{
+    font-family:Jua,Pretendard,system-ui,sans-serif;
+    font-weight:400;font-size:19px;margin:2px 0 12px;letter-spacing:-.3px;
+  }
+  .sidochips{
+    display:flex;flex:0 0 auto;flex-wrap:wrap;gap:6px;
+    padding:2px 0 10px;
+  }
+  .sidochips button{
+    flex:0 0 auto;border:1px solid var(--line2);background:var(--card);
+    color:var(--ink2);border-radius:999px;padding:5px 10px;
+    font:inherit;font-size:12px;line-height:1.65;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .sidochips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .regions{
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:4px 0 2px;min-height:120px;
+  }
+  .regions button{
+    display:flex;width:100%;align-items:center;justify-content:space-between;
+    gap:10px;border:0;border-bottom:1px solid var(--line);
+    background:none;color:var(--ink);font:inherit;font-size:15px;
+    padding:13px 4px;cursor:pointer;text-align:left;
+  }
+  .regions button:last-child{border-bottom:0}
+  .regions button[aria-current="true"]{color:var(--brand);font-weight:800}
+  .regions .sub{font-size:11.5px;color:var(--ink3);font-weight:600}
+  .regions .sec-mini{
+    font-size:11.5px;font-weight:800;color:var(--ink3);
+    padding:12px 4px 4px;letter-spacing:.2px;
+  }
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(10px);
+    background:rgba(24,20,15,.94);color:#fff;
+    font-size:13px;font-weight:600;line-height:1.4;
+    padding:10px 16px;border-radius:999px;
+    max-width:min(88vw,420px);text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    z-index:80;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:600px){
+    /* 머리글·카드·아이콘 줄이 같은 폭(560px)으로 정렬되도록 본문 열 자체를 좁힌다 */
+    .app{padding-top:30px;max-width:592px}
+    .screen-in{max-width:592px}
+    .grid{max-width:none;margin:0}
+    h1{font-size:27px}
+    .grid{gap:22px 10px}
+    .tile .ic{max-width:70px;border-radius:22px}
+    .tile .lb{font-size:12.5px}
+    .panel{border-radius:24px;margin-bottom:8vh}
+    .sheet{align-items:center}
+    .stat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+  }
+  @media (max-width:360px){
+    .tile .ic{max-width:54px;border-radius:17px}
+    .tile .lb{font-size:11px}
+    h1{font-size:22px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#FFE7CF"/>
+        <path d="M13 33c0-11 8.5-20 19-20s19 9 19 20v6c0 2-1 4-2 5H15c-1-1-2-3-2-5z" fill="#3A2A22"/>
+        <path d="M20.5 31c0-6.6 5-11.6 11.5-11.6S43.5 24.4 43.5 31v8c0 6.2-5 11.2-11.5 11.2S20.5 45.2 20.5 39z" fill="#FFD8BA"/>
+        <path d="M19.4 30.6C20.3 22.9 25.4 18 32 18s11.7 4.9 12.6 12.6c-3.2-2.2-6.6-3.5-12.6-3.5s-9.4 1.3-12.6 3.5z" fill="#3A2A22"/>
+        <circle cx="26.4" cy="34" r="1.9" fill="#3A2A22"/>
+        <circle cx="37.6" cy="34" r="1.9" fill="#3A2A22"/>
+        <path d="M29.2 39.6c1.7 1.9 4 1.9 5.6 0" stroke="#C4674C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="22.6" cy="38.2" rx="2.7" ry="1.7" fill="#FFB6A2" opacity=".85"/>
+        <ellipse cx="41.4" cy="38.2" rx="2.7" ry="1.7" fill="#FFB6A2" opacity=".85"/>
+        <path d="M24.5 49.6h15c-.9 4.2-4 6.4-7.5 6.4s-6.6-2.2-7.5-6.4z" fill="#1FA98B"/>
+        <circle cx="44.6" cy="21.6" r="1.9" fill="#F7C23C"/>
+      </svg>
+    </div>
+    <div class="who">
+      <h1>우리동네 톺아보기</h1>
+      <button class="region" id="regionBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">
+        <span id="regionName">경기도 부천시</span><span class="chev">▾</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="launch">
+    <div class="grid" id="launch"></div>
+    <div class="launch-foot">
+      <div><b id="footRegion">경기도 부천시</b> · 관공서 <b id="footSites">0</b>곳</div>
+      <button type="button" id="footMap">지도 열기 →</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>우리동네 복지·공공사업</h2>
+      <div class="cnt" id="svcCnt">불러오는 중…</div>
+    </div>
+    <div class="chips" id="svcChips"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+      <input id="svcQ" type="search" autocomplete="off" placeholder="사업 이름·내용으로 찾기">
+    </label>
+    <div id="svcList" class="list"><div class="empty">사업 목록을 불러오는 중이에요…</div></div>
+    <button type="button" class="more" id="svcMore" hidden>더 보기</button>
+    <p class="credit">
+      사업 정보는 2026-12-03 기준 정부24·복지로 공개자료입니다. 신청 전 원문에서 최신 내용을 확인하세요.<br>
+      관공서·사업 자료: korea-public-office-sites, 하온랩(free0z), CC BY 4.0 · 주소 점검 2026-12-03
+    </p>
+  </section>
+</div>
+
+<!-- 지도 / 한눈에 화면 -->
+<div class="screen" id="screen" role="dialog" aria-modal="true" aria-labelledby="scTitle" tabindex="-1" hidden>
+  <div class="screen-in">
+    <div class="sc-head">
+      <button class="back" id="backBtn" aria-label="뒤로">←</button>
+      <div class="sc-title">
+        <h2 id="scTitle">우리동네 지도</h2>
+        <p id="scSub"></p>
+      </div>
+    </div>
+    <div id="scBody"></div>
+  </div>
+</div>
+
+<!-- 지역 고르기 -->
+<div class="sheet" id="sheet" hidden>
+  <button class="scrim" id="scrim" aria-label="닫기"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle">우리동네 고르기</h2>
+    <label class="search" style="margin:0 0 10px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+      <input id="regQ" type="search" autocomplete="off" placeholder="시·도, 시·군·구 이름으로 찾기">
+    </label>
+    <div class="sidochips" id="sidoChips"></div>
+    <div class="regions" id="regionList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var S, V, SIDO, REGIONS, CATS, URLS, SCATS, SREGIONS, SVC, siteBySido;
+  var sido = "경기도", sigungu = "부천시";
+
+  /* ---------- 작은 도구 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { /* 저장이 막혀 있어도 화면은 그대로 쓴다 */ }
+    return null;
+  }
+
+  function initData() {
+    S = window.TOWN_SITES;
+    SIDO = S.sido; REGIONS = S.regions; CATS = S.cats; URLS = S.urls;
+
+    sido = store("town.sido") || "경기도";
+    sigungu = store("town.sigungu") || "부천시";
+    if (!REGIONS[sido] || REGIONS[sido].indexOf(sigungu) < 0) { sido = "경기도"; sigungu = "부천시"; }
+
+    siteBySido = SIDO.map(function () { return []; });
+    S.rows.forEach(function (r) { if (siteBySido[r[1]]) siteBySido[r[1]].push(r); });
+  }
+
+  function placeName() { return sido === sigungu ? sido : sido + " " + sigungu; }
+
+  function sidoIx() { return SIDO.indexOf(sido); }
+  function regionIx() { return REGIONS[sido].indexOf(sigungu); }
+
+  function shortToken(name) {
+    var stem = name.replace(/(특별자치시|특별시|광역시|시|군|구)$/, "");
+    return stem.length >= 2 ? stem : name;
+  }
+
+  var CAT_LABEL = {
+    community_center: "행정복지센터",
+    health_center: "보건소",
+    police: "경찰서",
+    fire_station: "소방서",
+    fire_safety_center: "119안전센터",
+    employment_center: "고용복지+센터",
+    tax_office: "세무서",
+    district_office: "구청",
+    council: "시·군·구의회",
+    local_gov: "시·군·구청",
+    fire_hq: "소방본부",
+    local_gov_tourism: "문화관광",
+    local_gov_blog: "블로그",
+    local_gov_news: "새소식",
+    local_gov_promo: "홍보",
+    youtube_channel: "유튜브",
+    kakao_channel: "카카오톡",
+    local_gift_card: "지역화폐"
+  };
+
+  function rowsOf(cat) {
+    var out = [], si = sidoIx(), ri = regionIx(), tok = shortToken(sigungu);
+    siteBySido[si].forEach(function (r) {
+      if (CATS[r[0]] !== cat) return;
+      if (r[2] === ri) out.push(r);
+      else if (r[2] === -1 && r[5] && r[5].indexOf(tok) >= 0) out.push(r);
+    });
+    return out;
+  }
+  function regionsRows(catList) {
+    var out = [], si = sidoIx();
+    var wanted = {};
+    catList.forEach(function (c) { wanted[c] = 1; });
+    siteBySido[si].forEach(function (r) {
+      if (wanted[CATS[r[0]]]) out.push(r);
+    });
+    return out;
+  }
+  /* cat 링크를 고른다. scope "local"은 지금 시·군·구 행, "wide"는 상위 시·도 행(예: 경기도 문화관광)만 본다.
+     지역 행이 없으면 첫 줄은 시·도 링크로 대신하고, 시·도 행이 없으면 둘째 줄은 링크 없음으로 둔다. */
+  function linkOf(cat, scope) {
+    var si = sidoIx(), ri = regionIx();
+    var local = null, wide = null;
+    siteBySido[si].forEach(function (r) {
+      if (CATS[r[0]] !== cat || r[4] < 0) return;
+      if (r[2] === ri) local = r;
+      else if (r[2] === -1) wide = r;
+    });
+    if (scope === "wide") return wide;
+    return local || wide;
+  }
+  /* 지금 시·군·구 행만 (시·도 행으로 대신하지 않음) — 한눈에의 '바로가기' 중복 방지 */
+  function linkLocal(cat) {
+    var r = linkOf(cat, "local");
+    return r && r[2] === regionIx() ? r : null;
+  }
+
+  /* ---------- 상태 표시 ---------- */
+  var SCOPE_TXT = ["공식 누리집", "전용 페이지", "구청 첫 화면", "누리집 없음", "확인 안 됨", ""];
+  function scopeBadge(r) {
+    var sc = r[8];
+    if (sc === 2) return '<span class="badge">구청 첫 화면</span>';
+    if (sc === 3) return '<span class="badge">누리집 없음</span>';
+    if (sc === 4) return '<span class="badge warn">확인 안 됨</span>';
+    return "";
+  }
+  function statusBadge(r) {
+    return r[9] === 3 ? '<span class="badge warn">점검 실패</span>' : "";
+  }
+
+  /* ---------- 아이콘 ---------- */
+  var ICONS = {
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.4v13.2L9 17.2l6 2.4 6-2.4V4l-6 2.4z"/><path d="M9 4v13.2M15 6.4v13.2"/></svg>',
+    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m15.2 8.8-1.9 4.4-4.4 1.9 1.9-4.4z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.3 5.2 8.2 4.5 5 4.5c-.7 0-1.2.5-1.2 1.2v11c0 .7.5 1.2 1.2 1.2 3.2 0 5.3.7 7 2.1 1.7-1.4 3.8-2.1 7-2.1.7 0 1.2-.5 1.2-1.2v-11c0-.7-.5-1.2-1.2-1.2-3.2 0-5.3.7-7 2.1z"/><path d="M12 6.6v13.4"/></svg>',
+    news: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="14" height="16" rx="2.4"/><path d="M18 8h2v10.4c0 .9-.7 1.6-1.6 1.6H7"/><path d="M7.6 8.4h6.8M7.6 12h6.8M7.6 15.6h4.4"/></svg>',
+    pie: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4A8.6 8.6 0 1 0 20.6 12H12z"/><path d="M14.6 3.9A8.6 8.6 0 0 1 20.1 9.4"/></svg>'
+  };
+  var TILES = [
+    { key: "map",       icon: "map",     grad: "linear-gradient(155deg,#25B292,#0F7F68)", label: "우리동네 지도" },
+    { key: "tourLocal", icon: "compass", grad: "linear-gradient(155deg,#FBB02D,#EE8A12)", cat: "local_gov_tourism", scope: "local", suffix: " 문화관광" },
+    { key: "blogLocal", icon: "book",    grad: "linear-gradient(155deg,#5079EC,#2B4FC4)", cat: "local_gov_blog",    scope: "local", suffix: " 블로그" },
+    { key: "newsLocal", icon: "news",    grad: "linear-gradient(155deg,#C32DA6,#8C1278)", cat: "local_gov_news",    scope: "local", suffix: " 새소식" },
+    { key: "overview",  icon: "pie",     grad: "linear-gradient(155deg,#2193BE,#0E658D)", label: function () { return sigungu + " 한눈에"; } },
+    { key: "tourWide",  icon: "compass", grad: "linear-gradient(155deg,#FBC93F,#ECAE1B)", cat: "local_gov_tourism", scope: "wide", suffix: " 문화관광" },
+    { key: "blogWide",  icon: "book",    grad: "linear-gradient(155deg,#63C4F7,#349BDA)", cat: "local_gov_blog",    scope: "wide", suffix: " 블로그" },
+    { key: "newsWide",  icon: "news",    grad: "linear-gradient(155deg,#F28FCE,#D95CAB)", cat: "local_gov_news",    scope: "wide", suffix: " 새소식" }
+  ];
+
+  function tileLabel(t, row) {
+    if (!t.cat) return typeof t.label === "function" ? t.label() : t.label;
+    var isLocalRow = row && row[2] === regionIx();
+    return (isLocalRow ? sigungu : sido) + t.suffix;
+  }
+
+  function renderLauncher() {
+    var html = TILES.map(function (t) {
+      var row = t.cat ? linkOf(t.cat, t.scope) : null;
+      /* 시·도 줄이 지역 줄과 같은 링크를 가리키면(세종처럼 시·도=시·군·구) 같은 타일을 두 번 그리지 않는다 */
+      if (t.cat && t.scope === "wide" && row && linkOf(t.cat, "local") === row) return "";
+      var label = tileLabel(t, row);
+      var href = row ? URLS[row[4]] : "";
+      var inner = '<span class="ic" style="background:' + t.grad + '">' + ICONS[t.icon] + "</span>" +
+                  '<span class="lb">' + esc(label) + "</span>";
+      if (t.cat) {
+        var disabled = !row;
+        return '<a class="tile' + (disabled ? " off" : "") + '" href="' + esc(href || "#") + '" ' +
+               'data-key="' + t.key + '" ' + (disabled ? 'aria-disabled="true"' : "") + ">" + inner + "</a>";
+      }
+      return '<button type="button" class="tile" data-key="' + t.key + '">' + inner + "</button>";
+    }).join("");
+    $("launch").innerHTML = html;
+  }
+
+  /* ---------- 지도 화면 ---------- */
+  var MAP_CATS = ["community_center", "health_center", "police", "fire_station", "fire_safety_center", "employment_center", "tax_office", "council", "district_office"];
+
+  function itemHtml(r) {
+    var name = r[5], addr = r[7], tel = r[6], url = r[4] >= 0 ? URLS[r[4]] : "";
+    /* 주소가 없으면 지금 시·군·구를 붙여 찾지 않는다 — 시·도 단위 기관(예: 경기도의회)이
+       "경기도의회 부천시"처럼 엉뚱한 동네로 검색되는 것을 막는다 */
+    var mapTarget = addr ? name + " " + addr : (r[2] === -1 ? name : name + " " + sigungu);
+    var acts = "";
+    if (url) acts += '<a class="mini pri" href="' + esc(url) + '">누리집</a>';
+    acts += '<a class="mini" href="https://map.kakao.com/?q=' +
+      encodeURIComponent(mapTarget) + '">지도</a>';
+    return '<div class="item"><div class="body">' +
+      '<div class="nm">' + esc(name) + scopeBadge(r) + statusBadge(r) + "</div>" +
+      (addr ? '<div class="meta">' + esc(addr) + "</div>" : "") +
+      (tel ? '<div class="tel"><a class="lnk" href="tel:' + esc(tel.replace(/[^0-9+]/g, "")) + '">' + esc(tel) + "</a></div>" : "") +
+      "</div><div class=\"acts\">" + acts + "</div></div>";
+  }
+
+  var mapQ = "";
+
+  function mapGroups() {
+    return MAP_CATS.map(function (cat) {
+      return { cat: cat, rows: rowsOf(cat) };
+    }).filter(function (g) { return g.rows.length > 0; });
+  }
+
+  function renderMap() {
+    mapQ = "";
+    $("scTitle").textContent = "우리동네 지도";
+    $("scSub").textContent = placeName() + " · 관공서 " + regionCount() + "곳";
+    $("scBody").innerHTML = '<div class="hero">' +
+      '<div class="k">' + esc(placeName()) + "</div>" +
+      '<div class="v">관공서 ' + regionCount() + "곳을 모았어요</div>" +
+      '<div class="a"><a class="mini" href="https://map.kakao.com/?q=' + encodeURIComponent(placeName()) + '">카카오맵에서 동네 보기</a>' +
+      '<a class="mini" href="https://map.naver.com/p/search/' + encodeURIComponent(placeName()) + '">네이버 지도</a></div>' +
+      "</div>" +
+      '<label class="search" style="margin:0 0 10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>' +
+      '<input id="mapQ" type="search" autocomplete="off" placeholder="기관 이름·주소로 찾기" value=""></label>' +
+      '<div id="mapList"></div>';
+    renderMapList();
+  }
+
+  function renderMapList() {
+    var q = (mapQ || "").trim();
+    var groups = mapGroups();
+    if (q) {
+      groups = groups.map(function (g) {
+        return {
+          cat: g.cat,
+          rows: g.rows.filter(function (r) {
+            return (r[5] + " " + (r[7] || "") + " " + (CAT_LABEL[g.cat] || "")).indexOf(q) >= 0;
+          })
+        };
+      }).filter(function (g) { return g.rows.length > 0; });
+    }
+
+    var html = "";
+    groups.forEach(function (g) {
+      var label = CAT_LABEL[g.cat] || g.cat;
+      html += '<div class="grp-title">' + esc(label) + ' <span class="n">' + g.rows.length + "곳</span></div>";
+      if (g.cat === "community_center" && !q) {
+        var byGu = {};
+        g.rows.forEach(function (r) {
+          var k = r[3] || "";
+          (byGu[k] = byGu[k] || []).push(r);
+        });
+        Object.keys(byGu).forEach(function (gu) {
+          if (gu) html += '<div class="sub-title">' + esc(sigungu + " " + gu) + "</div>";
+          html += '<div class="list">' + byGu[gu].map(itemHtml).join("") + "</div>";
+        });
+      } else {
+        html += '<div class="list">' + g.rows.map(itemHtml).join("") + "</div>";
+      }
+    });
+
+    if (!q) {
+      var si = sidoIx(), tok = shortToken(sigungu), shown = {};
+      MAP_CATS.forEach(function (c) { shown[c] = 1; });
+      var wide = siteBySido[si].filter(function (r) {
+        return r[2] === -1 && shown[CATS[r[0]]] && (r[5] || "").indexOf(tok) < 0;
+      });
+      if (wide.length) {
+        html += '<details class="morebox"><summary>시·도 단위 기관도 있어요 (' + wide.length + "곳)</summary><div class=\"inner\">";
+        var byCat = {};
+        wide.forEach(function (r) { (byCat[CATS[r[0]]] = byCat[CATS[r[0]]] || []).push(r); });
+        Object.keys(byCat).forEach(function (c) {
+          html += '<div class="sub-title">' + esc(CAT_LABEL[c] || c) + "</div>";
+          html += '<div class="list">' + byCat[c].map(itemHtml).join("") + "</div>";
+        });
+        html += "</div></details>";
+      }
+    }
+
+    if (!groups.length) {
+      html = '<div class="empty">' + (q ? "찾는 기관이 없어요. 이름이나 주소를 바꿔 보세요." : "이 지역은 자료에 등록된 관공서가 없어요.") + "</div>";
+    }
+
+    if (q) html += '<p class="credit">검색 결과 ' + groups.reduce(function (a, g) { return a + g.rows.length; }, 0) + "곳</p>";
+
+    $("mapList").innerHTML = html;
+  }
+
+  /* ---------- 한눈에 화면 ---------- */
+  var COUNT_CATS = [
+    ["community_center", "행정복지센터"], ["fire_safety_center", "119안전센터"],
+    ["health_center", "보건소"], ["police", "경찰서"], ["fire_station", "소방서"],
+    ["employment_center", "고용복지+"], ["tax_office", "세무서"], ["council", "의회"]
+  ];
+
+  function renderOverview() {
+    $("scTitle").textContent = sigungu + " 한눈에";
+    $("scSub").textContent = placeName() + "의 기관과 바로가기";
+    var si = sidoIx(), ri = regionIx();
+    var hall = null, wideHall = null;
+    siteBySido[si].forEach(function (r) {
+      if (CATS[r[0]] !== "local_gov") return;
+      if (r[2] === ri) hall = r;
+      if (r[2] === -1) wideHall = r;
+    });
+    /* 세종특별자치시처럼 시청이 시·도 단위(r[2] === -1)로 저장된 지역은 wideHall을 쓴다 */
+    var hallRow = hall || wideHall;
+    var hallUrl = hallRow && hallRow[4] >= 0 ? URLS[hallRow[4]] : "";
+
+    var counts = COUNT_CATS.map(function (p) {
+      return { label: p[1], n: rowsOf(p[0]).length };
+    }).filter(function (x) { return x.n > 0; });
+
+    var html = '<div class="hero">' +
+      '<div class="k">' + esc(sido) + "</div>" +
+      '<div class="v">' + esc(sigungu) + "청</div>" +
+      '<div class="a">' +
+      (hallUrl ? '<a class="mini pri" href="' + esc(hallUrl) + '">누리집 바로가기</a>' : "") +
+      (hallRow && hallRow[6] ? '<a class="mini" href="tel:' + esc(hallRow[6].replace(/[^0-9+]/g, "")) + '">' + esc(hallRow[6]) + "</a>" : "") +
+      '<a class="mini" href="https://map.kakao.com/?q=' + encodeURIComponent(sigungu + "청") + '">지도에서 보기</a>' +
+      "</div>" +
+      (hallRow && hallRow[7] ? '<div class="meta" style="margin-top:8px;font-size:12.5px;color:var(--ink2)">' + esc(hallRow[7]) + "</div>" : "") +
+      (hallRow && !hallRow[6] && !hallRow[7] ? '<div style="margin-top:8px;font-size:12.5px;color:var(--ink3)">대표전화·주소는 누리집 첫 화면에서 확인할 수 있어요.</div>' : "") +
+      "</div>";
+
+    if (counts.length) {
+      html += '<div class="grp-title">관내 기관 <span class="n">' + regionCount() + "곳</span></div>";
+      html += '<div class="stat-grid">' + counts.map(function (c) {
+        return '<div class="stat"><b>' + c.n + "</b><span>" + esc(c.label) + "</span></div>";
+      }).join("") + "</div>";
+    }
+
+    // 우리 동네 바로가기 묶음
+    var links = [
+      ["local_gov_tourism", "문화관광"], ["local_gov_blog", "블로그"],
+      ["local_gov_news", "새소식"], ["local_gov_promo", "홍보 게시판"],
+      ["youtube_channel", "유튜브"], ["kakao_channel", "카카오톡 채널"], ["local_gift_card", "지역화폐"]
+    ];
+    var linkRows = [];
+    links.forEach(function (l) {
+      var r = linkLocal(l[0]);
+      if (r) linkRows.push({ name: r[5], label: l[1], url: URLS[r[4]] });
+    });
+    if (linkRows.length) {
+      html += '<div class="grp-title">바로가기 <span class="n">' + linkRows.length + "개</span></div>";
+      html += '<div class="linklist">' + linkRows.map(function (l) {
+        return '<a class="linkrow" href="' + esc(l.url) + '">' +
+          '<span class="lb">' + esc(l.label) + "</span>" +
+          '<span class="nm">' + esc(l.name) + "</span>" +
+          '<span class="go">열기</span></a>';
+      }).join("") + "</div>";
+    }
+
+    // 상위 시·도
+    var sidoLinks = [
+      ["local_gov", "시·도청"], ["local_gov_tourism", "문화관광"], ["local_gov_blog", "블로그"],
+      ["local_gov_news", "새소식"], ["council", "시·도의회"]
+    ];
+    var sidoRows = [];
+    sidoLinks.forEach(function (l) {
+      var hit = null;
+      siteBySido[si].forEach(function (r) {
+        if (CATS[r[0]] === l[0] && r[2] === -1 && r[4] >= 0 && !hit) hit = r;
+      });
+      if (hit) sidoRows.push({ name: hit[5], label: l[1], url: URLS[hit[4]] });
+    });
+    if (sidoRows.length) {
+      html += '<div class="grp-title">' + esc(sido) + " <span class=\"n\">" + sidoRows.length + "개</span></div>";
+      html += '<div class="linklist">' + sidoRows.map(function (l) {
+        return '<a class="linkrow" href="' + esc(l.url) + '">' +
+          '<span class="lb">' + esc(l.label) + "</span>" +
+          '<span class="nm">' + esc(l.name) + "</span>" +
+          '<span class="go">열기</span></a>';
+      }).join("") + "</div>";
+    }
+
+    $("scBody").innerHTML = html;
+  }
+
+  function regionCount() {
+    var n = 0;
+    for (var i = 0; i < MAP_CATS.length; i++) n += rowsOf(MAP_CATS[i]).length;
+    return n;
+  }
+
+  function regionAll() {
+    var out = [], si = sidoIx(), ri = regionIx(), tok = shortToken(sigungu);
+    siteBySido[si].forEach(function (r) {
+      if (r[2] === ri) out.push(r);
+      else if (r[2] === -1 && (r[5] || "").indexOf(tok) >= 0) out.push(r);
+    });
+    return out;
+  }
+
+  /* ---------- 포커스·배경 차단 ---------- */
+  var FOCUS_SEL = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  var trapEl = null;
+
+  function tabbables(root) {
+    if (!root) return [];
+    return Array.prototype.slice.call(root.querySelectorAll(FOCUS_SEL)).filter(function (el) {
+      if (el.closest("[hidden]")) return false;
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+  }
+  /* 배경(#app·#screen)은 화면 밖이라 탭·화면낭독기에서 모두 빠지도록 inert + aria-hidden */
+  function setInert(el, on) {
+    if (!el) return;
+    if (on) { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); }
+    else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); }
+  }
+  function focusSafe(el) {
+    try { if (el && el.focus) el.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* 열린 레이어 안에서만 Tab이 돌게 하는 트랩 */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || !trapEl) return;
+    var f = tabbables(trapEl);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], act = document.activeElement;
+    if (e.shiftKey && (act === first || !trapEl.contains(act))) { e.preventDefault(); focusSafe(last); }
+    else if (!e.shiftKey && (act === last || !trapEl.contains(act))) { e.preventDefault(); focusSafe(first); }
+  });
+
+  /* ---------- 화면 열고 닫기 ---------- */
+  var openView = null;
+  var screenReturnFocus = null;
+
+  function openScreen(kind) {
+    screenReturnFocus = document.activeElement;
+    openView = kind;
+    if (kind === "map") renderMap(); else renderOverview();
+    $("screen").hidden = false;
+    $("screen").scrollTop = 0;
+    /* 포커스를 먼저 옮긴 뒤 배경을 가린다 */
+    focusSafe($("backBtn"));
+    setInert($("app"), true);
+    trapEl = $("screen");
+    try { history.pushState({ v: kind }, "", "#" + kind); } catch (e) {}
+  }
+  function closeScreen(ev) {
+    var refocus = ev !== false;
+    openView = null;
+    trapEl = null;
+    $("screen").hidden = true;
+    setInert($("app"), false);
+    if (refocus) { focusSafe(screenReturnFocus); screenReturnFocus = null; }
+    try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+  window.addEventListener("popstate", function () {
+    if (openView) closeScreen();
+  });
+
+  /* ---------- 복지·공공사업 ---------- */
+  var svcQ = "", svcCat = -1, svcShown = 12, svcBase = [];
+
+  function buildSvcBase() {
+    var si = sidoIx(), ri = regionIx();
+    var rows = [];
+    for (var i = 0; i < SVC.length; i++) {
+      var rg = SREGIONS[SVC[i][2]];
+      var s = rg[0], g = rg[1];
+      if (s === -1) rows.push({ r: SVC[i], p: 2 });
+      else if (s === si) rows.push({ r: SVC[i], p: g === -1 ? 1 : (g === ri ? 0 : -1) });
+    }
+    rows = rows.filter(function (x) { return x.p >= 0; });
+    rows.sort(function (a, b) {
+      if (a.p !== b.p) return a.p - b.p;
+      if (a.r[2] !== b.r[2]) return a.r[2] - b.r[2];
+      return a.r[0] < b.r[0] ? -1 : a.r[0] > b.r[0] ? 1 : 0;
+    });
+    svcBase = rows;
+  }
+
+  var svcState = "idle";
+
+  function initSvc() {
+    V = window.TOWN_SVC;
+    if (!V) { svcFailed(); return; }
+    SCATS = V.cats; SREGIONS = V.regions; SVC = V.rows;
+    svcState = "ready";
+    buildSvcBase();
+    renderChips();
+    renderServices();
+  }
+
+  function svcFailed() {
+    svcState = "error";
+    $("svcCnt").textContent = "";
+    $("svcList").innerHTML = '<div class="empty">사업 목록을 불러오지 못했어요.' +
+      '<br><button type="button" class="mini" id="svcRetry" style="margin-top:10px;display:inline-flex">다시 불러오기</button></div>';
+    $("svcMore").hidden = true;
+    var btn = $("svcRetry");
+    if (btn) btn.addEventListener("click", function () { svcState = "idle"; loadSvc(); });
+  }
+
+  var svcTried = 0;
+
+  function loadSvc() {
+    if (V || svcState === "loading") return;
+    svcState = "loading";
+    $("svcCnt").textContent = "불러오는 중…";
+    var s = document.createElement("script");
+    s.src = "data-svc.js";
+    s.async = true;
+    s.onload = function () { initSvc(); };
+    s.onerror = function () {
+      svcTried += 1;
+      if (svcTried < 2) { svcState = "idle"; setTimeout(loadSvc, 1200); return; }
+      svcFailed();
+    };
+    document.head.appendChild(s);
+  }
+
+  function svcUrl(tok) {
+    if (tok.charAt(0) === "g") {
+      var p = tok.slice(1).split(",");
+      return "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=" + p[0] + "&bnefType=all&svcId=" + p[1];
+    }
+    if (tok.charAt(0) === "b") {
+      var q = tok.slice(1).split(",");
+      return "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=" + q[0] + "&wlfareInfoReldBztpCd=" + q[1];
+    }
+    return tok.slice(1);
+  }
+
+  function svcMatches() {
+    var q = svcQ.trim().toLowerCase();
+    return svcBase.filter(function (x) {
+      var r = x.r;
+      if (svcCat >= 0 && svcCat !== r[1]) return false;
+      if (!q) return true;
+      return (r[0] + " " + r[4] + " " + r[5]).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function regionTag(p) {
+    if (p === 0) return '<span class="tag loc">' + esc(sigungu) + "</span>";
+    if (p === 1) return '<span class="tag loc">' + esc(sido) + "</span>";
+    return '<span class="tag">전국</span>';
+  }
+
+  /* "기관 연락처 · 기관 연락처"처럼 같은 문의처가 두 번 오는 원본 값을 한 번만 보여준다 */
+  function dedupeContacts(s) {
+    var parts = String(s == null ? "" : s).split("·"), out = [];
+    parts.forEach(function (p) {
+      var t = p.trim();
+      if (t && out.indexOf(t) < 0) out.push(t);
+    });
+    return out.join(" · ");
+  }
+
+  function renderServices() {
+    var rows = svcMatches();
+    var shown = rows.slice(0, svcShown);
+    $("svcCnt").textContent = rows.length.toLocaleString("ko-KR") + "건";
+    $("svcList").innerHTML = shown.length ? shown.map(function (x) {
+      var r = x.r;
+      return '<div class="svc-item">' +
+        '<div class="svc-tags">' + regionTag(x.p) + '<span class="tag">' + esc(SCATS[r[1]]) + "</span></div>" +
+        "<h3>" + esc(r[0]) + "</h3>" +
+        (r[4] ? "<p>" + esc(r[4]) + "</p>" : "") +
+        '<div class="svc-foot"><span>' + esc(r[5] ? dedupeContacts(r[5]) : "문의처는 원문에서 확인") + "</span>" +
+        '<a class="mini pri" style="flex:0 0 auto" href="' + esc(svcUrl(r[3])) + '">원문</a></div>' +
+        "</div>";
+    }).join("") : '<div class="empty">조건에 맞는 사업이 없어요. 검색어를 바꿔 보세요.</div>';
+    $("svcMore").hidden = rows.length <= svcShown;
+    if (!rows.length) $("svcMore").hidden = true;
+  }
+
+  function renderChips() {
+    var html = '<button class="chip" type="button" data-cat="-1" aria-pressed="' + (svcCat === -1) + '">전체</button>';
+    SCATS.forEach(function (c, i) {
+      html += '<button class="chip" type="button" data-cat="' + i + '" aria-pressed="' + (svcCat === i) + '">' + esc(c) + "</button>";
+    });
+    $("svcChips").innerHTML = html;
+  }
+
+  /* ---------- 지역 고르기 ---------- */
+  var sheetSido = null;
+  function renderPicker(filter) {
+    sheetSido = sheetSido || sido;
+    var q = (filter || "").trim();
+    var chips = SIDO.map(function (s) {
+      return '<button type="button" data-sido="' + esc(s) + '" aria-pressed="' + (s === sheetSido && !q) + '">' + esc(s) + "</button>";
+    }).join("");
+    $("sidoChips").innerHTML = chips;
+
+    var list = "";
+    if (q) {
+      SIDO.forEach(function (s) {
+        var hits = REGIONS[s].filter(function (g) { return (s + " " + g).indexOf(q) >= 0; });
+        if (!hits.length) return;
+        list += '<div class="sec-mini">' + esc(s) + "</div>";
+        list += hits.map(function (g) {
+          return '<button type="button" data-pick="' + esc(s) + "|" + esc(g) + '" aria-current="' + (s === sido && g === sigungu) + '">' +
+            esc(g) + "</button>";
+        }).join("");
+      });
+    } else {
+      list = REGIONS[sheetSido].map(function (g) {
+        return '<button type="button" data-pick="' + esc(sheetSido) + "|" + esc(g) + '" aria-current="' + (sheetSido === sido && g === sigungu) + '">' +
+          esc(g) + '<span class="sub">' + (g === sigungu && sheetSido === sido ? "지금 보는 곳" : "") + "</span></button>";
+      }).join("");
+    }
+    $("regionList").innerHTML = list || '<div class="empty">찾는 지역이 없어요.</div>';
+  }
+
+  var sheetReturnFocus = null;
+
+  function openSheet() {
+    sheetReturnFocus = document.activeElement;
+    sheetSido = sido;
+    $("regQ").value = "";
+    renderPicker("");
+    $("sheet").hidden = false;
+    $("regionBtn").setAttribute("aria-expanded", "true");
+    /* 포커스를 먼저 옮긴 뒤 배경을 가린다(포커스가 남은 요소에 aria-hidden을 걸지 않도록) */
+    focusSafe($("regQ"));
+    setInert($("app"), true);
+    if (openView) setInert($("screen"), true);
+    trapEl = $("sheet");
+    /* 시트를 열어 둔 동안 뒤쪽 페이지가 같이 스크롤되지 않도록 */
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(function () { if (!$("sheet").hidden && !$("sheet").contains(document.activeElement)) focusSafe($("regQ")); }, 30);
+    /* 지금 보는 시·군·구가 시트 가운데에 오도록 */
+    requestAnimationFrame(function () {
+      var cur = $("regionList").querySelector('button[aria-current="true"]');
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center", inline: "nearest" });
+    });
+  }
+
+  function closeSheet(ev) {
+    var refocus = ev !== false;
+    $("sheet").hidden = true;
+    $("regionBtn").setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+    trapEl = openView ? $("screen") : null;
+    if (openView) setInert($("screen"), false);
+    setInert($("app"), !!openView);
+    if (refocus) { focusSafe(sheetReturnFocus); sheetReturnFocus = null; }
+  }
+
+  function setRegion(nextSido, nextSigungu) {
+    sido = nextSido; sigungu = nextSigungu;
+    store("town.sido", sido);
+    store("town.sigungu", sigungu);
+    refreshAll();
+    toast(placeName() + "로 바꿨어요");
+  }
+
+  function refreshAll() {
+    $("regionName").textContent = placeName();
+    $("footRegion").textContent = placeName();
+    $("footSites").textContent = regionCount();
+    renderLauncher();
+    if (V) {
+      buildSvcBase();
+      renderChips();
+      svcShown = 12;
+      renderServices();
+    }
+    if (openView === "map") renderMap();
+    if (openView === "overview") renderOverview();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function wire() {
+    $("launch").addEventListener("click", function (e) {
+      var el = e.target.closest("[data-key]");
+      if (!el) return;
+      var key = el.getAttribute("data-key");
+      if (key === "map") { openScreen("map"); return; }
+      if (key === "overview") { openScreen("overview"); return; }
+      if (el.getAttribute("aria-disabled") === "true") {
+        e.preventDefault();
+        toast("이 지역은 자료에 " + CAT_LABEL[(TILES.filter(function (t) { return t.key === key; })[0] || {}).cat] + " 링크가 없어요");
+      }
+    });
+    $("footMap").addEventListener("click", function () { openScreen("map"); });
+    $("backBtn").addEventListener("click", closeScreen);
+    $("screen").addEventListener("input", function (e) {
+      if (e.target && e.target.id === "mapQ") { mapQ = e.target.value; renderMapList(); }
+    });
+
+    $("svcChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat]");
+      if (!b) return;
+      svcCat = parseInt(b.getAttribute("data-cat"), 10);
+      svcShown = 12;
+      renderChips();
+      renderServices();
+    });
+    $("svcQ").addEventListener("input", function (e) {
+      svcQ = e.target.value;
+      svcShown = 12;
+      if (V) renderServices(); else loadSvc();
+    });
+    $("svcQ").addEventListener("focus", function () { if (!V) loadSvc(); });
+    $("svcMore").addEventListener("click", function () {
+      svcShown += 12;
+      renderServices();
+    });
+
+    $("regionBtn").addEventListener("click", openSheet);
+    $("scrim").addEventListener("click", function () { closeSheet(); });
+    $("regQ").addEventListener("input", function (e) { renderPicker(e.target.value); });
+    $("sidoChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sido]");
+      if (!b) return;
+      sheetSido = b.getAttribute("data-sido");
+      $("regQ").value = "";
+      renderPicker("");
+      $("regionList").scrollTop = 0;
+    });
+    $("regionList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pick]");
+      if (!b) return;
+      var parts = b.getAttribute("data-pick").split("|");
+      closeSheet(false);
+      setRegion(parts[0], parts[1]);
+      focusSafe($("regionBtn"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!$("sheet").hidden) { closeSheet(); return; }
+      if (openView) closeScreen();
+    });
+  }
+
+  function lazySvc() {
+    var sec = document.querySelector(".sec");
+    if (!sec) { loadSvc(); return; }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { io.disconnect(); loadSvc(); }
+        });
+      }, { rootMargin: "600px 0px" });
+      io.observe(sec);
+    } else {
+      setTimeout(loadSvc, 700);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.TOWN_SITES) {
+      toast("자료를 읽지 못했어요. 잠시 뒤 다시 열어 주세요.");
+      return;
+    }
+    initData();
+    wire();
+    refreshAll();
+    lazySvc();
+  });
+})();
+</script>
+</body>
+</html>

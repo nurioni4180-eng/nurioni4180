@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 사업장 · 우리동네 톺아보기</title>
+<meta name="description" content="2027년 소득기반 고용보험 전환 안내와 우리동네 관공서·공공사업을 한 화면에서 찾는 정적 HTML 안내 화면입니다.">
+<style>
+  :root{
+    --bg:#F6F3EC; --card:#FFFFFF; --ink:#211D17; --ink2:#5D574D; --ink3:#8B8478;
+    --line:rgba(33,29,23,.10); --brand:#0E7C6B; --brand-soft:#E4F3EF;
+    --shadow:0 18px 40px -28px rgba(38,32,24,.55);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141210; --card:#1D1A16; --ink:#F3EFE7; --ink2:#C3BCB0; --ink3:#948C80;
+      --line:rgba(255,255,255,.10); --brand:#5FD3BE; --brand-soft:#14342E;
+      --shadow:0 18px 40px -28px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  main{max-width:720px; margin:0 auto; padding:56px 22px 72px}
+  h1{font-size:26px; line-height:1.35; margin:0 0 10px; letter-spacing:-.01em}
+  .lede{margin:0 0 34px; color:var(--ink2); font-size:15px}
+  .links{display:grid; gap:14px}
+  a.card{
+    display:block; text-decoration:none; color:inherit; background:var(--card);
+    border:1px solid var(--line); border-radius:22px; padding:22px 22px 20px;
+    box-shadow:var(--shadow); transition:transform .16s ease, border-color .16s ease;
+  }
+  a.card:hover, a.card:focus-visible{transform:translateY(-2px); border-color:var(--brand)}
+  .card .kicker{display:inline-block; font-size:12px; font-weight:700; color:var(--brand);
+    background:var(--brand-soft); border-radius:999px; padding:3px 10px; margin-bottom:10px}
+  .card h2{font-size:19px; margin:0 0 6px; letter-spacing:-.01em}
+  .card p{margin:0; color:var(--ink2); font-size:14px}
+  .card .go{display:block; margin-top:14px; font-size:13.5px; font-weight:700; color:var(--brand)}
+  footer{margin-top:38px; color:var(--ink3); font-size:12.5px; line-height:1.7}
+  footer a{color:var(--ink2)}
+  @media (prefers-reduced-motion: reduce){ a.card{transition:none} }
+</style>
+</head>
+<body>
+<main>
+  <h1>우리 사업장 · 우리동네 톺아보기</h1>
+  <p class="lede">2027년 소득기반 고용보험 전환 안내와, 우리동네 관공서·공공사업을 한 화면에서 찾는 두 가지 정적 안내 화면입니다.</p>
+
+  <div class="links">
+    <a class="card" href="woori-hub-v2/">
+      <span class="kicker">사업주용</span>
+      <h2>우리 사업장 톺아보기</h2>
+      <p>2027년 전환 자가진단, 푸른씨앗·임금채권, 산재 보상, 고용복지+센터, 지역 지원사업, 근로자용 안내문.</p>
+      <span class="go">열기 →</span>
+    </a>
+    <a class="card" href="woori-town-hub/">
+      <span class="kicker">지역·생활</span>
+      <h2>우리동네 톺아보기</h2>
+      <p>전국 관공서 7,820곳과 복지·공공사업 11,427건을 고른 시·군·구 기준으로 찾아봅니다.</p>
+      <span class="go">열기 →</span>
+    </a>
+  </div>
+
+  <footer>
+    개인이 만든 안내 자료이며 근로복지공단 등 기관의 공식 서비스가 아닙니다. 제도 내용은 기준일 이후 바뀔 수 있으므로 신청·판단 전에는 공고문과 원문 법령을 확인하세요.<br>
+    관공서·사업 자료: korea-public-office-sites, 하온랩(free0z), CC BY 4.0 · <a href="README.md">저장소 안내 보기</a>
+  </footer>
+</main>
+</body>
+</html>
