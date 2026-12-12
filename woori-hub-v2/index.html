@@ -1389,7 +1389,7 @@ function agPaint() {
   const prog = document.getElementById("agProg");
   if (prog) prog.innerHTML = "<b>" + n + "</b> / 3 선택";
   const go = document.getElementById("agGo");
-  if (go) go.disabled = n < 3;
+  if (go) { go.disabled = n < 3; go.classList.toggle("pri", n < 3); }
   const out = document.getElementById("agOut");
   if (!out) return;
   if (n === 3) agRenderResult(false); else out.innerHTML = "";
