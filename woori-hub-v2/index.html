@@ -29,6 +29,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; color:var(--ink); font-size:16px; line-height:1.55;
   font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all; overflow-wrap:anywhere;
   background:
     radial-gradient(900px 520px at 6% -12%, rgba(23,184,164,.18) 0%, transparent 62%),
     radial-gradient(760px 460px at 102% 2%, rgba(96,132,236,.16) 0%, transparent 60%),
@@ -295,6 +296,153 @@ select:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-o
   font-size:13.5px;color:var(--sub);line-height:1.6;
 }
 
+/* ---------- 자가진단 2편 (p2) ---------- */
+.sc-start{padding:14px 15px 13px}
+.sc-start-h{display:flex;gap:10px;align-items:flex-start}
+.sc-start-h b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;letter-spacing:-.3px;line-height:1.3}
+.sc-start-h p{margin:3px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
+.sc-meter{height:8px;border-radius:999px;background:var(--soft);margin:12px 0 7px;overflow:hidden}
+.sc-meter i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#17B8A4,#0F766E);transition:width .3s ease}
+.sc-meter-l{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.2px}
+.sc-meter-l b{color:var(--teal)}
+.sc-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.sc-cta .btn{flex:1 1 140px}
+.sc-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0 0;text-align:center}
+.sc-legend>div{display:grid;justify-items:center;gap:4px;min-width:0}
+.sc-legend b{font-weight:800;padding:3px 8px;border-radius:999px;font-size:11.5px;line-height:1.4}
+.sc-legend small{font-size:11px;color:var(--sub);line-height:1.3;letter-spacing:-.2px}
+.sc-legend>div:nth-child(1) b{background:#DCF5EE;color:#0A564F}
+.sc-legend>div:nth-child(2) b{background:#FCF0D8;color:#7C5306}
+.sc-legend>div:nth-child(3) b{background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-legend>div:nth-child(1) b{background:#153B35;color:#9BE9DB}
+  .sc-legend>div:nth-child(2) b{background:#3A2E18;color:#F0CE8E}
+  .sc-legend>div:nth-child(3) b{background:#3B241C;color:#F3B49C}
+}
+
+.sc-card{padding:14px 15px 16px}
+.sc-card-h{display:flex;gap:9px;align-items:flex-start}
+.sc-no{
+  flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--teal);
+  display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:2px;
+}
+.sc-card-h h3{margin:0;font-size:15.5px;line-height:1.35;display:block}
+.sc-card-h small{display:block;margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45;letter-spacing:-.2px}
+.sc-q{padding:0;margin-top:14px}
+.sc-q + .sc-q{border-top:1px solid var(--line);padding-top:13px}
+.sc-qt{display:flex;gap:7px;margin:0;font-size:14px;line-height:1.5;color:#31433E;letter-spacing:-.2px}
+@media (prefers-color-scheme: dark){.sc-qt{color:#C8D8D4}}
+.sc-qn{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--teal);margin-top:3px;min-width:11px}
+.sc-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.sc-opt{
+  min-height:42px;padding:8px 4px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--sub);font-size:13px;font-weight:700;letter-spacing:-.3px;
+  cursor:pointer;transition:border-color .12s ease,background-color .12s ease,color .12s ease;
+}
+.sc-opt:active{transform:scale(.98)}
+.sc-opt:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sc-opt.on.good{border-color:#0F766E;background:#DCF5EE;color:#0A564F}
+.sc-opt.on.part{border-color:#C08A1E;background:#FCF0D8;color:#7C5306}
+.sc-opt.on.bad{border-color:#C0563A;background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-opt.on.good{background:#153B35;border-color:#3EC7B4;color:#9BE9DB}
+  .sc-opt.on.part{background:#3A2E18;border-color:#D9A94A;color:#F0CE8E}
+  .sc-opt.on.bad{background:#3B241C;border-color:#D97451;color:#F3B49C}
+}
+
+.sc-res{margin-top:2px}
+.sc-hero{
+  border-radius:20px;padding:15px 15px 13px;margin:0 0 11px;text-align:center;
+  background:linear-gradient(180deg,#E9F6F2,#F4FAF8);border:1px solid #D7EAE4;
+}
+@media (prefers-color-scheme: dark){
+  .sc-hero{background:linear-gradient(180deg,#162925,#132220);border-color:#263B37}
+}
+.sc-hero-k{margin:0;font-size:13px;font-weight:800;color:var(--teal-2);letter-spacing:-.2px}
+.sc-gauge{position:relative;width:min(230px,76%);margin:4px auto 0}
+.sc-gauge svg{display:block;width:100%;height:auto}
+.g-tr{fill:none;stroke:#DCE8E4;stroke-width:15;stroke-linecap:round}
+@media (prefers-color-scheme: dark){.g-tr{stroke:#2C423D}}
+.g-va{
+  fill:none;stroke:#0F766E;stroke-width:15;stroke-linecap:round;
+  transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1),stroke .3s ease;
+}
+.sc-hero[data-st="보통"] .g-va{stroke:#2F9E8B}
+.sc-hero[data-st="부족"] .g-va{stroke:#C08A1E}
+.sc-hero[data-st="취약"] .g-va{stroke:#C0563A}
+.sc-gnum{
+  position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;justify-content:center;gap:2px;
+}
+.sc-gnum b{font-family:Jua,sans-serif;font-weight:400;font-size:clamp(36px,10.4vw,44px);line-height:1;letter-spacing:-1.5px}
+.sc-gnum span{font-size:14px;font-weight:800;color:var(--sub);margin-bottom:2px}
+.sc-hero-s{margin:9px 0 0;font-size:13px;font-weight:700;color:var(--teal-2);line-height:1.5;letter-spacing:-.2px}
+.sc-hero-demo{
+  margin:9px 0 0;padding:8px 10px;border-radius:11px;background:var(--warnbg);color:var(--warn);
+  font-size:11.5px;font-weight:700;line-height:1.5;text-align:left;letter-spacing:-.2px;
+}
+
+.sc-bars{display:grid;gap:11px;margin-top:3px}
+.sc-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 42px 52px;align-items:center;gap:8px}
+.sc-bl{font-size:13px;font-weight:800;letter-spacing:-.3px}
+.sc-tr{height:9px;border-radius:999px;background:#E6EFEC;overflow:hidden;min-width:0}
+@media (prefers-color-scheme: dark){.sc-tr{background:#23332F}}
+.sc-tr i{display:block;height:100%;width:0;border-radius:999px;background:#0F766E;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.sc-bar[data-st="보통"] .sc-tr i{background:#2F9E8B}
+.sc-bar[data-st="부족"] .sc-tr i{background:#C08A1E}
+.sc-bar[data-st="취약"] .sc-tr i{background:#C0563A}
+.sc-bv{font-size:13px;font-weight:800;text-align:right;letter-spacing:-.3px}
+.sc-pill{font-size:11px;font-weight:800;text-align:center;padding:3px 0;border-radius:999px;letter-spacing:-.2px}
+.sc-bar[data-st="양호"] .sc-pill{background:#DCF5EE;color:#0A564F}
+.sc-bar[data-st="보통"] .sc-pill{background:#E2F2EF;color:#0D6B62}
+.sc-bar[data-st="부족"] .sc-pill{background:#FCF0D8;color:#7C5306}
+.sc-bar[data-st="취약"] .sc-pill{background:#FBE1D9;color:#96361D}
+@media (prefers-color-scheme: dark){
+  .sc-bar[data-st="양호"] .sc-pill{background:#153B35;color:#9BE9DB}
+  .sc-bar[data-st="보통"] .sc-pill{background:#17332F;color:#86D6C9}
+  .sc-bar[data-st="부족"] .sc-pill{background:#3A2E18;color:#F0CE8E}
+  .sc-bar[data-st="취약"] .sc-pill{background:#3B241C;color:#F3B49C}
+}
+
+.sc-todos{margin-top:1px}
+.sc-todo{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;
+  width:100%;padding:9px 0;text-align:left;cursor:pointer;
+}
+.sc-todo + .sc-todo{border-top:1px solid var(--line)}
+.sc-todo:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
+.sc-cb{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.6px solid #C4D4CF;background:var(--card);
+  display:grid;place-items:center;transition:background-color .15s ease,border-color .15s ease;
+}
+@media (prefers-color-scheme: dark){.sc-cb{border-color:#3E5651}}
+.sc-cb svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.sc-todo[aria-checked="true"] .sc-cb{background:#0F766E;border-color:#0F766E}
+.sc-todo[aria-checked="true"] .sc-cb svg{opacity:1}
+.sc-tt{font-size:13.5px;line-height:1.45;color:var(--ink);letter-spacing:-.2px;min-width:0}
+.sc-todo[aria-checked="true"] .sc-tt{color:var(--sub)}
+.sc-bdg{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;
+  background:var(--tint);color:var(--sub);border:1px solid var(--line);letter-spacing:-.2px;
+}
+.sc-bdg.done{background:#DCF5EE;color:#0A564F;border-color:#BCE8DE}
+.sc-bdg.weak{background:#FBE1D9;color:#96361D;border-color:#F4CCC0}
+.sc-bdg.mid{background:#FCF0D8;color:#7C5306;border-color:#F2E0B8}
+.sc-bdg.link{background:var(--soft);color:var(--teal);border-color:transparent}
+@media (prefers-color-scheme: dark){
+  .sc-bdg.done{background:#153B35;color:#9BE9DB;border-color:#254B44}
+  .sc-bdg.weak{background:#3B241C;color:#F3B49C;border-color:#513026}
+  .sc-bdg.mid{background:#3A2E18;color:#F0CE8E;border-color:#4C3C1D}
+  .sc-bdg.link{background:#1C2F2C;color:#7ADFD0;border-color:transparent}
+}
+.sc-acts{display:grid;gap:8px;margin:12px 0 13px}
+.sc-acts .btn{width:100%}
+@media (min-width:760px){
+  .sc-res{display:grid;grid-template-columns:300px minmax(0,1fr);gap:11px;align-items:start}
+  .sc-hero{margin:0;grid-row:span 2}
+  .sc-res>.card{margin:0}
+  .sc-acts{grid-column:1/-1;grid-template-columns:1fr 1fr;margin:0 0 12px}
+}
+
 /* ---------- notice paper ---------- */
 .paper{
   background:#fff;color:#16211E;border:1px solid #D8E2DF;border-radius:5px;
@@ -503,6 +651,7 @@ function show(k, opt) {
   const t = TILES.find((x) => x.k === k);
   document.title = t ? t.h + " | " + BASE_TITLE : BASE_TITLE;
   window.scrollTo(0, 0);
+  if (opt && opt.fromHash) requestAnimationFrame(() => window.scrollTo(0, 0));
   if (!(opt && opt.fromHash)) {
     const h = k === "home" ? "" : "#" + k;
     if (location.hash !== h) { try { history.pushState(null, "", h || location.pathname + location.search); } catch (e) {} }
@@ -535,6 +684,58 @@ const BACK = (t) => `
     <div class="ph-sq" style="--a:${t.a};--b:${t.b}"><svg viewBox="0 0 24 24">${ICON[t.ic]}</svg></div>
     <div class="ph-txt"><h2 tabindex="-1">${esc(t.h)}</h2><p>${esc(t.s)}</p></div>
   </div>`;
+
+/* ---------- 자가진단 2편: 문항 · 배점 ---------- */
+const SC_KEY = "woori_hub_v2.sc_";
+const SC_PTS = { good: 100, part: 55, bad: 15 };
+const SC_LBL = { good: "양호", part: "확인필요", bad: "취약" };
+const SC_AREAS = [
+  { k: "a1", short: "임금", name: "임금 지급 여력 · 체불 위험", hint: "지급일과 임금명세서, 최근 6개월 지급 흐름과 여유 자금", qs: [
+    { k: "q1", t: "임금 지급일을 정해 두고 매월 그날에 지급하며, 임금명세서도 교부하고 있나요?" },
+    { k: "q2", t: "최근 6개월 안에 임금이 늦어진 달이 없고, 한 달 치 임금을 지급할 여유 자금이 있나요?" }
+  ]},
+  { k: "a2", short: "퇴직", name: "퇴직금 적립 상태", hint: "적립 방식과 매월 적립, 퇴직 후 14일 안 지급", qs: [
+    { k: "q3", t: "퇴직연금(DC·DB)·푸른씨앗에 적립하거나, 퇴직금 정산액을 매달 떼어 두고 있나요?" },
+    { k: "q4", t: "전용 계좌에 매월 적립하고, 퇴직 후 14일 안에 지급할 수 있나요?" }
+  ]},
+  { k: "a3", short: "산재", name: "산재 · 안전 취약 지점", hint: "신고 상태와 보상 경로, 야간 근무와 사고 대응", qs: [
+    { k: "q5", t: "산재보험 신고 상태와, 산재가 났을 때 보상 신청 경로를 알고 있나요?" },
+    { k: "q6", t: "야간·단독 근무 안전조치가 있고, 사고 때 처리할 담당자가 정해져 있나요?" }
+  ]},
+  { k: "a4", short: "신고", name: "보험 신고 · 부과 준비 상태", hint: "취득신고, 2027년 매월 보수 신고, 두루누리", qs: [
+    { k: "q7", t: "채용 시 취득신고를 입사한 달의 다음 달 15일까지 하고 있나요?" },
+    { k: "q8", t: "2027년 매월 보수 신고를 준비하고, 두루누리 지원 대상인지 확인했나요?" }
+  ]}
+];
+const SC_QS = SC_AREAS.reduce((acc, a) => acc.concat(a.qs), []);
+const SC_TODO = [
+  { k: "t1", a: "a1", t: "임금 지급일과 임금명세서 서식을 정리해 매월 같은 날 지급하기", tag: "공단 지원 연계" },
+  { k: "t2", a: "a2", t: "퇴직연금(DC·DB)·푸른씨앗 적립 내역 확인하기", tag: "공단 지원 연계" },
+  { k: "t3", a: "a3", t: "산재보험 신고 상태와 보상 신청 경로 확인하기", tag: "공단 지원 연계" },
+  { k: "t4", a: "a3", t: "사고 대응 담당자와 비상 연락망 정해 두기", tag: "자가 점검" },
+  { k: "t5", a: "a4", t: "취득신고·매월 보수 신고 일정을 달력에 등록하기", tag: "자가 점검" },
+  { k: "t6", a: "a4", t: "두루누리 지원 대상인지 확인하고 신청하기", tag: "공단 지원 연계" },
+  { k: "t7", a: "", t: "근로자용 안내문을 출력해 사업장에 게시하기", tag: "자가 점검" }
+];
+const SC_DEMO = { q1: "part", q2: "bad", q3: "good", q4: "good", q5: "part", q6: "part", q7: "good", q8: "part" };
+const scStage = (s) => (s >= 80 ? "양호" : s >= 60 ? "보통" : s >= 40 ? "부족" : "취약");
+const scIdx = (k) => SC_QS.findIndex((q) => q.k === k) + 1;
+
+function scAreasHTML() {
+  return SC_AREAS.map((a, i) => `
+  <div class="card sc-card">
+    <div class="sc-card-h"><span class="sc-no">${i + 1}</span><div style="min-width:0">
+      <h3>${esc(a.name)}</h3><small>${esc(a.hint)}</small>
+    </div></div>
+    ${a.qs.map((q) => `
+    <div class="sc-q" data-q="${q.k}">
+      <p class="sc-qt"><span class="sc-qn">${scIdx(q.k)}</span><span>${esc(q.t)}</span></p>
+      <div class="sc-opts" role="radiogroup" aria-label="문항 ${scIdx(q.k)}. ${esc(q.t)}">
+        ${["good", "part", "bad"].map((v) => `<button type="button" class="sc-opt ${v}" role="radio" aria-checked="false" data-ans="${q.k}" data-v="${v}">${SC_LBL[v]}</button>`).join("")}
+      </div>
+    </div>`).join("")}
+  </div>`).join("");
+}
 
 const P = {
   p1: () => `
@@ -577,32 +778,58 @@ ${BACK(TILES[0])}
   p2: () => `
 ${BACK(TILES[1])}
 <div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
-  <div><b>8문항 · 5분</b>사업주가 직접 답하는 안정 운영 자가진단입니다. 점수보다 <b>어느 영역이 약한지</b>를 보는 데 씁니다.</div></div>
+  <div><b>8문항 · 4영역 · 5분</b>사업주가 직접 답하는 안정 운영 자가진단입니다. 점수보다 <b>어느 영역이 약한지</b>를 보는 데 씁니다.</div></div>
 
-<div class="card"><h3><span class="k">영역 1</span> 임금 지급 여력 · 체불 위험</h3>
-  <ul class="bul">
-    <li>임금 지급일을 정해 두고 매월 지키고 있나요?</li>
-    <li>최근 6개월 안에 임금이 늦어진 달이 있나요? 한 달 치를 지급할 여유 자금이 있나요?</li>
-    <li>임금명세서를 매월 교부하고 있나요?</li>
-  </ul></div>
+<div class="card sc-start">
+  <div class="sc-start-h"><div style="min-width:0">
+    <b>문항에 답하면 바로 점수가 나옵니다</b>
+    <p>답은 이 기기에만 저장하고, 사업장 이름·사업자번호는 받지 않습니다.</p>
+  </div></div>
+  <div class="sc-meter"><i id="scProgBar"></i></div>
+  <div class="sc-meter-l"><span id="scProgTxt">0 / 8문항 답함</span><span>4영역 × 2문항</span></div>
+  <div class="sc-cta">
+    <button type="button" class="btn" id="scDemo">예시 점수로 미리보기</button>
+    <button type="button" class="btn pri" id="scJump" hidden>내 결과 보기</button>
+  </div>
+  <div class="sc-legend">
+    <div><b>양호</b><small>이미 하고 있음</small></div>
+    <div><b>확인필요</b><small>일부만·가끔</small></div>
+    <div><b>취약</b><small>거의 못 함</small></div>
+  </div>
+</div>
 
-<div class="card"><h3><span class="k">영역 2</span> 퇴직금 적립 상태</h3>
-  <ul class="bul">
-    <li>퇴직연금(DC·DB)·푸른씨앗 적립, 아니면 퇴직금 직접 정산인가요?</li>
-    <li>전용 계좌에 매월 적립하고, 퇴직 후 14일 안에 지급할 수 있나요?</li>
-  </ul></div>
+${scAreasHTML()}
 
-<div class="card"><h3><span class="k">영역 3</span> 산재 · 안전 취약 지점</h3>
-  <ul class="bul">
-    <li>산재보험 신고 상태와, 산재가 났을 때 보상 신청 경로(사업주·근로자)를 알고 있나요?</li>
-    <li>밤늦게 혼자 남아 일하는 근로자가 있나요? 사고 때 처리할 담당자가 정해져 있나요?</li>
-  </ul></div>
+<div class="sc-res" id="scRes" hidden>
+  <div class="sc-hero" id="scHero" data-st="">
+    <p class="sc-hero-k">우리 사업장 안정 점수</p>
+    <div class="sc-gauge">
+      <svg viewBox="0 0 200 112" aria-hidden="true">
+        <path class="g-tr" d="M16 104 A84 84 0 0 1 184 104"/>
+        <path class="g-va" id="scArc" d="M16 104 A84 84 0 0 1 184 104"/>
+      </svg>
+      <div class="sc-gnum"><b id="scTotal">0</b><span>점</span></div>
+    </div>
+    <p class="sc-hero-s" id="scHeroSub" aria-live="polite"></p>
+    <p class="sc-hero-demo" id="scDemoNote" hidden>예시 점수로 본 미리보기입니다. 직접 답하면 내 사업장 점수로 바뀝니다.</p>
+  </div>
 
-<div class="card"><h3><span class="k">영역 4</span> 보험 신고 · 부과 준비 상태</h3>
-  <ul class="bul">
-    <li>고용·산재보험 신고 담당자가 있고, 채용 시 취득신고를 입사한 달의 다음 달 15일까지 하고 있나요?</li>
-    <li>2027년 매월 보수 신고를 준비하고 있나요? 두루누리 지원 대상인지 확인했나요?</li>
-  </ul></div>
+  <div class="card">
+    <h3>영역별 안정 수준</h3>
+    <div class="sc-bars" id="scBars"></div>
+    <p class="fine" style="margin-top:11px">영역 점수는 2문항을 같은 비중으로 계산하고, 총점은 네 영역의 평균입니다. 단계는 양호 80~100 · 보통 60~79 · 부족 40~59 · 취약 0~39입니다.</p>
+  </div>
+
+  <div class="card">
+    <h3>지금 할 수 있는 개선 항목 <span class="k" id="scTodoCnt">0/7 완료</span></h3>
+    <div class="sc-todos" id="scTodos"></div>
+  </div>
+
+  <div class="sc-acts">
+    <button type="button" class="btn pri" id="scReset">결과 다시 계산하기</button>
+    <button type="button" class="btn" data-go="p7">공단·지역 지원사업 보기</button>
+  </div>
+</div>
 
 <div class="card"><h3><span class="k">두루누리</span> 10명 미만 사업장 보험료 80% 지원</h3>
   <ul class="bul">
@@ -616,14 +843,7 @@ ${BACK(TILES[1])}
   </div>
 </div>
 <p class="fine">두루누리 요건은 4대보험 정보연계센터 안내를 기준으로 확인해 주세요. 금액·요건은 매년 바뀝니다.</p>
-
-<div class="card"><h3><span class="k">이어서</span> 8문항 전체 진단</h3>
-  <p>문항에 답하면 영역별 점수와 취약 지점을 표시하고, 결과를 안내문으로 정리해 드립니다. 대화형 앱의 탭 목록에 있는 「우리 사업장 바로알기 · 사전진단」에서 이어서 할 수 있습니다. 이 화면만 따로 연 경우에는 아래 버튼이 요청 문구를 복사합니다.</p>
-  <div class="links" style="margin-top:10px">
-    <a class="lnk span2" href="prompt:우리 사업장 사전진단 8문항을 이어서 하고 싶습니다. 결과 정리까지 부탁드립니다."><svg viewBox="0 0 24 24">${ICON.arrow}</svg>사전진단 이어서 하기</a>
-  </div>
-  <p class="fine" data-promptmsg role="status"></p></div>
-<p class="fine">문항 구성은 「우리 사업장 바로알기 · 사전진단」 미니앱(2026. 12. 10. 8문항 판)과 같습니다.</p>`,
+<p class="fine">점수는 참고용이며 법적 판단을 대신하지 않습니다. 문항 구성은 「우리 사업장 바로알기 2 · 자가진단」의 4영역을 2문항씩 줄인 8문항 판입니다. 2026. 12. 13. 기준.</p>`,
 
   p3: () => `
 ${BACK(TILES[2])}
@@ -730,13 +950,6 @@ ${BACK(TILES[4])}
     <a class="lnk span2" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=594459&bnefType=all&svcId=149200000016"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>사업 원문(정부24)</a>
   </div>
 </div>
-<div class="card">
-  <h3><span class="k">두루누리</span> 보험료 지원은 「자가진단 2편」에</h3>
-  <p>10명 미만 사업장 보험료 80% 지원(두루누리) 안내는 이 타일에서 빼고 <b>「자가진단 2편」</b> 안으로 옮겼습니다. 아래 버튼을 누르면 바로 엽니다.</p>
-  <div class="links" style="margin-top:10px">
-    <button type="button" class="lnk span2" data-go="p2"><svg viewBox="0 0 24 24">${ICON.arrow}</svg>자가진단 2편에서 두루누리 보기</button>
-  </div>
-</div>
 <p class="fine">산재보험 급여·사업주 신고 기준은 산업재해보상보험법·산업안전보건법과 공단 안내를 기준으로 적었습니다. 2026. 12. 기준.</p>`,
 
   p8: () => `
@@ -800,6 +1013,146 @@ ${BACK(TILES[7])}
 };
 
 ["p1", "p2", "p3", "p4", "p5", "p8"].forEach((k) => { document.getElementById(k).innerHTML = P[k](); });
+
+/* ---------- P2: 8문항 자가진단 동작 ---------- */
+(function selfCheck() {
+  const root = document.getElementById("p2");
+  if (!root) return;
+  const res = document.getElementById("scRes");
+  const bar = document.getElementById("scProgBar");
+  const ptxt = document.getElementById("scProgTxt");
+  const jump = document.getElementById("scJump");
+  let demo = false;
+
+  const saved = () => {
+    const o = {};
+    SC_QS.forEach((q) => { const v = get(SC_KEY + q.k); if (v) o[q.k] = v; });
+    return o;
+  };
+
+  function calc(ans) {
+    const areas = SC_AREAS.map((a) => {
+      const vals = a.qs.map((q) => SC_PTS[ans[q.k]]).filter((n) => n);
+      return {
+        k: a.k, short: a.short,
+        score: vals.length ? Math.round(vals.reduce((x, y) => x + y, 0) / vals.length) : 0,
+        done: vals.length === a.qs.length
+      };
+    });
+    const doneAreas = areas.filter((a) => a.done);
+    const total = doneAreas.length ? Math.round(doneAreas.reduce((s, a) => s + a.score, 0) / doneAreas.length) : 0;
+    const answered = SC_QS.filter((q) => SC_PTS[ans[q.k]]).length;
+    return { areas, total, answered };
+  }
+
+  function scrollTo(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { window.scrollTo(0, el.offsetTop || 0); }
+  }
+
+  function paint(r) {
+    const st = scStage(r.total);
+    const hero = document.getElementById("scHero");
+    hero.dataset.st = st;
+    document.getElementById("scTotal").textContent = r.total;
+    const weak = r.areas.slice().sort((a, b) => a.score - b.score)[0];
+    const allGood = r.areas.every((a) => a.score >= 80);
+    document.getElementById("scHeroSub").textContent = allGood
+      ? st + " 단계 · 네 영역 모두 양호합니다"
+      : st + " 단계 · 가장 취약한 영역은 " + weak.short + "(" + weak.score + "점)";
+    document.getElementById("scDemoNote").hidden = !demo;
+
+    const arc = document.getElementById("scArc");
+    const len = (arc.getTotalLength && arc.getTotalLength()) || 264;
+    arc.style.strokeDasharray = len;
+    arc.style.strokeDashoffset = len * (1 - r.total / 100);
+
+    document.getElementById("scBars").innerHTML = r.areas.map((a) => `
+      <div class="sc-bar" data-st="${scStage(a.score)}">
+        <span class="sc-bl">${esc(a.short)}</span>
+        <span class="sc-tr"><i style="width:${a.score}%"></i></span>
+        <b class="sc-bv">${a.score}점</b>
+        <span class="sc-pill">${scStage(a.score)}</span>
+      </div>`).join("");
+
+    const stageOf = {};
+    r.areas.forEach((a) => { stageOf[a.k] = scStage(a.score); });
+    let doneN = 0;
+    document.getElementById("scTodos").innerHTML = SC_TODO.map((t) => {
+      const on = !!get(SC_KEY + t.k);
+      if (on) doneN++;
+      let bd = "", cls = "";
+      if (on) { bd = "완료"; cls = "done"; }
+      else if (t.a && (stageOf[t.a] === "취약" || stageOf[t.a] === "부족")) {
+        const w = stageOf[t.a] === "취약";
+        bd = w ? "취약 항목" : "우선 점검";
+        cls = w ? "weak" : "mid";
+      } else {
+        bd = t.tag;
+        cls = t.tag === "공단 지원 연계" ? "link" : "";
+      }
+      return `<button type="button" class="sc-todo" role="checkbox" aria-checked="${on ? "true" : "false"}" data-todo="${t.k}">
+        <span class="sc-cb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="sc-tt">${esc(t.t)}</span>
+        <span class="sc-bdg ${cls}">${bd}</span>
+      </button>`;
+    }).join("");
+    document.getElementById("scTodoCnt").textContent = doneN + "/" + SC_TODO.length + " 완료";
+  }
+
+  function render() {
+    const ans = demo ? SC_DEMO : saved();
+    const r = calc(ans);
+    root.querySelectorAll("[data-ans]").forEach((b) => {
+      const on = ans[b.dataset.ans] === b.dataset.v;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    bar.style.width = Math.round((r.answered / SC_QS.length) * 100) + "%";
+    ptxt.innerHTML = demo
+      ? "<b>예시 답변</b>으로 본 결과입니다"
+      : "<b>" + r.answered + "</b> / " + SC_QS.length + "문항 답함";
+    const complete = r.answered === SC_QS.length;
+    jump.hidden = !(complete && !demo);
+    res.hidden = !complete;
+    if (complete) paint(r);
+  }
+
+  root.addEventListener("click", (e) => {
+    const ansBtn = e.target.closest("[data-ans]");
+    if (ansBtn) {
+      const q = ansBtn.dataset.ans, v = ansBtn.dataset.v;
+      const cur = get(SC_KEY + q);
+      demo = false;
+      set(SC_KEY + q, cur === v ? "" : v);
+      render();
+      if (SC_QS.every((x) => get(SC_KEY + x.k)) && cur !== v) setTimeout(() => scrollTo(res), 80);
+      return;
+    }
+    const td = e.target.closest("[data-todo]");
+    if (td) {
+      set(SC_KEY + td.dataset.todo, get(SC_KEY + td.dataset.todo) ? "" : "1");
+      paint(calc(demo ? SC_DEMO : saved()));
+      return;
+    }
+    if (e.target.closest("#scDemo")) {
+      demo = true;
+      render();
+      setTimeout(() => scrollTo(res), 80);
+      return;
+    }
+    if (e.target.closest("#scJump")) { scrollTo(res); return; }
+    if (e.target.closest("#scReset")) {
+      demo = false;
+      SC_QS.forEach((q) => set(SC_KEY + q.k, ""));
+      render();
+      scrollTo(root);
+    }
+  });
+
+  render();
+})();
+
 
 /* ---------- P6: 고용복지+센터 ---------- */
 const csido = $("#csido"), csg = $("#csg");
