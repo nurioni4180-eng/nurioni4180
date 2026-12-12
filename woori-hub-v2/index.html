@@ -665,13 +665,12 @@ document.addEventListener("click", (e) => {
   const go = e.target.closest("[data-go]");
   if (go) { show(go.dataset.go); return; }
   if (e.target.closest("[data-back]")) { show("home", { from: current }); return; }
-  /* prompt: 링크는 대화형 앱 안에서만 열립니다. 그 밖에서는 요청 문구를 복사해 둡니다. */
+  /* prompt: 링크는 대화형 앱 안에서 시트로 열립니다. 앱 밖에서는 요청 문구를 그대로 보여 줍니다. */
   const pr = e.target.closest('a[href^="prompt:"]');
   if (pr) {
     const text = decodeURIComponent(pr.getAttribute("href").slice(7));
     const msg = pr.closest(".card, .row").parentNode.querySelector("[data-promptmsg]");
-    const done = (ok) => { if (msg) msg.textContent = ok ? "요청 문구를 복사했습니다. 대화 창에 붙여 넣으세요: " + text : "이 링크는 대화형 앱 안에서만 열립니다. 요청 문구: " + text; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else done(false);
+    if (msg) msg.textContent = "요청 문구: " + text;
   }
 });
 window.addEventListener("popstate", () => { show((location.hash || "#home").slice(1), { fromHash: true, from: current }); });
@@ -811,7 +810,7 @@ ${scAreasHTML()}
       <div class="sc-gnum"><b id="scTotal">0</b><span>점</span></div>
     </div>
     <p class="sc-hero-s" id="scHeroSub" aria-live="polite"></p>
-    <p class="sc-hero-demo" id="scDemoNote" hidden>예시 점수로 본 미리보기입니다. 직접 답하면 내 사업장 점수로 바뀝니다.</p>
+    <p class="sc-hero-demo" id="scDemoNote" hidden>예시 점수로 본 미리보기입니다. 문항을 누르면 내 답으로 돌아가고, 8문항을 다 답하면 내 사업장 점수가 됩니다.</p>
   </div>
 
   <div class="card">
@@ -1121,9 +1120,9 @@ ${BACK(TILES[7])}
   root.addEventListener("click", (e) => {
     const ansBtn = e.target.closest("[data-ans]");
     if (ansBtn) {
+      if (demo) { demo = false; render(); return; }
       const q = ansBtn.dataset.ans, v = ansBtn.dataset.v;
       const cur = get(SC_KEY + q);
-      demo = false;
       set(SC_KEY + q, cur === v ? "" : v);
       render();
       if (SC_QS.every((x) => get(SC_KEY + x.k)) && cur !== v) setTimeout(() => scrollTo(res), 80);
