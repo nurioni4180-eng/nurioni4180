@@ -551,7 +551,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
   <section class="view" id="p6">
     <div class="ph">
       <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="ph-sq" style="--a:#FBC22E;--b:#EDA21A"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div class="ph-sq" style="--a:#14A162;--b:#0D6B41"><svg viewBox="0 0 24 24"><path d="M13.6 8.2a2.2 2.2 0 0 1-2.2 2.2H7L3.6 13.4V4.6a2.2 2.2 0 0 1 2.2-2.2h5.6a2.2 2.2 0 0 1 2.2 2.2z"/><path d="M17.4 8.2h1.2a2.2 2.2 0 0 1 2.2 2.2v9.6l-3.5-3.2h-5.1a2.2 2.2 0 0 1-2.2-2.2v-1"/></svg></div>
       <div class="ph-txt"><h2 tabindex="-1">고용센터 · 노동상담</h2><p>고용24 · 1350 · 4대보험</p></div>
     </div>
 
@@ -583,7 +583,7 @@ details.crit summary{cursor:pointer;font-weight:700;color:#0F766E;min-height:44p
   <section class="view" id="p7">
     <div class="ph">
       <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="ph-sq" style="--a:#4FBBF6;--b:#2B95DD"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16.5" cy="16" r="3"/><path d="M19 18.4L21 20.6"/></svg></div>
+      <div class="ph-sq" style="--a:#B18800;--b:#745900"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M14 3l5 5v3"/><path d="M14 3v5h5"/><circle cx="16.5" cy="16" r="3"/><path d="M19 18.4L21 20.6"/></svg></div>
       <div class="ph-txt"><h2 tabindex="-1">지원금 모음</h2><p>두루누리 · 고용24 · 보조금24</p></div>
     </div>
 
@@ -646,6 +646,9 @@ const num = (n) => n.toLocaleString("ko-KR");
 const ICON = {
   clip: '<rect x="6" y="5" width="12" height="15" rx="2.5"/><path d="M9.2 5V3.4h5.6V5"/><path d="M9 12.2l2 2 4-4.2"/>',
   pulse: '<path d="M3 12.5h3.6L9 7.5l3.2 9L15 12.5h6"/>',
+  gauge: '<path d="M4 17.6a8 8 0 0 1 16 0"/><path d="M12 17.6l3.3-5.7"/><path d="M6.5 12l-1.2 1.2M12 9.6v1.8M17.5 12l1.2 1.2"/><circle cx="12" cy="17.6" r="1.5"/>',
+  chat: '<path d="M13.6 8.2a2.2 2.2 0 0 1-2.2 2.2H7L3.6 13.4V4.6a2.2 2.2 0 0 1 2.2-2.2h5.6a2.2 2.2 0 0 1 2.2 2.2z"/><path d="M17.4 8.2h1.2a2.2 2.2 0 0 1 2.2 2.2v9.6l-3.5-3.2h-5.1a2.2 2.2 0 0 1-2.2-2.2v-1"/>',
+  paper: '<path d="M14 3.4H7.2a2 2 0 0 0-2 2v13.2a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.6z"/><path d="M13.8 3.4v5.2h5.2"/><path d="M8.4 12.8h7.2M8.4 15.6h7.2M8.4 18.4h4.4"/>',
   headset: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 13.6h2.6v5.2H6a1.6 1.6 0 0 1-1.5-1.6z"/><path d="M19.5 13.6h-2.6v5.2H18a1.6 1.6 0 0 0 1.5-1.6z"/><path d="M16.9 18.8v.7a2 2 0 0 1-2 2h-2.2"/>',
   sprout: '<path d="M12 21v-8"/><path d="M12 13.4c0-3.2 2.6-5.4 6.4-5.4 0 3.8-2.6 5.4-6.4 5.4z"/><path d="M12 13.4c0-3.2-2.6-5.4-6.4-5.4 0 3.8 2.6 5.4 6.4 5.4z"/>',
   shield: '<path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M12 9v5.2M9.4 11.6h5.2"/>',
@@ -659,14 +662,14 @@ const ICON = {
 };
 
 const TILES = [
-  { k: "p1", lb: "자가진단 1편", h: "2027 소득기반 전환", s: "2027. 1. 1. 시행 확정", a: "#17B8A4", b: "#0C8B80", ic: "clip" },
-  { k: "p2", lb: "자가진단 2편", h: "4영역 안정 운영 자가진단", s: "8문항 · 영역별 점수", a: "#F7B23B", b: "#EC8A1B", ic: "pulse" },
-  { k: "p3", lb: "토탈서비스", h: "공단 토탈서비스", s: "웹 · 업무상담 · 전산오류", a: "#5B7BEE", b: "#3A54D8", ic: "headset" },
-  { k: "p4", lb: "푸른씨앗<br>임금채권", h: "푸른씨앗 · 임금채권보장", s: "50인 미만 퇴직연금 · 대지급금", a: "#B848DA", b: "#8A26BD", ic: "sprout" },
-  { k: "p5", lb: "재활보상", h: "산재 보상 · 재활", s: "산재보상 · 재활지원 · 사업주 의무", a: "#19A9D8", b: "#0C7CA6", ic: "shield" },
-  { k: "p6", lb: "고용센터<br>상담", h: "고용센터 · 노동상담", s: "고용24 · 1350 · 4대보험", a: "#FBC22E", b: "#EDA21A", ic: "pin" },
-  { k: "p7", lb: "지원금<br>모음", h: "지원금 모음", s: "두루누리 · 고용24 · 보조금24", a: "#4FBBF6", b: "#2B95DD", ic: "doc" },
-  { k: "p8", lb: "근로자용<br>안내문", h: "근로자용 안내문", s: "사업주가 출력·공유하는 한 장", a: "#F474B7", b: "#DC3F92", ic: "print" },
+  { k: "p1", lb: "자가진단 1편", h: "2027 소득기반 전환", s: "2027. 1. 1. 시행 확정", a: "#129F8C", b: "#0C685C", ic: "clip" },
+  { k: "p2", lb: "자가진단 2편", h: "4영역 안정 운영 자가진단", s: "8문항 · 영역별 점수", a: "#E25F07", b: "#A74605", ic: "gauge" },
+  { k: "p3", lb: "토탈서비스", h: "공단 토탈서비스", s: "웹 · 업무상담 · 전산오류", a: "#6581F0", b: "#2D53EA", ic: "headset" },
+  { k: "p4", lb: "푸른씨앗<br>임금채권", h: "푸른씨앗 · 임금채권보장", s: "50인 미만 퇴직연금 · 대지급금", a: "#BF50E5", b: "#A920D7", ic: "sprout" },
+  { k: "p5", lb: "재활보상", h: "산재 보상 · 재활", s: "산재보상 · 재활지원 · 사업주 의무", a: "#EC3D48", b: "#D61522", ic: "shield" },
+  { k: "p6", lb: "고용센터<br>상담", h: "고용센터 · 노동상담", s: "고용24 · 1350 · 4대보험", a: "#14A162", b: "#0D6B41", ic: "chat" },
+  { k: "p7", lb: "지원금<br>모음", h: "지원금 모음", s: "두루누리 · 고용24 · 보조금24", a: "#B18800", b: "#745900", ic: "doc" },
+  { k: "p8", lb: "근로자용<br>안내문", h: "근로자용 안내문", s: "사업주가 출력·공유하는 한 장", a: "#EB338C", b: "#CC146D", ic: "paper" },
 ];
 
 /* ---------- home ---------- */
@@ -1373,7 +1376,7 @@ function agBuild() {
   root.innerHTML = `
   <div class="ph">
     <button type="button" class="back" data-back="1" aria-label="처음 화면으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="ph-sq" style="--a:#17B8A4;--b:#0C8B80"><svg viewBox="0 0 24 24"><path d="M12 3.6l2 4.7 4.7 2-4.7 2-2 4.7-2-4.7-4.7-2 4.7-2z"/><path d="M18.6 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+    <div class="ph-sq" style="--a:#129F8C;--b:#0C685C"><svg viewBox="0 0 24 24"><path d="M12 3.6l2 4.7 4.7 2-4.7 2-2 4.7-2-4.7-4.7-2 4.7-2z"/><path d="M18.6 15.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
     <div class="ph-txt"><h2 tabindex="-1">30초 맞춤 추천 비서</h2><p>3문항 · 이 기기에서만 계산</p></div>
   </div>
   <div class="note"><svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v5.1c0 4.6-2.9 7.7-7 9.9-4.1-2.2-7-5.3-7-9.9V5.8z"/><path d="M9.2 12.6l2 2 3.6-4"/></svg>
