@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    { "source": "/calc", "destination": "/calc.html" },
+    { "source": "/calc/", "destination": "/calc.html" },
+    { "source": "/basis", "destination": "/basis.html" },
+    { "source": "/basis/", "destination": "/basis.html" },
+    { "source": "/video", "destination": "/video.html" },
+    { "source": "/video/", "destination": "/video.html" },
+    { "source": "/forms", "destination": "/index.html" },
+    { "source": "/forms/", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/how", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/notice", "destination": "/index.html" },
+    { "source": "/tools/photo-prep", "destination": "/index.html" },
+    { "source": "/tools/photo-prep/", "destination": "/index.html" },
+    { "source": "/quiz", "destination": "/index.html" },
+    { "source": "/result", "destination": "/index.html" },
+    { "source": "/guide", "destination": "/index.html" },
+    { "source": "/agency", "destination": "/index.html" },
+    { "source": "/info", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
