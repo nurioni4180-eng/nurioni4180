@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="2027년 고용보험 소득기반 전환을 7분 8초로 정리한 직원 교육영상입니다. 13쪽 구성, 구간 바로 이동, 영상과 함께 보는 5단계 정리와 전체 대본을 제공합니다."
+    />
+    <meta name="theme-color" content="#0F766E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>직원 교육영상 — 우리 사업장 바로알기</title>
+    <link rel="stylesheet" href="/assets/app/content.css" />
+    <link rel="stylesheet" href="/assets/nuri-tools.css" />
+    <link rel="stylesheet" href="/assets/nuri-video.css" />
+    <link rel="stylesheet" href="/assets/app/site.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <a href="#main-content" class="skip-link no-print">본문으로 바로가기</a>
+      <div class="trial-notice" role="note"><div class="inner"><strong>시범 서비스</strong> · 근로복지공단의 공식 안내가 아닙니다. 신고 전에 <a href="https://www.comwel.or.kr/comwel/paym/reform/reform.jsp" target="_blank" rel="noopener noreferrer">공단 안내<span class="visually-hidden">(새 창)</span></a>를 꼭 확인하세요.</div></div>
+      <!-- 공통 메뉴: index.html과 같습니다 -->
+      <nav class="topnav" aria-label="공통 메뉴"><div class="inner">
+        <a class="brand" href="/"><i aria-hidden="true"></i>우리 사업장 바로알기</a>
+        <a class="nav" href="/">홈</a>
+        <a class="nav" href="/quiz">사전진단</a>
+        <a class="nav" href="/forms"><span class="full">표준서식 작성</span><span class="short">표준서식</span></a>
+        <a class="nav" href="/calc"><span class="full">보험료 모의계산</span><span class="short">모의계산</span></a>
+        <a class="nav" href="/basis">개정내용</a>
+        <a class="nav" href="/video" aria-current="page"><span class="full">교육영상·대본</span><span class="short">교육영상</span></a>
+        <a class="nav" href="/agency"><span class="full">보험사무대행기관</span><span class="short">대행기관</span></a>
+        <a class="nav" href="/faq"><span class="full">자주 묻는 질문</span><span class="short">FAQ</span></a>
+      </div></nav>
+
+      <main id="main-content" class="container main-content">
+        <section class="nuri-page" aria-labelledby="video-heading">
+          <a class="nuri-back" href="/">← 처음 화면으로</a>
+
+          <section class="card" aria-labelledby="video-heading">
+            <p class="eyebrow">2026.12.10. 확인 기준 · 직원 교육</p>
+            <h1 id="video-heading" class="page-title">7분 8초 직원 교육영상</h1>
+            <p class="nuri-lead">
+              2027년 1월 1일 소득기반 적용·부과로 바뀝니다. 직원이 창구에서 바로 안내할 수 있도록
+              다섯 가지 변화, 확정과 미확정의 구분, 상황별 안내, 민원 응대 문답을 사례와 퀴즈로
+              7분 8초에 정리했습니다. 영상은 이 사이트에 들어 있어 그대로 재생됩니다.
+            </p>
+
+            <ul class="vid-meta" aria-label="영상 정보">
+              <li>7분 8초</li>
+              <li>13쪽 구성</li>
+              <li>5단계 정리</li>
+            </ul>
+
+            <figure class="vid-frame">
+              <video
+                id="edu-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="/assets/edu/poster.jpg"
+                aria-describedby="video-caption"
+              >
+                <source src="/assets/edu/woori-staff-edu-7m8s.mp4" type="video/mp4" />
+                <track
+                  id="edu-track"
+                  kind="subtitles"
+                  srclang="ko"
+                  label="한국어 자막"
+                  src="/assets/edu/woori-staff-edu-7m8s.vtt"
+                  default
+                />
+              </video>
+              <figcaption class="vid-caption" id="video-caption">
+                <span class="now" id="now">0:00 · 표지 · 직원 교육 시작</span>
+                <span>1280×720 · H.264</span>
+              </figcaption>
+            </figure>
+            <p class="vid-status" id="video-status" role="status" aria-live="polite"></p>
+            <!-- 기본은 영상 위 자막 한 겹만 보인다. 큰 화면 자막 패널은 ‘화면 자막 켜기’를 눌렀을 때만 보인다. -->
+            <div class="caption-live" id="caption-live" aria-live="polite" hidden>
+              0:00 · 안녕하십니까
+            </div>
+            <div class="vid-caption-toggle">
+              <button type="button" id="cc-toggle" aria-pressed="false">화면 자막 켜기</button>
+              <button type="button" id="transcript-toggle" aria-pressed="false">전체 대본 펼치기</button>
+            </div>
+            <p class="vid-fallback">
+              영상이 보이지 않으면 <a href="/assets/edu/woori-staff-edu-7m8s.mp4">MP4 파일을 직접 내려받아</a>
+              재생해 주세요. 자막 파일은
+              <a href="/assets/edu/woori-staff-edu-7m8s.vtt">WebVTT 자막(내려받기)</a>으로도 볼 수 있습니다.
+              영상에는 한국어 내레이션과 자막이 함께 나옵니다. 자막을 크게 보려면 ‘화면 자막 켜기’,
+              13쪽 전체 대본은 ‘전체 대본 펼치기’를 눌러 주세요.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="seek-heading">
+            <h2 id="seek-heading" class="cmp-title">구간 바로 이동</h2>
+            <p class="calc-hint">구간을 누르면 그 지점부터 이어서 재생합니다.</p>
+            <div class="vid-seek" role="group" aria-label="주요 구간으로 이동">
+              <button type="button" class="vid-seek-btn" data-t="0" aria-current="true">
+                <span class="vid-seek-t">0:00</span>
+                <span class="vid-seek-n">도입 · 오늘의 목표</span>
+              </button>
+              <button type="button" class="vid-seek-btn" data-t="28.5" aria-current="false">
+                <span class="vid-seek-t">0:28</span>
+                <span class="vid-seek-n">다섯 가지 변화</span>
+              </button>
+              <button type="button" class="vid-seek-btn" data-t="92" aria-current="false">
+                <span class="vid-seek-t">1:32</span>
+                <span class="vid-seek-n">확정과 미확정</span>
+              </button>
+              <button type="button" class="vid-seek-btn" data-t="136" aria-current="false">
+                <span class="vid-seek-t">2:16</span>
+                <span class="vid-seek-n">상황별 안내</span>
+              </button>
+              <button type="button" class="vid-seek-btn" data-t="275" aria-current="false">
+                <span class="vid-seek-t">4:35</span>
+                <span class="vid-seek-n">사례 연습</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="steps-heading">
+            <div class="steps-head">
+              <h2 id="steps-heading" class="cmp-title">영상과 함께 보는 5단계 정리</h2>
+              <span class="steps-count" id="steps-count">0 / 5</span>
+            </div>
+            <p class="calc-hint">
+              영상 4:35 사례 연습과 같은 순서입니다. 교육을 마친 뒤 스스로 점검해 보세요. 체크한
+              상태는 이 브라우저에만 저장되고 어디로도 보내지 않습니다.
+            </p>
+            <ul class="check-list">
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="1" />
+                  <span class="check-body">
+                    <span class="check-n">01 · 다섯 가지 변화</span>
+                    <span class="check-d">가입 기준·보수 신고·보험료 부과·국세 자료·실업급여 요율을 한 줄씩 설명할 수 있다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="2" />
+                  <span class="check-body">
+                    <span class="check-n">02 · 확정과 미확정</span>
+                    <span class="check-d">법률·부칙으로 확정된 것과 시행령안·입법예고 단계를 구분해 안내한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="3" />
+                  <span class="check-body">
+                    <span class="check-n">03 · 신고 방식</span>
+                    <span class="check-d">국세청 갈음, 매월 신고, 대행기관 위탁, 서면 신고, 건설업을 구분한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="4" />
+                  <span class="check-body">
+                    <span class="check-n">04 · 근로자 유형</span>
+                    <span class="check-d">단시간, 80만 원 미만, 복수 사업장, 일용근로자의 신고를 구분한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="5" />
+                  <span class="check-body">
+                    <span class="check-n">05 · 민원 문답</span>
+                    <span class="check-d">보수총액 신고·상실신고·합산·과태료 문답에 바로 답할 수 있다.</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+            <div class="check-actions">
+              <button type="button" class="check-reset" id="steps-reset">체크 초기화</button>
+            </div>
+            <p class="nuri-note">
+              금액과 기한은 2026.12.10. 기준 입법예고안입니다. 확정 시행령이 공포되면 공단 안내로
+              다시 확인하세요. 이 화면은 교육용 정리이며 자격을 결정하지 않습니다.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="scenes-heading">
+            <h2 id="scenes-heading" class="cmp-title">장면 인덱스 · 13쪽</h2>
+            <p class="calc-hint">장면을 누르면 그 시각부터 재생됩니다.</p>
+            <ul class="scene-list">
+              <li>
+                <button type="button" class="scene-btn" data-t="0" aria-current="true">
+                  <span class="scene-t">0:00</span>
+                  <span class="scene-body">
+                    <span class="scene-n">표지 · 직원 교육 시작</span>
+                    <span class="scene-s">2026.12.10. 기준 · 공식 지침이 아닌 핵심 정리와 응대 요점</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="15">
+                  <span class="scene-t">0:15</span>
+                  <span class="scene-body">
+                    <span class="scene-n">오늘 마치면 할 수 있는 것</span>
+                    <span class="scene-s">다섯 가지 변화 · 확정과 미확정 · 상황별 안내 · 오해 바로잡기</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="28.5">
+                  <span class="scene-t">0:28</span>
+                  <span class="scene-body">
+                    <span class="scene-n">한눈에 보는 다섯 가지 변화</span>
+                    <span class="scene-s">가입 기준 · 보수 신고 · 보험료 부과 · 국세 자료 · 실업급여 요율</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="68">
+                  <span class="scene-t">1:08</span>
+                  <span class="scene-body">
+                    <span class="scene-n">보수총액 신고, 한 번 더 남았습니다</span>
+                    <span class="scene-s">2026년 지급분은 2027년 3월 15일까지</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="92">
+                  <span class="scene-t">1:32</span>
+                  <span class="scene-body">
+                    <span class="scene-n">확정된 것과 아직 아닌 것</span>
+                    <span class="scene-s">법률·부칙으로 확정된 것 / 시행령안·입법예고 단계</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="136">
+                  <span class="scene-t">2:16</span>
+                  <span class="scene-body">
+                    <span class="scene-n">상황별 안내 ① 신고 방식</span>
+                    <span class="scene-s">국세청 갈음 · 매월 신고 · 대행기관 · 서면 · 건설업</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="178">
+                  <span class="scene-t">2:58</span>
+                  <span class="scene-body">
+                    <span class="scene-n">상황별 안내 ② 근로자 유형</span>
+                    <span class="scene-s">단시간 · 80만 원 미만 · 복수 사업장 · 일용</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="208">
+                  <span class="scene-t">3:28</span>
+                  <span class="scene-body">
+                    <span class="scene-n">민원 응대 핵심 문답 ①</span>
+                    <span class="scene-s">보수총액 신고 · 상실신고 · 국세청 갈음 · 주 15시간</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="244">
+                  <span class="scene-t">4:04</span>
+                  <span class="scene-body">
+                    <span class="scene-n">민원 응대 핵심 문답 ②</span>
+                    <span class="scene-s">복수 사업장 합산 · 월 보수 미신고 특례 · 과태료</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="275">
+                  <span class="scene-t">4:35</span>
+                  <span class="scene-body">
+                    <span class="scene-n">사례 연습</span>
+                    <span class="scene-s">음식점 6명(사례 A) · 소매점 3명(사례 B)</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="318">
+                  <span class="scene-t">5:18</span>
+                  <span class="scene-body">
+                    <span class="scene-n">확인 퀴즈</span>
+                    <span class="scene-s">다섯 문항으로 스스로 점검</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="349">
+                  <span class="scene-t">5:49</span>
+                  <span class="scene-body">
+                    <span class="scene-n">정답과 해설</span>
+                    <span class="scene-s">사례 A·B와 퀴즈 정답</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="scene-btn" data-t="411">
+                  <span class="scene-t">6:51</span>
+                  <span class="scene-body">
+                    <span class="scene-n">마무리 안내</span>
+                    <span class="scene-s">공포 후 재확인 · 공단 1588-0075 · 고용노동부 1350</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="transcript" aria-labelledby="transcript-heading">
+            <div class="steps-head">
+              <h2 id="transcript-heading" class="cmp-title">전체 대본 · 13쪽</h2>
+              <span class="steps-count" id="caption-count">13쪽</span>
+            </div>
+            <p class="calc-hint" id="transcript-closed-note">
+              대본은 기본으로 접혀 있습니다. 영상 아래 ‘전체 대본 펼치기’를 누르면 13쪽 대본이 여기에 펼쳐집니다.
+            </p>
+            <p class="calc-hint" id="transcript-open-note" hidden>
+              영상에 나오는 나레이션 대본을 쪽별로 옮겼습니다. 쪽을 누르면 그 시각부터 재생되고,
+              재생 중인 쪽은 자동으로 강조됩니다. 금액과 기한은 모두 입법예고안 기준(미공포)입니다.
+            </p>
+            <ul class="caption-list is-collapsed" id="caption-list">
+              <li data-t="0"><span class="caption-t">0:00</span><span>안녕하십니까. 2027년 고용보험 소득기반 전환, 직원 교육을 시작하겠습니다. 자료는 2026년 12월 10일 기준이고, 공식 지침이 아닌 핵심 정리와 응대 요점입니다.</span></li>
+              <li data-t="15"><span class="caption-t">0:15</span><span>오늘 얻어 가실 것은 네 가지입니다. 다섯 가지 변화, 확정과 미확정의 구분, 상황별 안내, 오해 바로잡기입니다. 시범 서비스 내용을 교육용으로 발췌했습니다.</span></li>
+              <li data-t="28.5"><span class="caption-t">0:28</span><span>한눈에 보는 다섯 가지 변화입니다. 가입 기준은 주 15시간 미만에서 월 보수 80만 원 미만 적용 제외로 바뀝니다. 금액은 시행령안입니다. 보수 신고는 연 1회 보수총액에서 매월 보수 신고로 바뀝니다. 보험료 부과는 1월부터 3월은 종전 기준, 4월분부터는 신고한 월 보수 기준으로 바뀌고, 이 부분은 확정입니다. 국세청 자료는 간이지급명세서를 매월 내면 갈음합니다. 범위는 시행령안입니다. 실업급여 요율은 노사 각 0.9퍼센트에서 1.0퍼센트로 올리는 안이 시행령안으로 올라 있습니다.</span></li>
+              <li data-t="68"><span class="caption-t">1:08</span><span>보수총액 신고는 한 번 더 남았습니다. 2026년 지급분 신고 기한은 2027년 3월 15일, 부칙 제2조의 확정 사항입니다. 2027년부터 없어진다고 안내하면 2026년분이 누락되기 쉽습니다. 월 보수 신고는 1월 지급분부터지만, 2026년분은 3월 15일까지 한 번 더 신고합니다.</span></li>
+              <li data-t="92"><span class="caption-t">1:32</span><span>확정과 미확정을 구분해 주셔야 합니다. 왼쪽은 확정입니다. 소득 전환은 고용보험법 제10조, 기존 가입자 자격 유지는 부칙 제2조, 매월 신고와 국세청 자료 갈음은 징수법 제16조의10, 과태료 300만 원 이하는 같은 법 제50조, 월별보험료 특례는 부칙 제3조입니다. 오른쪽은 아직 아닙니다. 월 80만 원, 신고기한 다음 달 말일, 일용 제외, 위탁에 월 보수 신고를 넣는 안 제46조, 요율 인상, 과태료 세부 금액과 서면 신고 예외는 모두 시행령안이나 입법예고입니다. 현재 입법예고안 기준으로는 이러하며, 확정 시행령이 공포되면 달라질 수 있다고 안내합니다.</span></li>
+              <li data-t="136"><span class="caption-t">2:16</span><span>첫 번째는 신고 방식입니다. 국세청에 간이지급명세서를 매월 내는 사업장은 공단 신고로 갈음되는지만 확인하면 되고, 기한은 지급일 다음 달 말일입니다. 취득과 상실까지 갈음된다고 오해하기 쉽습니다. 국세청에 내지 않으면 매월 공단에 신고하고, 기한은 다음 달 말일, 시행령안입니다. 대행기관 위탁은 범위에 월 보수 신고가 포함되는지 확인하고, 2027년 1월 전까지입니다. 서면 신고는 10명 이상 불가, 다음 달 말일입니다. 건설업과 벌목업은 개산·확정 체계를 유지하고, 개산보험료는 3월 31일까지입니다.</span></li>
+              <li data-t="178"><span class="caption-t">2:58</span><span>두 번째는 근로자 유형입니다. 주 15시간 미만이거나 월 80만 원 미만이면 취득신고를 하고, 기한은 다음 달 15일입니다. 80만 원에 못 미치는 가입자는 자격을 유지하고 상실신고를 하지 않습니다. 복수 사업장은 본인이 합산 신청합니다. 일용근로자는 소득과 무관하게 적용되고, 근로내용 확인신고를 다음 달 15일까지 합니다. 급여를 위탁 지급하면 실제 지급한 달 기준으로 신고합니다.</span></li>
+              <li data-t="208"><span class="caption-t">3:28</span><span>첫 번째 문답입니다. 보수총액 신고가 없어지지 않았느냐면, 월 보수 신고로 바뀌지만 2026년분은 2027년 3월 15일까지 한 번 더 신고합니다. 80만 원 미만 가입자의 상실신고는 하지 않고, 자격은 최초 이직 전까지 유지됩니다. 국세청에 매월 내면 공단 신고는 필요 없느냐면, 월 보수 신고만 갈음되고, 취득과 상실은 따로입니다. 주 15시간 미만도 가입하느냐면, 월 보수가 소득기준 이상이면 적용되고, 일용근로자는 기준 미만이어도 적용됩니다.</span></li>
+              <li data-t="244"><span class="caption-t">4:04</span><span>두 번째 문답입니다. 복수 사업장 합산은 근로자 본인이 신청하고, 사업주와 대행기관은 안내합니다. 월 보수를 못 내면, 2027년 한정 특례로 2026년 자료의 개인별 월평균보수로 산정하고, 신고 의무는 그대로입니다. 대행기관이 월 보수 신고도 하느냐면, 위탁 계약에 포함됐는지 확인하도록 안내합니다. 늦게 신고하면 과태료가 부과될 수 있고 300만 원 이하, 세부 금액은 시행령안입니다.</span></li>
+              <li data-t="275"><span class="caption-t">4:35</span><span>사례 연습입니다. 먼저 답을 생각해 보십시오. 사례 A, 음식점 6명. 급여는 다음 달 10일 지급, 2026년 전부터 가입한 월 60만 원 근로자와 주말 일용직이 있습니다. 신고기한, 그 근로자 안내, 일용직 신고, 2026년 보수총액 신고 시기, 월 250만 원 근로자의 증가분이 질문입니다. 사례 B, 소매점 3명. 급여는 당월 25일 지급, 주 12시간 월 90만 원 근로자를 새로 채용했고, 다른 곳에서도 일하는 근로자가 있습니다. 신고기한, 취득신고, 합산 제도 안내, 월 200만 원 근로자의 증가분이 질문입니다.</span></li>
+              <li data-t="318"><span class="caption-t">5:18</span><span>확인 퀴즈, 다섯 문항입니다. 첫째, 2027년 1월부터 3월분 보험료는 무엇을 기준으로 부과할까요. 둘째, 일용근로자는 월 80만 원 미만이면 적용 제외일까요. 맞으면 오, 틀리면 엑스입니다. 셋째, 간이지급명세서를 매월 내면 상실신고도 갈음될까요. 넷째, 건설업도 매월 월 보수를 신고할까요. 다섯째, 월 80만 원 기준을 어떻게 말해야 할까요.</span></li>
+              <li data-t="349"><span class="caption-t">5:49</span><span>정답입니다. A1은 3월 말일, 지급 달의 다음 달 말일이며 시행령안입니다. A2는 자격이 유지되고 상실신고는 하지 않습니다. A3은 소득과 무관하게 적용되고, 다음 달 15일까지 근로내용 확인신고를 합니다. A4는 2027년 3월 15일까지, A5는 2,500원입니다. 인상안 기준입니다. B1은 2월 말일, 시행령안입니다. B2는 취득신고 대상으로 다음 달 15일까지, B3은 본인 합산 신청 제도를 안내하고, B4는 2,000원입니다. 퀴즈 정답입니다. 첫째는 2026년 12월 월평균보수, 둘째는 엑스로 일용은 소득과 관계없이 적용되며, 셋째도 엑스로 월 보수 신고만 갈음됩니다. 넷째도 엑스, 건설업은 개산·확정 체계를 유지합니다. 다섯째는 입법예고안 기준 80만 원이며, 공포 후 달라질 수 있다고 안내합니다.</span></li>
+              <li data-t="411"><span class="caption-t">6:51</span><span>확정 시행령이 공포되면 다시 확인하시기 바랍니다. 근로복지공단 상담은 일 오 팔 팔, 영 영 칠 오, 고용노동부는 일 삼 오 공입니다. 토탈서비스와 국가법령정보센터에서 확인하실 수 있습니다. 감사합니다.</span></li>
+            </ul>
+            <p class="nuri-note">
+              장면별 화면 문구와 근거는 위 ‘장면 인덱스’에서 함께 확인할 수 있습니다. 자막·대본은
+              2026.12.10. 확인 기준이며, 확정 시행령이 공포되면 금액과 기한을 다시 확인하세요.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="caution-heading">
+            <h2 id="caution-heading" class="cmp-title">영상에서 꼭 구분할 두 가지</h2>
+            <p class="nuri-note nuri-note-warn">
+              <strong>월 보수 80만 원, 신고기한 다음 달 말일, 요율 인상은 아직 기준이 아닙니다.</strong>
+              시행령안·입법예고 단계로 <strong>시행예정(공포 전)</strong>입니다. 공포 전에는 최종 적용
+              기준으로 확정해 안내하지 마세요.
+            </p>
+            <p class="nuri-note">
+              <strong>확정된 것은 법률·부칙에 근거합니다.</strong> 소득 전환(고용보험법 §10), 기존
+              가입자 자격 유지(부칙 §2), 매월 신고·국세청 자료 갈음(징수법 §16조의10), 과태료(§50),
+              월별보험료 특례(부칙 §3), 2026년분 보수총액 신고(2027. 3. 15.까지)는 확정입니다.
+            </p>
+            <p class="nuri-lead" style="margin-top: 12px">
+              제도 개편 개요와 확정·시행예정 목록은 <a href="/basis">개정내용</a>, 부담
+              비교는 <a href="/calc">모의계산</a>, 대상 여부는 <a href="/quiz">사전진단</a>에서
+              이어서 확인하세요. 상담은 근로복지공단
+              <a href="tel:15880075">1588-0075</a>(평일 09:00–18:00)로 문의하세요.
+            </p>
+          </section>
+        </section>
+      </main>
+    <div class="quickbar no-print" aria-label="빠른 이동">
+      <a href="/">홈</a><a href="/quiz">사전진단</a><a href="/forms">표준서식</a><a href="/video" aria-current="page">교육영상</a>
+    </div>
+
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-heading">
+            <strong>우리 사업장 바로알기</strong>
+            <p class="footer-basis">안내 기준일 2026.12.10.</p>
+          </div>
+          <p class="footer-disclaimer">
+            공개 자료 기반 교육·시연용입니다. 공단의 공식 자료나 자격 결정·신고를 대신하지
+            않습니다.
+          </p>
+          <nav class="footer-links" aria-label="서비스 이용 안내">
+            <a href="/">처음 화면</a>
+            <a href="/guide">안내문·서식</a>
+            <a href="/forms">서식 안내</a>
+            <a href="/how">이용방법</a>
+            <a href="/faq">자주 묻는 질문</a>
+            <a href="/notice">공지</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/nuri-video.js" defer></script>
+    <script src="/assets/qa-toast.js" defer></script>
+  </body>
+</html>

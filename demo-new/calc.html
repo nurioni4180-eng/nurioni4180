@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="2027년 고용보험 실업급여 보험료를 현행 1.8%와 인상안 2.0%(시행예정)로 나란히 비교하는 모의계산입니다. 두루누리 80% 지원 여부와 실제 부담액을 함께 계산합니다."
+    />
+    <meta name="theme-color" content="#0F766E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>보험료 모의계산 — 우리 사업장 바로알기</title>
+    <link rel="stylesheet" href="/assets/app/content.css" />
+    <link rel="stylesheet" href="/assets/nuri-tools.css" />
+    <link rel="stylesheet" href="/assets/app/site.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <a href="#main-content" class="skip-link no-print">본문으로 바로가기</a>
+      <div class="trial-notice" role="note"><div class="inner"><strong>시범 서비스</strong> · 근로복지공단의 공식 안내가 아닙니다. 신고 전에 <a href="https://www.comwel.or.kr/comwel/paym/reform/reform.jsp" target="_blank" rel="noopener noreferrer">공단 안내<span class="visually-hidden">(새 창)</span></a>를 꼭 확인하세요.</div></div>
+      <!-- 공통 메뉴: index.html과 같습니다 -->
+      <nav class="topnav" aria-label="공통 메뉴"><div class="inner">
+        <a class="brand" href="/"><i aria-hidden="true"></i>우리 사업장 바로알기</a>
+        <a class="nav" href="/">홈</a>
+        <a class="nav" href="/quiz">사전진단</a>
+        <a class="nav" href="/forms"><span class="full">표준서식 작성</span><span class="short">표준서식</span></a>
+        <a class="nav" href="/calc" aria-current="page"><span class="full">보험료 모의계산</span><span class="short">모의계산</span></a>
+        <a class="nav" href="/basis">개정내용</a>
+        <a class="nav" href="/video"><span class="full">교육영상·대본</span><span class="short">교육영상</span></a>
+        <a class="nav" href="/agency"><span class="full">보험사무대행기관</span><span class="short">대행기관</span></a>
+        <a class="nav" href="/faq"><span class="full">자주 묻는 질문</span><span class="short">FAQ</span></a>
+      </div></nav>
+
+      <main id="main-content" class="container main-content">
+        <section class="nuri-page" aria-labelledby="calc-heading">
+          <a class="nuri-back" href="/">← 처음 화면으로</a>
+
+          <section class="card" aria-labelledby="calc-heading">
+            <p class="eyebrow">2026.12.10. 확인 기준 · 고용보험 실업급여 계정분</p>
+            <h1 id="calc-heading" class="page-title">보험료 모의계산</h1>
+            <p class="nuri-lead">
+              현행 1.8%와 인상안 2.0%(시행예정·공포 전) 부담을 같은 월 보수로 나란히 비교합니다.
+              계산값은 화면 안에서만 쓰이고 저장·전송되지 않습니다.
+            </p>
+
+            <label class="calc-label" for="pay">월 보수 입력 (비과세 제외)</label>
+            <div class="calc-input-row">
+              <input
+                id="pay"
+                class="calc-input"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                value="3,000,000"
+                placeholder="예: 3,000,000"
+                aria-describedby="pay-echo"
+              />
+              <span class="calc-unit">원</span>
+            </div>
+            <p class="calc-echo" id="pay-echo" aria-live="polite">3,000,000원</p>
+
+            <div class="preset-row" role="group" aria-label="월 보수 빠른 선택">
+              <button type="button" class="preset-btn" data-pay="1000000" aria-pressed="false">100만</button>
+              <button type="button" class="preset-btn" data-pay="2000000" aria-pressed="false">200만</button>
+              <button type="button" class="preset-btn" data-pay="2500000" aria-pressed="false">250만</button>
+              <button type="button" class="preset-btn" data-pay="3000000" aria-pressed="true">300만</button>
+              <button type="button" class="preset-btn" data-pay="4000000" aria-pressed="false">400만</button>
+            </div>
+
+            <label class="switch-row" for="duru">
+              <input id="duru" type="checkbox" />
+              <span class="switch-text">
+                <strong>두루누리 80% 지원 대상</strong>
+                <span>10인 미만 사업장 · 월 보수 270만 원 미만 신규가입자(직전 1년 가입이력 없음)</span>
+              </span>
+            </label>
+            <p class="calc-young-note" id="duru-pay-note" role="status" aria-live="polite"></p>
+
+            <p class="calc-hint">
+              식대·교통비 등 비과세를 뺀 월 보수로 계산합니다. 고용보험
+              <strong>실업급여 계정분</strong>만 계산합니다. 입력란은 1,000원 단위 구분자를 표시합니다.
+            </p>
+          </section>
+
+          <section class="amount-card" aria-label="인상 시 추가 부담">
+            <div class="amount-head">
+              <span class="amount-label">인상 시 월 추가 부담 (노·사 합계)</span>
+              <span class="amount-tag">시행예정(공포 전) 기준</span>
+            </div>
+            <p class="amount-value"><b id="inc-month">+3,000</b><span>원 / 월</span></p>
+            <p class="amount-sub">
+              연 <b id="inc-year">+36,000원</b> · 근로자·사업주 각 0.1%p 인상 가정 · 월 보수
+              <b id="inc-pay">3,000,000원</b>
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="calc-compare-heading">
+            <div class="cmp-head">
+              <h2 id="calc-compare-heading" class="cmp-title">현행 1.8% vs 인상안 2.0%</h2>
+              <span class="amount-tag">월 기준 · 지원 반영 전</span>
+            </div>
+            <div class="cmp-wrap">
+              <table class="cmp" aria-labelledby="calc-compare-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">현행 1.8%</th>
+                    <th scope="col" class="col-next">인상안 2.0%*</th>
+                    <th scope="col">차이</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">근로자<small>0.9% → 1.0%</small></th>
+                    <td data-label="현행 1.8%" id="emp-now">27,000원</td>
+                    <td data-label="인상안 2.0%" class="col-next" id="emp-next">30,000원</td>
+                    <td data-label="차이" class="cell-plus" id="emp-diff">+3,000원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사업주<small>0.9% → 1.0%</small></th>
+                    <td data-label="현행 1.8%" id="er-now">27,000원</td>
+                    <td data-label="인상안 2.0%" class="col-next" id="er-next">30,000원</td>
+                    <td data-label="차이" class="cell-plus" id="er-diff">+3,000원</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">합계</th>
+                    <td data-label="현행 1.8%" id="tot-now">54,000원</td>
+                    <td data-label="인상안 2.0%" class="col-next" id="tot-next">60,000원</td>
+                    <td data-label="차이" class="cell-plus" id="tot-diff">+6,000원</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="nuri-note">
+              * 인상안은 징수법 시행령 개정안(공고 2026-450, §12 “1천분의 18 → 1천분의 20”)이며
+              2026.12.10. 현재 <strong>시행예정(공포 전)</strong>입니다. 공포 전에는 급여 공제를 현행
+              0.9%로 두세요.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="calc-durunuri-heading">
+            <div class="cmp-head">
+              <h2 id="calc-durunuri-heading" class="cmp-title">두루누리 80% 지원 — 지원액과 실제 부담액</h2>
+              <span class="amount-tag">월 기준</span>
+            </div>
+
+            <p class="calc-warn-top" id="duru-warn" role="status" aria-live="polite" hidden>
+              월 보수 270만 원 미만 요건에 해당하지 않아 지원 대상이 아닙니다. 이 경우 두루누리
+              지원액은 0원이며, 아래 표의 실제 부담액은 지원 전 금액과 같습니다.
+            </p>
+
+            <div class="cmp-wrap">
+              <table class="cmp" aria-labelledby="calc-durunuri-heading">
+                <thead>
+                  <tr>
+                    <th scope="col">구분</th>
+                    <th scope="col">현행 1.8%</th>
+                    <th scope="col" class="col-next">인상안 2.0%*</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">근로자 두루누리 지원액<small>지원 상한 16,560원/월 · 월 보수 230만 원 이상이면 상한액</small></th>
+                    <td data-label="현행 지원액" id="emp-grant-now">16,560원</td>
+                    <td data-label="인상안 지원액" class="col-next" id="emp-grant-next">16,560원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">근로자 실제 부담액<small>부담액 − 지원액</small></th>
+                    <td data-label="현행 실제 부담액" id="emp-burden-now">10,440원</td>
+                    <td data-label="인상안 실제 부담액" class="col-next" id="emp-burden-next">13,440원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사업주 두루누리 지원액<small>지원 상한 21,160원/월 · 고용안정·직업능력개발분 포함 기준</small></th>
+                    <td data-label="현행 지원액" id="er-grant-now">21,160원</td>
+                    <td data-label="인상안 지원액" class="col-next" id="er-grant-next">21,160원</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">사업주 실제 부담액<small>부담액 − 지원액</small></th>
+                    <td data-label="현행 실제 부담액" id="er-burden-now">5,840원</td>
+                    <td data-label="인상안 실제 부담액" class="col-next" id="er-burden-next">8,840원</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="nuri-note" id="duru-note">
+              위 ‘두루누리 80% 지원 대상’을 켜면 지원액과 실제 부담액이 함께 계산됩니다. 요건은 10인
+              미만 사업장·월 보수 270만 원 미만 신규가입자(직전 1년 가입이력 없음)이며, 재산 6억
+              원·종합소득 4,300만 원 이상 등 제외 요건이 있습니다. 지원은 최대 36개월입니다.
+            </p>
+            <p class="nuri-note" id="duru-source">
+              근거:
+              <a href="https://www.4insure.or.kr/ptl/totalinfo/tab02/page01.html" target="_blank" rel="noopener">4대사회보험 정보연계센터 · 두루누리 지원대상 및 기준(2026년 기준)</a>
+              — 고용보험 1인당 월 최대 지원금 근로자 16,560원·사업주 21,160원, 기준소득월액(월평균보수)
+              230만 원 이상이면 상한액으로 지원. 사업주 상한은 고용안정·직업능력개발 부담금을 포함한
+              금액이라 이 표(실업급여 0.9%)에서는 상한에 닿지 않습니다. 실제 지급액은 공단 심사로 정해집니다.
+            </p>
+          </section>
+
+          <details class="card" id="calc-note">
+            <summary class="section-heading" style="cursor: pointer">참고 · 주의사항 (공제 순서 · 2027년 요율)</summary>
+            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px">
+              <p class="nuri-lead" style="margin: 0">
+                계산 범위 — 식대·교통비 등 비과세를 뺀 월 보수 기준이며, 고용보험
+                <strong>실업급여 계정분</strong>만 계산합니다. 고용안정·직업능력개발 부담금과
+                국민연금은 포함하지 않습니다.
+              </p>
+              <p class="nuri-note nuri-note-warn" style="margin: 0">
+                <strong>1월 급여 프로그램에 2.0%를 먼저 넣으면 공제 오류가 납니다.</strong> 인상안이
+                공포되면 그때 요율을 바꾸고, 그 전까지는 현행 0.9%로 공제하세요. 예산은 인상 가정으로
+                잡아 두는 편이 안전합니다.
+              </p>
+              <div>
+                <h2 class="nuri-sub" style="margin-top: 4px">같이 움직이는 2027년 요율</h2>
+                <ul class="plain-list" style="padding-left: 18px">
+                  <li><strong>국민연금</strong> 10% (노·사 각 5%) 확정</li>
+                  <li><strong>건강보험</strong> 7.19% 동결 (2026.9.8. 의결)</li>
+                  <li><strong>장기요양보험</strong> 0.9994% 인상 의결 (2026.10.30.)</li>
+                  <li><strong>산재보험료율</strong> 12월 말 고시 예정 · 고시 전</li>
+                </ul>
+              </div>
+              <p class="nuri-lead" style="margin: 0">
+                근거·개정안 전체는 <a href="/basis">개정내용</a>에서 볼 수 있습니다. 상담은
+                근로복지공단 <a href="tel:15880075">1588-0075</a>(평일 09:00–18:00)로 문의하세요.
+              </p>
+            </div>
+          </details>
+        </section>
+      </main>
+    <div class="quickbar no-print" aria-label="빠른 이동">
+      <a href="/">홈</a><a href="/quiz">사전진단</a><a href="/forms">표준서식</a><a href="/video">교육영상</a>
+    </div>
+
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-heading">
+            <strong>우리 사업장 바로알기</strong>
+            <p class="footer-basis">안내 기준일 2026.12.10.</p>
+          </div>
+          <p class="footer-disclaimer">
+            계산값은 사전 검토용 참고값입니다. 최종 적용과 부과는 공포된 법령과 공단 안내로
+            확인하세요.
+          </p>
+          <nav class="footer-links" aria-label="서비스 이용 안내">
+            <a href="/">처음 화면</a>
+            <a href="/forms">서식 안내</a>
+            <a href="/basis">개정내용</a>
+            <a href="/how">이용방법</a>
+            <a href="/faq">자주 묻는 질문</a>
+            <a href="/notice">공지</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/assets/nuri-calc.js" defer></script>
+    <script src="/assets/qa-toast.js" defer></script>
+  </body>
+</html>

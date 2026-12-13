@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="사업주를 위한 고용·산재보험 소득기반 전환 안내. 맞춤 준비사항, 배포용 안내문, 점검표와 공식 신고 서식을 확인하세요.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="우리 사업장 바로알기">
+  <meta property="og:title" content="우리 사업장 바로알기 — 2027 고용·산재보험 소득기반 전환 안내">
+  <meta property="og:description" content="기본 4문항으로 먼저 확인할 일을 안내합니다. 추가 5문항은 선택입니다. 안내문과 점검표는 바로 열 수 있습니다.">
+  <meta property="og:url" content="https://woori-demo.vercel.app/">
+  <meta property="og:image" content="https://woori-demo.vercel.app/assets/intro/share-prep-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="우리 사업장 바로알기 두 캐릭터와 ‘신고 전에 어떤 자료를 준비할까요?’ 문구">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:image" content="https://woori-demo.vercel.app/assets/intro/share-prep-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F766E">
+  <title>우리 사업장 바로알기 — 2027 고용·산재보험 소득기반 전환 안내</title>
+  <!-- 화면 구성: content.css(안내 화면 본문) → site.css(수정본 디자인·토큰) 순서로 불러옵니다 -->
+  <link rel="stylesheet" href="/assets/app/content.css">
+  <link rel="stylesheet" href="/assets/app/site.css">
+  <script src="/assets/app/data.js" defer></script>
+  <script src="/assets/app/engine.js" defer></script>
+  <script src="/assets/app/app.js" defer></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+<div class="trial-notice" role="note"><div class="inner"><strong>시범 서비스</strong> · 근로복지공단의 공식 안내가 아닙니다. 신고 전에 <a href="https://www.comwel.or.kr/comwel/paym/reform/reform.jsp" target="_blank" rel="noopener noreferrer">공단 안내<span class="visually-hidden">(새 창)</span></a>를 꼭 확인하세요.</div></div>
+<!-- 공통 메뉴: 모든 화면에서 같습니다 (calc·basis·video.html에도 같은 메뉴가 있습니다) -->
+<nav class="topnav" aria-label="공통 메뉴"><div class="inner">
+  <a class="brand" href="/"><i aria-hidden="true"></i>우리 사업장 바로알기</a>
+  <a class="nav" data-nav="home" href="/">홈</a>
+  <a class="nav" data-nav="quiz" href="/quiz">사전진단</a>
+  <a class="nav" data-nav="forms" href="/forms"><span class="full">표준서식 작성</span><span class="short">표준서식</span></a>
+  <a class="nav" data-nav="calc" href="/calc"><span class="full">보험료 모의계산</span><span class="short">모의계산</span></a>
+  <a class="nav" data-nav="basis" href="/basis">개정내용</a>
+  <a class="nav" data-nav="video" href="/video"><span class="full">교육영상·대본</span><span class="short">교육영상</span></a>
+  <a class="nav" data-nav="agency" href="/agency"><span class="full">보험사무대행기관</span><span class="short">대행기관</span></a>
+  <a class="nav" data-nav="faq" href="/faq"><span class="full">자주 묻는 질문</span><span class="short">FAQ</span></a>
+</div></nav>
+
+<!-- 홈 (수정본 디자인) -->
+<section class="sj main-content wide" id="view-home" hidden>
+  <!-- 34초 소개 영상(재편집본): 처음 들어오면 먼저 재생되고, 끝나면 본 화면으로 넘어갑니다 -->
+  <div class="intro" id="intro">
+    <div class="intro-head">
+      <h2>캐릭터가 소개하는 우리 사업장 바로알기</h2>
+      <span>소개 영상 · 34초 · 자막 포함</span>
+    </div>
+    <figure class="video-card">
+      <div class="video-frame">
+        <video id="introVideo" controls playsinline preload="metadata" poster="/assets/app/intro-poster.jpg" src="/assets/app/intro-video.mp4" aria-label="34초 소개 영상: 캐릭터가 소개하는 우리 사업장 바로알기">
+          이 브라우저에서는 동영상을 재생할 수 없습니다. 아래 본 화면에서 같은 내용을 글로 확인할 수 있습니다.
+        </video>
+      </div>
+      <div class="intro-controls">
+        <span class="intro-time" id="introTime">0:00 / 0:34</span>
+        <div class="intro-progress" aria-hidden="true"><i id="introBar"></i></div>
+        <button class="sbtn ghost small" id="introSound" type="button" hidden>소리 켜기</button>
+        <button class="sbtn ghost small" id="introReplay" type="button">다시 보기</button>
+        <button class="sbtn small" id="introSkip" type="button">건너뛰기 → 본 화면으로</button>
+      </div>
+    </figure>
+    <p class="intro-note">영상 속 ‘월 소득 80만 원 이상’ 기준은 시행령안(미공포) 기준입니다. 확정 내용은 공식 안내를 확인하세요.</p>
+  </div>
+  <div class="intro-done" id="introDone" hidden>
+    <div><strong>34초 소개 영상</strong><span>캐릭터가 소개하는 우리 사업장 바로알기 · 영상 속 80만 원 기준은 시행령안(미공포) 기준입니다.</span></div>
+    <button class="sbtn ghost small" id="introReplay2" type="button">소개 영상 다시 보기</button>
+  </div>
+
+  <div class="hero" id="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">2027.1.1. 고용·산재보험 소득기반 전환 대비</span>
+        <h1 id="home-heading" tabindex="-1">우리 사업장,<br>무엇이 달라질까요?</h1>
+        <p>34초 소개 영상으로 먼저 살펴보고, 교육영상으로 큰 그림을 확인한 뒤 기본 질문 4개로 우리 사업장 준비사항을 확인하세요. 추가 5문항은 선택입니다.</p>
+        <div class="hero-cta">
+          <a class="sbtn" href="/quiz/1" data-start-quiz>맞춤 안내 받기 →</a>
+          <a class="sbtn ghost" href="/video">5단계 점검·대본</a>
+        </div>
+        <span class="basis">안내 기준일 2026.12.10. · 최종 제출 전 공식 안내를 확인하세요</span>
+      </div>
+      <figure class="video-card">
+        <div class="video-frame">
+          <video controls preload="none" playsinline poster="/assets/edu/poster.jpg" aria-label="직원 교육영상: 2027년 고용보험 소득기반 전환">
+            <source src="/assets/edu/woori-staff-edu-7m8s.mp4" type="video/mp4">
+            <track kind="subtitles" srclang="ko" label="한국어" src="/assets/edu/woori-staff-edu-7m8s.vtt" default>
+            이 브라우저에서는 동영상을 재생할 수 없습니다. 교육영상 화면의 ‘전체 대본’에서 같은 내용을 글로 확인할 수 있습니다.
+          </video>
+        </div>
+        <figcaption>
+          <div><strong>직원 교육영상</strong><span>2027년 소득기반 전환 직원 교육 · 7분 8초 · 자막 포함</span></div>
+          <a class="sbtn ghost small" href="/video">전체 대본</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="steps">
+    <a class="step" href="/quiz/1" data-start-quiz><b class="num">1</b><h3>상황 확인</h3><p>기본 질문 4개에 답하기</p><span class="go">사전진단 바로 가기 →</span></a>
+    <a class="step" href="/video"><b class="num">2</b><h3>맞춤 안내</h3><p>제도 변화와 우리 사업장 준비사항 이해하기</p><span class="go">교육영상 바로 가기 →</span></a>
+    <a class="step" href="/forms"><b class="num">3</b><h3>자료 준비</h3><p>안내문·점검표 활용하고 표준서식 작성하기</p><span class="go">표준서식 바로 가기 →</span></a>
+  </div>
+
+  <div class="grid">
+    <div class="tile"><h3>안내문·신고 서식</h3><p>급여 담당자와 먼저 확인할 일, 사업주 안내문, 점검표와 공식 신고처를 모았습니다.</p><a class="sbtn ghost" href="/guide">안내문·서식 보기</a></div>
+    <div class="tile"><h3>표준서식 작성</h3><p>서식 선택 · 값 입력 · 미리보기 · 저장 준비까지 이 사이트에서 바로 합니다. 빈칸과 날짜 형식도 미리 확인해 드립니다.</p><a class="sbtn" href="/forms">표준서식 작성하기</a></div>
+    <div class="tile"><h3>보험료 모의계산</h3><p>현행 1.8%와 인상안 2.0%(시행예정·공포 전)를 같은 월 보수로 나란히 비교하고, 두루누리 지원 여부도 확인합니다.</p><a class="sbtn ghost" href="/calc">모의계산 하기</a></div>
+    <div class="tile"><h3>개정내용</h3><p>확정 법률과 시행예정(공포 전) 내용, 근로복지공단 개편 안내를 구분해 정리했습니다.</p><a class="sbtn ghost" href="/basis">개정내용 보기</a></div>
+    <div class="tile"><h3>직원 교육영상</h3><p>7분 8초 영상과 함께 보는 5단계 정리, 자막과 13쪽 전체 대본을 제공합니다.</p><a class="sbtn ghost" href="/video">영상·대본 보기</a></div>
+    <div class="tile"><h3>보험사무대행기관 자료실</h3><p>위탁 사업장 점검표, 실무 Q&amp;A, 정정·취소 서식 안내를 모았습니다.</p><a class="sbtn ghost" href="/agency">자료실 열기</a></div>
+  </div>
+
+  <h2>2027년부터 바뀌는 점 3가지</h2>
+  <details open><summary>1. 보수총액 신고 폐지 → 월 보수 신고</summary>
+    <p>연 1회 보수총액 신고 대신 매월 지급한 보수를 신고합니다. 신고기한(보수를 지급한 달의 다음 달 말일)은 시행령안 기준(미공포)이며, 1월 지급분은 2월 말일까지입니다. 2026년에 지급한 보수총액은 2027년 3월 15일까지 한 번 더 신고해야 합니다(징수법 부칙 제2조).</p></details>
+  <details><summary>2. 적용 기준 전환 (주 15시간 → 소득기준)</summary>
+    <p>근로시간이 아니라 월 보수 기준으로 적용을 판단합니다. 기준 금액은 월 보수 80만 원으로 제시되어 있습니다(시행령안 기준·미공포, 확정 시행령 재확인). 다만 일용근로자와 해당 사업에서 3개월 이상 계속 근로하는 사람은 소득기준 미만이어도 고용보험법 제10조제2항에 따라 적용됩니다.</p></details>
+  <details><summary>3. 복수 사업장 보수 합산 본인 신청</summary>
+    <p>여러 사업장에 동시에 고용된 근로자는 같은 기간의 보수를 합산해 소득기준 이상이면 본인이 직접 가입을 신청할 수 있습니다. 합산 기준 금액 80만 원은 시행령안 기준(미공포)입니다. <a href="/worker">근로자용 안내문 보기</a></p></details>
+
+  <h2>소득기준과 적용 예외</h2>
+  <p class="lead">이 진단은 근로자를 고용한 사업장 기준입니다. 예술인·노무제공자는 별도 안내를 확인하세요. 소득기준(월 보수 80만 원, 시행령안 기준·미공포) 미만이어도 아래에 해당하면 적용됩니다.</p>
+  <ul class="check">
+    <li>일용근로자 <span class="chip">고용보험법 제10조제2항제1호</span></li>
+    <li>해당 사업에서 3개월 이상 계속하여 근로를 제공하는 근로자 <span class="chip">고용보험법 제10조제2항제2호</span></li>
+    <li>둘 이상 사업에 동시에 고용되어 같은 기간의 보수를 합산해 소득기준 이상이고, 본인이 합산을 신청한 근로자 <span class="chip">고용보험법 제10조제2항제3호</span></li>
+  </ul>
+  <p class="small">입법예고 서식안 기준(미공포) · 실제 제출은 공단 토탈서비스 공식 서식 확인. 안내 기준일 2026.12.10.</p>
+</section>
+
+<!-- 홈 외 화면: app.js가 주소에 맞춰 이 안에 그립니다 -->
+<main id="main-content" class="main-content" tabindex="-1">
+  <noscript>
+    <p><strong>사전진단</strong> — <a href="/quiz">/quiz</a></p>
+    <p><strong>안내문·서식</strong> — <a href="/guide">/guide</a> · <a href="/forms">/forms</a></p>
+    <p><strong>보험료 모의계산</strong> — <a href="/calc">/calc</a></p>
+    <p><strong>개정내용</strong> — <a href="/basis">/basis</a></p>
+    <p><strong>직원 교육영상 (7분 8초)</strong> — <a href="/video">/video</a></p>
+  </noscript>
+</main>
+
+<footer class="site-footer">
+  <nav aria-label="바닥 메뉴">
+    <a href="/guide">안내문·서식</a><a href="/handouts">내려받기</a><a href="/how">이용방법</a><a href="/notice">공지</a><a href="/privacy">입력정보 처리 안내</a><a href="/info#sources">법령·서식 근거</a>
+  </nav>
+  안내 기준일 2026.12.10. · 본 서비스는 안내용이며 법적 판단이 아닙니다. 월 보수 80만 원 등 시행령안 기준(미공포) 금액은 확정 시행령으로 다시 확인하세요.<br>
+  입법예고 서식안 기준(미공포) · 실제 제출은 공단 토탈서비스 공식 서식 확인. 문의 근로복지공단 1588-0075
+</footer>
+
+<div class="quickbar" aria-label="빠른 이동">
+  <a data-nav="home" href="/">홈</a>
+  <a data-nav="quiz" href="/quiz">사전진단</a>
+  <a data-nav="forms" href="/forms">표준서식</a>
+  <a data-nav="video" href="/video">교육영상</a>
+</div>
+<button id="toTop" type="button" aria-label="맨 위로 이동">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 화면 본문 템플릿 =====
+     문구를 고칠 때는 아래 <template> 안을 직접 고치면 됩니다.
+     FAQ 목록(data-faq)과 공지 목록(data-notices)은 data.js에서 채웁니다. -->
+<template id="tpl-guide">
+<article class="card public-guide" aria-labelledby="guide-heading"><p class="eyebrow">2027년 고용·산재보험 소득기반 전환 안내</p><h1 id="guide-heading" class="page-title" tabindex="-1">사업주 안내문과 신고 서식</h1><p class="lead-text">제도 변화와 준비사항을 살펴보고, 안내문을 나누세요.</p><div class="button-group no-print"><a class="btn btn-primary" href="/quiz">우리 사업장 사전진단</a><a class="btn btn-secondary" href="/handouts/workplace-guide.pdf" download="우리사업장_사업주안내문.pdf" aria-label="사업주 안내문 PDF 1쪽 받기">안내문 받기</a></div><section class="guide-checklist"><h2>급여 담당자와 먼저 확인할 일</h2><ol><li><strong>국세청 제출 내역</strong> · 세무대리인에게 “간이지급명세서(근로소득)를 매월 제출했나요?”라고 물어보세요. 직접 제출했다면 제출 내역을 확인하세요.</li><li><strong>급여 귀속월과 실제 지급일</strong> · 1월에 일한 급여를 2월 5일에 줬다면 귀속월은 1월, 실제 지급일은 2월 5일입니다. 급여대장에서 두 항목을 따로 확인하세요.</li><li><strong>근로자 유형과 업종</strong> · 건설업은 기존 신고와 동일합니다. 상용·일용근로자의 자료를 구분하고, 벌목업 등 특수 업종은 공단에 확인하세요.</li></ol><aside class="guide-print-note"><h3>표준서식 작성으로 신고 준비하기</h3><p>서식 선택 → 값 입력 → 미리보기 확인 → 파일 저장·제출 준비 순서로 화면에서 바로 작성합니다. 급여 귀속년월과 실제 지급년월을 나눠 적고, 지급총액과 보험별 월 보수를 구분해 넣으세요.</p><p>월 보수 신고서는 입법예고 서식안(시행령안·미공포)을 기준으로 화면에 표시합니다. 실제 신고 전에는 근로복지공단 토탈서비스의 공식 서식을 확인하세요.</p></aside></section><section class="guide-tools no-print" aria-label="신고 서식 준비 방법 선택"><div class="guide-tool" aria-labelledby="sf-prep-heading"><h2 id="sf-prep-heading">표준서식 작성</h2><p>서식을 고르고 값을 입력하면 미리보기와 저장 준비까지 한 화면에서 끝납니다.</p><a class="btn btn-secondary" href="/forms">표준서식 작성 시작</a><a class="tool-text-link" href="/info#filing">작성 후 공식 접수방법 확인</a></div><div class="guide-tool"><h2>안내문·점검표 내려받기</h2><p>사업주 안내문, 이용안내서, 사용설명서, 전환 점검표를 파일로 받아 쓰세요.</p><a class="btn btn-secondary" href="/handouts">내려받기 목록 보기</a><a class="tool-text-link" href="/agency">대행기관 실무자료 보기</a></div><p class="draft-note">월 보수 신고서는 입법예고 서식안으로 준비합니다(시행령안·미공포).</p></section><section><h2>필요한 자료와 공식 신고처</h2><ul class="resource-grid"><li><a class="resource-link" href="/checklist.xlsx" download="우리사업장_전환점검표.xlsx"><strong>점검표 받기 <small>엑셀</small></strong><span>사업장 준비사항을 표시하세요.</span></a></li><li><a class="resource-link" href="/worker"><strong>직원 안내문</strong><span>여러 사업장에서 일하는 직원에게 전달하세요.</span></a></li><li><a class="resource-link" href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14920000010" target="_blank" rel="noreferrer"><strong>일용근로자 신고 안내 <small>정부24 ↗</small></strong><span>근로내용 확인신고서와 접수 방법</span></a></li><li><a class="resource-link" href="https://total.comwel.or.kr" target="_blank" rel="noreferrer"><strong>공식 전자신고 <small>공단 ↗</small></strong><span>고용·산재보험 토탈서비스</span></a></li><li class="no-print"><a class="resource-link" href="/info#filing"><strong>서식별 공식 접수방법</strong><span>공단·국세청 제출 경로와 접수 확인</span></a></li></ul></section><div class="guide-contact"><img class="guide-qr" alt="우리 사업장 바로알기 접속 QR 코드" width="100" height="100" src="/assets/guide-qr-FS80uk36.svg"><div class="guide-contact-copy"><strong class="no-print">안내가 필요한 사업주에게 공유하세요</strong><strong class="print-only">우리 사업장에 맞는 안내 보기</strong><p class="print-only"><a href="https://woori-demo.vercel.app/">woori-demo.vercel.app</a></p><div class="share-control no-print"><button type="button" class="btn btn-secondary" data-share>안내 링크 공유</button><span role="status" class="share-status"></span></div><p>신고 문의 · 근로복지공단 <a class="contact-phone" href="tel:1588-0075">1588-0075</a></p></div></div><p class="disclaimer-small print-only">2026.12.10. 기준 (2027.1.1. 시행 대비) · 본 서비스는 안내용이며 법적 판단이 아닙니다. 월 보수 신고의 세부 기한과 제출자료의 인정 범위는 시행 시점의 공단 안내를 확인하세요.</p></article>
+</template>
+
+<template id="tpl-agency">
+<section class="page-stack" aria-labelledby="agency-heading"><div class="card no-print"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="agency-heading" class="page-title" tabindex="-1">보험사무대행기관 자료실</h1><p class="lead-text">위탁 사업장과 준비자료·전달 일정·신고 담당자를 함께 확인하세요.</p><nav class="quick-links" aria-label="자료실 바로가기"><a href="#agency-resources-heading">대행기관 실무자료</a><a href="#faq-heading">자주 묻는 질문</a><a href="#checklist-preview-toggle">점검표 미리보기</a></nav><div class="button-group print-action-row"><a class="btn btn-primary" href="/checklist.xlsx" download="우리사업장-전환-점검표.xlsx">점검표 받기 · 엑셀</a><a class="btn btn-secondary" href="/handouts/checklist.pdf" target="_blank" rel="noopener noreferrer">점검표 보기·인쇄 (A4 PDF)</a><p class="print-hint">엑셀로 작성하거나 PDF로 인쇄해 함께 점검하세요.</p></div></div><section class="card agency-resources no-print" aria-labelledby="agency-resources-heading"><h2 id="agency-resources-heading" class="section-heading">대행기관 실무자료</h2><ul class="agency-checkpoints"><li><strong>준비자료</strong><span>급여자료와 국세청 제출 내역을 확인합니다.</span></li><li><strong>전달 일정</strong><span>자료를 보낼 날짜와 누락 월을 정합니다.</span></li><li><strong>담당 업무</strong><span>위탁 범위와 정정·접수 확인 담당자를 정합니다.</span></li></ul><nav class="quick-links" aria-label="대행기관 실무자료 바로가기"><a href="/checklist.xlsx" download="우리사업장-전환-점검표.xlsx">사업장 배포용 점검표</a><a href="#forms-heading">신고내용 정정·취소 서식 안내</a><a href="#faq-practice">정정과 실무 Q&amp;A</a></nav></section><section class="card no-print" aria-labelledby="faq-heading"><h2 id="faq-heading" class="section-heading">자주 묻는 질문 (FAQ)</h2><nav class="quick-links" aria-label="Q&amp;A 주제 선택"><a href="#faq-coverage">가입과 자격</a><a href="#faq-reporting">보수와 신고</a><a href="#faq-practice">정정과 실무</a><a href="#faq-agency">대행기관 실무</a></nav><div data-faq=""></div></section><section class="card no-print" aria-labelledby="forms-heading"><h2 id="forms-heading" class="section-heading">취득·상실 신고를 바로잡을 때</h2><div><p class="body-text"><strong>고용노동부 피보험자격 확인과 정정 상담 안내</strong><br><a href="https://1350.moel.go.kr/rtmview.do?id=1000325138" target="_blank" rel="noreferrer">공식 안내 원문 보기</a> · 확인일 2026-11-28</p><p class="disclaimer-small">공개 상담 안내의 확인 절차와 준비자료를 참고합니다. 개별 사업장의 적용 여부와 제출서류는 관할 공단에서 확인하세요.</p></div><div class="faq-list"><details class="faq-item"><summary class="faq-summary"><span class="faq-question">신고내용 취소에 필요한 서식 확인</span></summary><div class="faq-body"><p><strong>사용할 때:</strong> 기존 신고 자체를 취소해야 하는 경우 공단에 처리 방법을 확인합니다.</p><p><strong>준비할 자료:</strong> 취소할 신고내역·사유와 사실관계를 확인할 근로계약서·급여대장 등</p><p class="faq-source">근거: 근로복지공단 토탈서비스·1588-0075 확인 (PUBLIC-SERVICE)</p></div></details><details class="faq-item"><summary class="faq-summary"><span class="faq-question">신고내용 정정에 필요한 서식 확인</span></summary><div class="faq-body"><p><strong>사용할 때:</strong> 취득·상실일 등 이미 신고한 내용을 바로잡아야 하는 경우</p><p><strong>준비할 자료:</strong> 정정 전·후 내용과 사유, 변경 사실을 확인할 근로계약서·급여대장 등</p><p class="faq-source">근거: 근로복지공단 토탈서비스·1588-0075 확인 (PUBLIC-SERVICE)</p></div></details><details class="faq-item"><summary class="faq-summary"><span class="faq-question">일용근로내용 정정과 취소 서식 확인</span></summary><div class="faq-body"><p><strong>사용할 때:</strong> 일용근로자의 근로내용을 고치거나 취소해야 하는 경우</p><p><strong>준비할 자료:</strong> 변경 전·후 신고내역·사유와 근로일을 확인할 근로계약서·작업일지·노무비명세서 등. 최신 서식과 작성방법은 공단에 확인하세요.</p><p class="faq-source">근거: 근로복지공단 토탈서비스·1588-0075 확인 (PUBLIC-SERVICE)</p></div></details></div><p class="body-text">서식 작성은 ‘표준서식 작성’ 화면에서 준비하고, 실제 신청은 <a href="https://total.comwel.or.kr" target="_blank" rel="noreferrer">고용·산재보험 토탈서비스</a> 또는 관할 공단 지사에서 해당 서식을 확인해 진행하세요. 위의 점검표(xlsx)는 사업장 준비용이며 신청서가 아닙니다.</p></section><section class="card contact-card no-print" aria-labelledby="agency-contact-heading"><h2 id="agency-contact-heading" class="section-heading">문의처</h2><ul class="contact-list"><li><strong>근로복지공단 콜센터:</strong> 1588-0075 (유료, 평일 09:00~18:00)</li><li><strong>고용노동부 고객상담센터:</strong> 1350 (유료, 평일 09:00~18:00)</li><li><strong>고용·산재보험 토탈서비스:</strong> <a href="https://total.comwel.or.kr" target="_blank" rel="noreferrer">https://total.comwel.or.kr</a></li></ul></section><button type="button" id="checklist-preview-toggle" class="checklist-toggle no-print" aria-expanded="false" aria-controls="checklist-preview"><span>사업장 점검표 미리보기</span><small>10항목 · 펼치기</small></button><section id="checklist-preview" class="card print-section checklist-print preview-collapsed" aria-labelledby="checklist-heading"><div class="checklist-header"><h2 id="checklist-heading" class="section-heading">2027.1.1. 소득기반 전환 사업장 점검표</h2><p class="checklist-sub">2026.12.10. 기준 (2027.1.1. 시행 대비)</p></div><table class="meta-table" aria-label="사업장 기입란"><tbody><tr><th scope="row">사업장명</th><td class="blank-cell" aria-label="빈칸 (인쇄 후 직접 기입)">&nbsp;</td></tr><tr><th scope="row">점검일</th><td>202&nbsp;&nbsp;&nbsp;년 &nbsp;&nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;&nbsp;일</td></tr><tr><th scope="row">담당자 / 대행기관</th><td class="blank-cell" aria-label="빈칸 (인쇄 후 직접 기입)">&nbsp;</td></tr></tbody></table><table class="checklist-table"><thead><tr><th scope="col" class="col-num">번호</th><th scope="col">점검 항목</th><th scope="col" class="col-check">확인</th></tr></thead><tbody><tr><td class="col-num">1</td><td><strong>국세청에 간이지급명세서를 매월 제출하는지 확인</strong><span class="checklist-item-note">공단 월 보수 신고로 인정되는 범위는 시행령안 기준(미공포)입니다. 누락·오류와 다른 신고는 별도 확인합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">2</td><td><strong>2026년에 지급한 보수총액 신고 준비</strong><span class="checklist-item-note">신고기한은 2027년 3월 15일입니다. 건설·벌목업 등 개산·확정 보험료 대상은 별도 기한을 확인합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">3</td><td><strong>월 보수 신고 담당자와 자료 전달 일정 정하기</strong><span class="checklist-item-note">신고기한(보수를 지급한 달의 다음달 말일)과 과태료는 시행령안 기준(미공포)입니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">4</td><td><strong>단시간 근로자의 근로시간과 월 보수를 함께 확인</strong><span class="checklist-item-note">주 15시간 미만이면서 월 보수 80만 원 이상인 근로자의 취득신고를 준비합니다. 80만 원은 시행령안 기준(미공포)입니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">5</td><td><strong>기존 가입자의 자격 유지 대상 확인</strong><span class="checklist-item-note">2027.1.1. 전 가입자는 새 소득기준 미달만으로 임의 상실신고하지 않습니다. 최초 이직 전 자격 유지 조건을 확인합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">6</td><td><strong>일용근로자와 3개월 이상 계속 근로자 구분</strong><span class="checklist-item-note">일용·해당 사업 3개월 이상 계속 근로자는 소득기준 미만이어도 적용됩니다(고용보험법 제10조제2항).</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">7</td><td><strong>복수 사업장 근로자에게 본인 보수 합산 신청 안내</strong><span class="checklist-item-note">합산 가입은 근로자 본인이 신청합니다. 합산 기준 금액 80만 원은 시행령안 기준(미공포)입니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">8</td><td><strong>일용·건설·벌목업의 별도 신고 절차 확인</strong><span class="checklist-item-note">건설업(건설장비운영업 제외)·벌목업은 개산·확정 보험료 체계이며, 일용근로자는 근로내용 확인신고 등 별도 절차를 확인합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">9</td><td><strong>대행기관 위탁 범위에 월 보수 신고가 포함되는지 확인</strong><span class="checklist-item-note">위탁 중인 경우 대행기관과 담당자·전달자료·마감일을 협의합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr><tr><td class="col-num">10</td><td><strong>사용할 신고 경로와 인증서·프로그램 준비</strong><span class="checklist-item-note">전자신고·서면 허용 범위는 확정 안내를 확인하고, 인증서와 프로그램의 2027년 서식 업데이트를 점검합니다.</span></td><td class="col-check"><span>□ 완료</span><span>□ 확인 필요</span><span>□ 해당 없음</span></td></tr></tbody></table><p class="disclaimer-small">본 서비스는 안내용이며 법적 판단이 아닙니다. 사업장명은 인쇄·내려받은 파일에만 직접 기입하세요.</p></section></section>
+</template>
+
+<template id="tpl-faq">
+<article class="page-stack" aria-labelledby="faq-page-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="faq-page-heading" class="page-title" tabindex="-1">자주 묻는 질문</h1><p class="lead-text">가입·자격, 보수·신고, 정정·실무, 대행기관 실무 순으로 정리했습니다. 답의 근거와 한정어를 함께 표시합니다.</p><nav class="quick-links" aria-label="질문 주제"><a href="#faq-coverage">가입과 자격</a><a href="#faq-reporting">보수와 신고</a><a href="#faq-practice">정정과 실무</a><a href="#faq-agency">대행기관 실무</a></nav></div><section class="card" aria-labelledby="faq-page-list-heading"><h2 id="faq-page-list-heading" class="visually-hidden">질문 목록</h2><div data-faq="all-"></div></section><section class="card contact-card"><h2 class="section-heading">더 확인할 곳</h2><ul class="contact-list"><li><strong>근로복지공단 콜센터:</strong> <a href="tel:1588-0075">1588-0075</a> (유료, 평일 09:00~18:00)</li><li><strong>고용노동부 고객상담센터:</strong> 1350 (유료, 평일 09:00~18:00)</li><li><strong>고용·산재보험 토탈서비스:</strong> <a href="https://total.comwel.or.kr" target="_blank" rel="noreferrer">https://total.comwel.or.kr</a></li></ul><p class="disclaimer-small">본 서비스는 안내용이며 법적 판단이 아닙니다.</p></section></article>
+</template>
+
+<template id="tpl-worker">
+<section class="page-stack worker-guide" aria-labelledby="worker-heading"><div class="card no-print"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="worker-heading" class="page-title" tabindex="-1">근로자용 보수 합산 신청 안내</h1><p class="lead-text">여러 사업장에서 동시에 일하는 근로자가 본인 보수를 합산해 고용보험 가입을 신청하는 제도 안내입니다. 한 장으로 인쇄해 전달할 수 있습니다.</p><div class="button-group print-action-row"><button type="button" class="btn btn-primary" data-print>안내문 인쇄 (A4 1쪽)</button><a class="btn btn-secondary" href="/guide" data-worker-back>안내문·서식으로 돌아가기</a></div></div><article class="card print-section" aria-labelledby="worker-print-heading"><h2 id="worker-print-heading" class="section-heading">복수 사업장 근로자의 보수 합산 신청 안내</h2><p class="checklist-sub">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><p>2027.1.1.부터 고용보험 적용은 원칙적으로 월 보수 소득기준을 따릅니다. 한 사업장만 보면 소득기준에 미치지 못해도, 둘 이상 사업에서 받는 보수를 합산하면 기준 이상이 되는 근로자는<strong> 본인이 신청</strong>해 고용보험에 가입할 수 있습니다(고용보험법 제10조제2항제3호).</p><ul class="mistake-list"><li>합산 기준 금액(월 80만 원)은 시행령안 기준(미공포)입니다. 확정 시행령을 다시 확인해 주세요.</li><li>신청 주체는 사업주나 보험사무대행기관이 아니라 근로자 본인입니다.</li><li>일용근로자와 해당 사업에서 3개월 이상 계속 근로하는 사람은, 소득기준 미만이어도 합산 신청 없이 적용될 수 있습니다(같은 조 제2항제1호·제2호).</li></ul><p>신청 방법·서식은 근로복지공단(1588-0075) 또는 고용노동부 고객상담센터(1350)에 확인해 주세요. 토탈서비스 화면과 확정 서식은 시행 전 공단 안내를 따릅니다.</p><table class="meta-table" aria-label="전달용 기입란"><tbody><tr><th scope="row">안내일</th><td>202&nbsp;&nbsp;&nbsp;년 &nbsp;&nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;&nbsp;일</td></tr><tr><th scope="row">사업장 (직접 기입)</th><td class="blank-cell" aria-label="빈칸 (인쇄 후 직접 기입)">&nbsp;</td></tr></tbody></table><p class="disclaimer-small">본 서비스는 안내용이며 법적 판단이 아닙니다. 성명 등 개인정보는 이 화면에 입력하지 마세요.</p></article></section>
+</template>
+
+<template id="tpl-info">
+<article class="page-stack service-info" aria-labelledby="info-heading"><div class="card"><p class="eyebrow">우리 사업장 바로알기</p><h1 id="info-heading" class="page-title" tabindex="-1">이용 안내와 입력정보 처리</h1><p class="lead-text">이용 범위, 정보가 처리되는 방식과 서식 근거를 확인하세요.</p><nav class="quick-links" aria-label="안내 항목"><a href="#usage">이용 안내</a><a href="#filing">공식 접수방법</a><a href="#privacy">입력정보 처리</a><a href="#sources">법령·서식 근거</a></nav></div><section class="card info-section" id="usage" tabindex="-1" aria-labelledby="usage-heading"><h2 id="usage-heading" class="section-title">이용 안내</h2><p>제도 홍보·교육을 위한 사업장 사전진단 서비스입니다. 총 9문항 중 기본 4문항으로 중간 안내를 제공합니다. 추가 5문항은 선택이며, 모두 답하면 근로자 적용대상과 신고 방법을 포함한 전체 맞춤 안내를 제공합니다. 표준서식 작성은 서식을 고르고 값을 입력해 미리보기와 저장 준비까지 돕는 보조 도구입니다.</p><p>이 진단은 근로자를 고용한 사업장 기준입니다. 예술인·노무제공자는 별도 안내를 확인하세요.</p><p>본 서비스는 안내용이며 법적 판단이 아닙니다. 적용 여부와 기한은 관할 기관의 최신 안내를 함께 확인하세요.</p><p>고용·산재보험 신고는 <a href="https://total.comwel.or.kr" target="_blank" rel="noreferrer">고용·산재보험 토탈서비스</a> 등 공식 창구에서, 국세청 소득자료 제출은 홈택스에서 진행하세요. 아래에서 서식별 접수방법을 확인할 수 있습니다.</p></section><section class="card info-section" id="filing" tabindex="-1" aria-labelledby="filing-heading"><h2 id="filing-heading" class="section-title">서식별 공식 접수방법</h2><p>작성내용을 확인하고 필요한 PDF를 저장한 뒤, 해당 신고의 공식 절차에 따라 제출하세요. 접수번호와 처리결과는 공식 창구에서 확인합니다.</p><p>전자신고는 공식 화면의 입력·첨부 방법을 따릅니다. 이 앱에서 파일을 저장하면 서식 준비가 끝나며, 실제 접수는 공식 창구에서 진행합니다.</p><details class="info-details"><summary>근로자 월 보수 신고서</summary><p><strong>근로복지공단</strong> · 시행 시점의 정식 서식과 접수 절차부터 확인하세요.</p><ol class="filing-steps"><li>공단의 시행 안내에서 정식 서식과 전자신고 제공 여부를 확인합니다.</li><li>공식 신고 화면이 제공되면 해당 화면에서 작성내용을 확인해 입력하고, 안내된 제출 절차를 진행합니다.</li><li>공식 창구에서 접수번호와 처리결과를 확인합니다.</li></ol><p>현재 작성본은 입법예고 서식안입니다. 정식 제출 전 공포된 서식과 시행 시점의 공단 안내를 확인하세요.</p><nav class="quick-links" aria-label="근로자 월 보수 신고서 공식 안내"><a href="https://total.comwel.or.kr/" target="_blank" rel="noopener noreferrer">공단 공식 신고 안내 확인 (새 탭)</a><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawSeq=87536&amp;mid=a10104010000" target="_blank" rel="noopener noreferrer">월 보수 신고서 입법예고 공고 (새 탭)</a></nav></details><details class="info-details"><summary>4대보험 자격취득 신고서</summary><p><strong>근로복지공단 등 사회보험 기관</strong> · 공식 전자신고 화면에서 해당 보험의 신고내용을 입력·제출하세요.</p><ol class="filing-steps"><li>공식 전자신고 창구에 로그인하고 해당 보험의 자격취득 신고를 선택합니다.</li><li>준비한 내용으로 사업장·근로자 정보 등을 입력하고, 공식 화면이 요구하는 서류와 서명을 확인해 제출합니다.</li><li>신고한 보험별 접수번호와 처리결과를 확인합니다.</li></ol><p>국민연금·건강보험은 해당 보험의 공식 접수 경로를 확인하세요. 저장한 PDF는 내용 확인과 서면 제출 준비에 활용하며, 전자신고의 입력·첨부 방식은 공식 화면의 안내를 따릅니다.</p><p>인터넷 이용이 어려우면 정부24에 안내된 방문·팩스·우편 접수와 관할 기관의 제출 요건을 확인하세요.</p><nav class="quick-links" aria-label="4대보험 자격취득 신고서 공식 안내"><a href="https://total.comwel.or.kr/" target="_blank" rel="noopener noreferrer">고용·산재보험 토탈서비스 열기 (새 탭)</a><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14900000034" target="_blank" rel="noopener noreferrer">정부24 자격취득 신고 방법 (새 탭)</a></nav></details><details class="info-details"><summary>4대보험 자격상실 신고서</summary><p><strong>근로복지공단 등 사회보험 기관</strong> · 공식 전자신고 화면에서 해당 보험의 신고내용을 입력·제출하세요.</p><ol class="filing-steps"><li>공식 전자신고 창구에 로그인하고 해당 보험의 자격상실 신고를 선택합니다.</li><li>상실일·상실 사유 등 작성내용과 공식 화면이 요구하는 서류를 확인해 제출합니다.</li><li>신고한 보험별 접수번호와 처리결과를 확인합니다.</li></ol><p>국민연금·건강보험은 해당 보험의 공식 접수 경로를 확인하세요. 정식 제출 전 최신 서식과 작성요령을 확인하고 공식 화면의 입력·첨부 방법을 따릅니다.</p><p>인터넷 이용이 어려우면 정부24에 안내된 방문·팩스·우편 접수와 관할 기관의 제출 요건을 확인하세요.</p><nav class="quick-links" aria-label="4대보험 자격상실 신고서 공식 안내"><a href="https://total.comwel.or.kr/" target="_blank" rel="noopener noreferrer">고용·산재보험 토탈서비스 열기 (새 탭)</a><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14920000008" target="_blank" rel="noopener noreferrer">정부24 자격상실 신고 방법 (새 탭)</a></nav></details><details class="info-details"><summary>간이지급명세서 근로소득</summary><p><strong>국세청</strong> · 홈택스에서 해당 소득자료의 공식 제출 절차를 이용하세요.</p><ol class="filing-steps"><li>홈택스에 로그인하고 근로소득 간이지급명세서 제출을 선택합니다.</li><li>준비한 내용으로 직접 작성하거나 홈택스가 지원하는 변환파일로 제출합니다.</li><li>홈택스에서 제출내역과 접수증을 확인합니다.</li></ol><p>이 앱의 PDF는 보관·내용 확인용입니다. 홈택스 변환제출 파일과 형식이 다릅니다.</p><nav class="quick-links" aria-label="간이지급명세서 근로소득 공식 안내"><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">국세청 홈택스 열기 (새 탭)</a><a href="https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239045&amp;mi=40990" target="_blank" rel="noopener noreferrer">국세청 소득자료 제출방법 (새 탭)</a></nav></details><details class="info-details"><summary>근로소득 원천징수영수증 지급명세서</summary><p><strong>국세청</strong> · 근로자에게 영수증을 교부하는 일과 국세청에 지급명세서를 제출하는 일을 구분하세요.</p><ol class="filing-steps"><li>국세청에 지급명세서를 제출하려는 경우 홈택스의 해당 제출 절차를 선택합니다.</li><li>준비한 내용으로 직접 작성하거나 홈택스가 지원하는 변환파일로 제출합니다.</li><li>홈택스에서 제출내역과 접수증을 확인합니다. 근로자에게 교부할 영수증도 별도로 확인합니다.</li></ol><p>이 앱의 PDF는 보관·내용 확인용입니다. 홈택스 전자제출은 공식 화면이 정한 입력·파일 형식을 따릅니다.</p><nav class="quick-links" aria-label="근로소득 원천징수영수증 지급명세서 공식 안내"><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">국세청 홈택스 열기 (새 탭)</a><a href="https://sc.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=8631&amp;mi=12242" target="_blank" rel="noopener noreferrer">국세청 지급명세서 제출방법 (새 탭)</a></nav></details><p class="disclaimer-small">접수방법 확인일 2026.12.10. 제출 시점의 공식 안내에서 최신 서식과 접수 요건을 확인하세요.</p></section><section class="card info-section" id="privacy" tabindex="-1" aria-labelledby="privacy-heading"><h2 id="privacy-heading" class="section-title">입력정보·저장 안내</h2><dl class="info-list"><div><dt>맞춤 안내 응답</dt><dd>성명·사업장명 없이 질문에 답합니다. 응답은 서버로 보내지 않고 이 브라우저 탭에만 임시로 남습니다. 새로고침해도 이어서 할 수 있고, 탭을 닫거나 ‘다시 진단하기’를 누르면 지워집니다.</dd></div><div><dt>표준서식 작성 정보</dt><dd>표준서식 작성 화면에서 입력한 사업장명·주소·근로자 정보는 이 기기의 브라우저에서만 처리하며 서버에 저장하지 않습니다. 화면을 닫거나 새로고침하면 입력값이 사라집니다.</dd></div><div><dt>사업장 공통정보</dt><dd>같은 탭에서 서식을 바꿀 때 사업장 명칭·소재지·전화번호·사업장관리번호·사업자등록번호를 재사용합니다. 열린 화면의 메모리에서 사용하며 새로고침하면 지워집니다. 공통정보 비우기로 지울 수도 있습니다.</dd></div><div><dt>PDF 저장</dt><dd>내려받기를 선택하면 작성한 내용이 포함된 PDF가 기기에 저장됩니다. 보관 위치를 확인하고 필요한 기간 동안 안전하게 보관하세요.</dd></div><div><dt>공식 접수창구 이동</dt><dd>외부의 공식 사이트를 열면 그 기관의 로그인·입력·제출 절차를 이용합니다. 작성한 내용과 PDF는 자동으로 전송되지 않습니다.</dd></div><div><dt>방문 통계</dt><dd>이 안내 페이지는 방문 통계를 수집하지 않습니다.</dd></div></dl></section><section class="card info-section" id="sources" tabindex="-1" aria-labelledby="sources-heading"><h2 id="sources-heading" class="section-title">법령·서식 근거</h2><p>2026.12.10. 기준 (2027.1.1. 시행 대비)</p><p>확정 법률과 시행령안·입법예고 서식안은 구분해 표시합니다. 월 보수 신고서는 화면에 표시된 입법예고 서식안을 사용하며, 정식 제출 전 공포된 서식을 확인하세요.</p><ul class="source-links"><li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=001761" target="_blank" rel="noreferrer">고용보험법</a> · 적용대상과 보수 합산 근거</li><li><a href="https://www.law.go.kr/lsInfoP.do?efYd=20270101&amp;lsiSeq=284441" target="_blank" rel="noreferrer">고용산재보험료징수법</a> · 월 보수 신고 등</li><li><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawSeq=87536&amp;mid=a10104010000" target="_blank" rel="noreferrer">월 보수 신고서 입법예고 공고</a> · 서식안과 작성방법</li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=160387401" target="_blank" rel="noreferrer">간이지급명세서(근로소득) 원문</a><small>소득세법 시행규칙 별지 제24호의4서식(1) · 2027년 시행 월별 서식</small></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=162572685" target="_blank" rel="noreferrer">근로소득 원천징수영수증·지급명세서 원문</a><small>소득세법 시행규칙 별지 제24호서식(1) · 2026. 3. 20. 개정</small></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=166730187" target="_blank" rel="noreferrer">4대보험 자격취득 신고서 원문</a><small>보험료징수법 시행규칙 별지 제22호의5서식 · 2026. 7. 1. 개정</small></li><li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=130806773" target="_blank" rel="noreferrer">4대보험 자격상실 신고서 원문</a><small>고용보험법 시행규칙 별지 제6호서식 · 2023. 6. 30. 개정</small></li></ul><details class="info-details"><summary>적용 예외의 법령 근거</summary><ul class="exception-list"><li>일용근로자<small class="exception-basis">고용보험법 제10조제2항제1호</small></li><li>해당 사업에서 3개월 이상 계속하여 근로를 제공하는 근로자<small class="exception-basis">고용보험법 제10조제2항제2호</small></li><li>둘 이상 사업에 동시에 고용되어 같은 기간의 보수를 합산해 소득기준 이상이고, 본인이 합산을 신청한 근로자<small class="exception-basis">고용보험법 제10조제2항제3호</small></li></ul></details></section><a class="btn btn-secondary no-print" href="/">처음 화면으로 돌아가기</a></article>
+</template>
+
+<template id="tpl-handouts">
+<article class="page-stack" aria-labelledby="handouts-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="handouts-heading" class="page-title" tabindex="-1">안내문·점검표 내려받기</h1><p class="lead-text">사업장에 배포할 안내문과 점검표를 파일로 받으세요. 파일은 내 기기에 저장되며 서버에 남지 않습니다.</p><p class="draft-note">월 보수 신고서는 입법예고 서식안 기준(시행령안·미공포)이며, 실제 신고 전 공단 토탈서비스 공식 서식을 확인하세요.</p></div><section class="card" aria-labelledby="handouts-list-heading"><h2 id="handouts-list-heading" class="section-heading">내려받을 파일</h2><ul class="resource-grid"><li><a class="resource-link" href="/handouts/workplace-guide.pdf" download="사업주 안내문.pdf"><strong>사업주 안내문 <small>PDF 1쪽</small></strong><span>제도 변화와 준비사항 요약. 사업주에게 나눠 주는 1장 안내문</span></a></li><li><a class="resource-link" href="/handouts/checklist.pdf" download="전환 점검표.pdf"><strong>전환 점검표 <small>PDF · A4</small></strong><span>인쇄해 함께 확인하는 10항목 점검표</span></a></li><li><a class="resource-link" href="/checklist.xlsx" download="전환 점검표.xlsx"><strong>전환 점검표 <small>엑셀</small></strong><span>항목별 완료·확인 필요 표시</span></a></li><li><a class="resource-link" href="/forms"><strong>표준서식 작성</strong><span>서식 선택 · 값 입력 · 미리보기 · 저장</span></a></li></ul><p class="disclaimer-small">내려받은 파일은 개인정보가 없는 안내자료입니다. 사업장명·담당자 이름을 직접 적어 배포해도 되지만, 외부에 공유할 때는 담당자 개인정보를 가린 뒤 사용하세요.</p></section><div class="button-group"><a class="btn btn-primary" href="/forms">표준서식 작성으로</a><a class="btn btn-secondary" href="/guide">안내문·서식 안내</a><a class="btn btn-secondary" href="/agency">사무대행기관 자료실</a></div></article>
+</template>
+
+<template id="tpl-how">
+<article class="page-stack" aria-labelledby="how-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="how-heading" class="page-title" tabindex="-1">이용방법</h1><p class="lead-text">사전진단으로 우리 사업장 할 일을 확인하고, 안내문·서식과 점검표로 준비한 뒤, 공식 창구에서 신고하세요. 화면마다 1분 안에 끝납니다.</p><ol class="diagnosis-flow" aria-label="이용 순서"><li><strong>1. 사전진단</strong><span>9문항 · 1번(건설업)에서 ‘예’면 바로 결과</span></li><li><strong>2. 결과 확인</strong><span>할 일·마감일·근거를 확인하고 인쇄</span></li><li><strong>3. 서식·점검표</strong><span>안내문·서식 5종 안내와 점검표 내려받기</span></li><li><strong>4. 공식 신고</strong><span>토탈서비스·국세청 등 공식 창구에서 접수</span></li></ol><p class="draft-note">월 보수 신고서는 입법예고 서식안으로 준비합니다(시행령안·미공포).</p></div><section class="card video-box no-print" aria-labelledby="sv-heading"><h2 id="sv-heading" class="section-heading">영상으로 먼저 보기</h2><p class="video-note">34초 소개영상 · 7분 8초 직원 교육영상 · 한국어 자막</p><div class="button-group"><a class="btn btn-primary" href="/video">7분 8초 교육영상 보기</a><a class="btn btn-secondary" href="/how">이용방법 보기</a><a class="btn btn-secondary" href="/forms">표준서식 작성</a></div><p class="disclaimer-small">교육영상은 13쪽으로 구성되며, 자막과 전체 대본을 함께 제공합니다. 월 보수 80만 원 등 금액은 시행령안 기준(미공포)입니다.</p></section><section class="card" aria-labelledby="how-link-heading"><h2 id="how-link-heading" class="section-heading">바로 가기</h2><ul class="resource-grid"><li><a class="resource-link" href="/quiz"><strong>사전진단 시작</strong><span>9문항 · 기본 4문항 먼저</span></a></li><li><a class="resource-link" href="/forms"><strong>서식 안내</strong><span>서식 5종 · 작성 순서 · 내려받기</span></a></li><li><a class="resource-link" href="/tools/photo-prep/"><strong>준비자료 체크리스트</strong><span>급여대장·국세청 내역 확인</span></a></li><li><a class="resource-link" href="/video"><strong>7분 8초 교육영상</strong><span>자막·전체 대본 · 13쪽</span></a></li><li><a class="resource-link" href="/calc"><strong>보험료 모의계산</strong><span>1.8% vs 2.0%(시행예정)</span></a></li><li><a class="resource-link" href="/agency"><strong>사무대행기관 자료실</strong><span>위탁 점검표 · 실무 Q&amp;A</span></a></li></ul></section></article>
+</template>
+
+<template id="tpl-privacy">
+<article class="page-stack" aria-labelledby="privacy-page-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="privacy-page-heading" class="page-title" tabindex="-1">입력정보 처리 안내</h1><p class="lead-text">이 서비스가 어떤 정보를 받고 어디에 두는지 정리했습니다. 맞춤 안내 응답은 저장하지 않습니다.</p></div><section class="card" aria-labelledby="privacy-list-heading"><h2 id="privacy-list-heading" class="section-heading">항목별 안내</h2><dl class="info-list"><div><dt>맞춤 안내 응답</dt><dd>성명·사업장명 없이 질문에 답합니다. 응답은 서버로 보내지 않고 이 브라우저 탭에만 임시로 남습니다. 새로고침해도 이어서 할 수 있고, 탭을 닫거나 ‘다시 진단하기’를 누르면 지워집니다.</dd></div><div><dt>준비자료 체크리스트</dt><dd>체크 표시는 현재 화면에만 남습니다. 자료를 올리거나 사진을 보내는 기능은 없습니다.</dd></div><div><dt>내려받은 파일</dt><dd>안내문·점검표·서식 안내 PDF와 엑셀은 내 기기에 저장됩니다. 공유 전에 내용을 확인하세요.</dd></div><div><dt>방문 통계</dt><dd>이 안내 페이지는 방문 통계를 수집하지 않습니다.</dd></div><div><dt>공식 사이트로 이동할 때</dt><dd>토탈서비스·정부24 등 외부 사이트를 열면 그 기관의 절차를 따릅니다. 이 화면의 내용이 자동으로 전송되지는 않습니다.</dd></div></dl><p class="disclaimer-small">본 서비스는 안내용이며 법적 판단이 아닙니다. 개인정보 처리와 관련한 자세한 내용은 <a href="/info#privacy">이용 안내의 입력정보 처리</a> 항목에서도 확인할 수 있습니다.</p></section></article>
+</template>
+
+<template id="tpl-notice">
+<article class="page-stack" aria-labelledby="notice-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="notice-heading" class="page-title" tabindex="-1">공지사항</h1><p class="lead-text">화면과 안내가 바뀐 내용을 날짜순으로 적었습니다. 시행령안은 아직 공포 전이므로 금액·기한은 확정본으로 다시 확인하세요.</p><p class="draft-note">월 보수 신고서는 입법예고 서식안으로 준비합니다(시행령안·미공포).</p></div><section class="card" aria-labelledby="notice-list-heading"><h2 id="notice-list-heading" class="visually-hidden">공지 목록</h2><ul class="changelog-list" data-notices></ul></section></article>
+</template>
+
+<template id="tpl-consult">
+<section class="page-stack" aria-labelledby="consult-page-heading"><div class="card card-consult"><span class="badge badge-tbd">상담 필요</span><h1 id="consult-page-heading" class="page-title" tabindex="-1">정확한 안내를 위해 상담이 필요합니다</h1><p class="lead-text">‘모름’으로 선택한 항목, 안내가 중지된 항목이나 확정 안내가 어려운 예외 조합은 추정하지 않습니다. 아래 문의처에서 확인하신 뒤 다시 진단해 주세요.</p><p class="version-line">2026.12.10. 기준 (2027.1.1. 시행 대비)</p></div><section class="card" aria-labelledby="consult-preparation-heading"><h2 id="consult-preparation-heading" class="section-heading">근로시간·보수·가입 여부를 확인할 때</h2><p class="body-text">근로계약서에서 근로 시작일·주당 약정 근로시간을, 급여대장에서 보수 지급내역을 먼저 확인하세요. 가입 여부나 신고내용이 불명확하면 공단 또는 대행기관에 확인 절차와 필요한 자료를 문의하세요.</p><p class="disclaimer-small">이 자료는 상담 준비를 위한 안내입니다. 이 화면에는 올리지 않으며, 모든 사업장에 일괄 제출 의무가 있다는 뜻은 아닙니다.</p><p class="faq-source">확인자료 근거: 고용노동부 공개 상담 안내와 준비자료 피보험자격 확인·정정 절차와 준비자료 안내 (PUBLIC-CONSULT)</p></section><section class="card contact-card" aria-labelledby="consult-contact-heading"><h2 id="consult-contact-heading" class="section-heading">문의처</h2><ul class="contact-list"><li><strong>근로복지공단 콜센터:</strong> 1588-0075 (유료, 평일 09:00~18:00) — 고용보험료 납부·사업장 문의, 피보험자격, 산재보험</li><li><strong>고용노동부 고객상담센터:</strong> 1350 (유료, 평일 09:00~18:00) — 고용·노동 제도 상담</li><li><strong>고용·산재보험 토탈서비스:</strong> <a href="https://total.comwel.or.kr" target="_blank" rel="noreferrer">https://total.comwel.or.kr</a></li><li><strong>보험사무대행기관·세무대리인:</strong> 위탁 범위 및 월별 급여자료 전달 일정 확인</li></ul><p class="disclaimer-small">본 서비스는 안내용이며 법적 판단이 아닙니다.</p></section><div class="button-group"><a class="btn btn-primary" href="/quiz">다시 진단하기</a><a class="btn btn-secondary" href="/agency">대행기관·FAQ 보기</a></div></section>
+</template>
+
+<template id="tpl-photo-prep">
+<article class="page-stack" aria-labelledby="merged-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><span class="badge badge-confirmed">종료 안내</span><h1 id="merged-heading" class="page-title" tabindex="-1">사진 인식 기능은 종료했습니다</h1><p class="lead-text">급여대장을 사진으로 찍어 읽던 기능은 종료했습니다. 신고 서식은 ‘표준서식 작성’에서 서식을 고르고 값을 직접 입력하면 미리보기와 저장 준비까지 할 수 있습니다.</p><div class="button-group"><a class="btn btn-primary" href="/forms">표준서식 작성으로 이동</a><a class="btn btn-secondary" href="/handouts">안내문·점검표 내려받기</a><a class="btn btn-secondary" href="/guide">안내문·서식 안내로 이동</a></div></div><section class="card" aria-labelledby="merged-why-heading"><h2 id="merged-why-heading" class="section-heading">표준서식 작성에서 하는 일</h2><ol class="changes-list"><li>서식 선택 — 월 보수 신고서(서식안)·취득·상실·근로내용 확인·보수 합산 신청 중 고르기</li><li>값 입력 — 사업장·근로자 정보와 귀속년월·지급년월·보수 금액 입력</li><li>미리보기 확인 — 서식안 그대로의 배치로 값을 확인하고 빈칸 점검</li><li>파일 저장·제출 준비 — 인쇄 창에서 PDF로 저장하고 공식 창구에서 접수</li></ol><p class="disclaimer-small">월 보수 신고서는 입법예고 서식안 기준(시행령안·미공포)이며, 실제 신고 전 공단 토탈서비스 공식 서식을 확인하세요.</p></section></article>
+</template>
+
+<template id="tpl-notfound">
+<section class="page-stack" aria-labelledby="nf-heading"><div class="card"><p class="eyebrow">2026.12.10. 기준 (2027.1.1. 시행 대비)</p><h1 id="nf-heading" class="page-title" tabindex="-1">요청하신 페이지를 찾을 수 없습니다</h1><p class="lead-text">주소가 바뀌었거나 아직 준비되지 않은 화면입니다. 아래에서 원하는 화면으로 이동해 주세요.</p><nav class="quick-links" aria-label="주요 화면"><a href="/">처음 화면</a><a href="/quiz">사전진단</a><a href="/guide">안내문·서식</a><a href="/agency">사무대행기관</a><a href="/calc">모의계산</a><a href="/basis">개정내용</a><a href="/video">교육영상</a></nav><p class="disclaimer-small">찾는 화면이 계속 열리지 않으면 근로복지공단 1588-0075로 문의하세요.</p></div></section>
+</template>
+</body>
+</html>

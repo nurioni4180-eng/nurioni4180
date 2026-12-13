@@ -1,0 +1,37 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/video", "destination": "/video.html" },
+    { "source": "/calc", "destination": "/calc.html" },
+    { "source": "/basis", "destination": "/basis.html" },
+    { "source": "/quiz", "destination": "/index.html" },
+    { "source": "/quiz/(.*)", "destination": "/index.html" },
+    { "source": "/result", "destination": "/index.html" },
+    { "source": "/forms", "destination": "/index.html" },
+    { "source": "/guide", "destination": "/index.html" },
+    { "source": "/agency", "destination": "/index.html" },
+    { "source": "/how", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/notice", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/info", "destination": "/index.html" },
+    { "source": "/worker", "destination": "/index.html" },
+    { "source": "/consult", "destination": "/index.html" },
+    { "source": "/handouts", "destination": "/index.html" },
+    { "source": "/tools/photo-prep", "destination": "/index.html" },
+    { "source": "/tools/photo-prep/", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
+      ]
+    }
+  ]
+}
