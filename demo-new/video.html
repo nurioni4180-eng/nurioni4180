@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="/assets/nuri-video.css" />
     <link rel="stylesheet" href="/assets/app/site.css" />
   </head>
-  <body>
+  <body class="page-video">
     <div class="app-shell">
       <a href="#main-content" class="skip-link no-print">본문으로 바로가기</a>
       <div class="trial-notice" role="note"><div class="inner"><strong>시범 서비스</strong> · 근로복지공단의 공식 안내가 아닙니다. 신고 전에 <a href="https://www.comwel.or.kr/comwel/paym/reform/reform.jsp" target="_blank" rel="noopener noreferrer">공단 안내<span class="visually-hidden">(새 창)</span></a>를 꼭 확인하세요.</div></div>
@@ -93,6 +93,14 @@
             </p>
           </section>
 
+          <div class="video-tabs" role="tablist" aria-label="영상 상세 정보">
+            <button type="button" class="video-tab-btn is-active" role="tab" id="tab-btn-scenes" aria-selected="true" aria-controls="tab-panel-scenes">📍 장면 13쪽</button>
+            <button type="button" class="video-tab-btn" role="tab" id="tab-btn-steps" aria-selected="false" aria-controls="tab-panel-steps" tabindex="-1">✅ 5단계 점검</button>
+            <button type="button" class="video-tab-btn" role="tab" id="tab-btn-script" aria-selected="false" aria-controls="tab-panel-script" tabindex="-1">📜 대본·근거</button>
+          </div>
+
+          <div class="video-tab-panel is-active" id="tab-panel-scenes" role="tabpanel" aria-labelledby="tab-btn-scenes">
+
           <section class="card" aria-labelledby="seek-heading">
             <h2 id="seek-heading" class="cmp-title">구간 바로 이동</h2>
             <p class="calc-hint">구간을 누르면 그 지점부터 이어서 재생합니다.</p>
@@ -118,71 +126,6 @@
                 <span class="vid-seek-n">사례 연습</span>
               </button>
             </div>
-          </section>
-
-          <section class="card" aria-labelledby="steps-heading">
-            <div class="steps-head">
-              <h2 id="steps-heading" class="cmp-title">영상과 함께 보는 5단계 정리</h2>
-              <span class="steps-count" id="steps-count">0 / 5</span>
-            </div>
-            <p class="calc-hint">
-              영상 4:35 사례 연습과 같은 순서입니다. 교육을 마친 뒤 스스로 점검해 보세요. 체크한
-              상태는 이 브라우저에만 저장되고 어디로도 보내지 않습니다.
-            </p>
-            <ul class="check-list">
-              <li>
-                <label class="check">
-                  <input type="checkbox" name="edu-step" value="1" />
-                  <span class="check-body">
-                    <span class="check-n">01 · 다섯 가지 변화</span>
-                    <span class="check-d">가입 기준·보수 신고·보험료 부과·국세 자료·실업급여 요율을 한 줄씩 설명할 수 있다.</span>
-                  </span>
-                </label>
-              </li>
-              <li>
-                <label class="check">
-                  <input type="checkbox" name="edu-step" value="2" />
-                  <span class="check-body">
-                    <span class="check-n">02 · 확정과 미확정</span>
-                    <span class="check-d">법률·부칙으로 확정된 것과 시행령안·입법예고 단계를 구분해 안내한다.</span>
-                  </span>
-                </label>
-              </li>
-              <li>
-                <label class="check">
-                  <input type="checkbox" name="edu-step" value="3" />
-                  <span class="check-body">
-                    <span class="check-n">03 · 신고 방식</span>
-                    <span class="check-d">국세청 갈음, 매월 신고, 대행기관 위탁, 서면 신고, 건설업을 구분한다.</span>
-                  </span>
-                </label>
-              </li>
-              <li>
-                <label class="check">
-                  <input type="checkbox" name="edu-step" value="4" />
-                  <span class="check-body">
-                    <span class="check-n">04 · 근로자 유형</span>
-                    <span class="check-d">단시간, 80만 원 미만, 복수 사업장, 일용근로자의 신고를 구분한다.</span>
-                  </span>
-                </label>
-              </li>
-              <li>
-                <label class="check">
-                  <input type="checkbox" name="edu-step" value="5" />
-                  <span class="check-body">
-                    <span class="check-n">05 · 민원 문답</span>
-                    <span class="check-d">보수총액 신고·상실신고·합산·과태료 문답에 바로 답할 수 있다.</span>
-                  </span>
-                </label>
-              </li>
-            </ul>
-            <div class="check-actions">
-              <button type="button" class="check-reset" id="steps-reset">체크 초기화</button>
-            </div>
-            <p class="nuri-note">
-              금액과 기한은 2026.12.10. 기준 입법예고안입니다. 확정 시행령이 공포되면 공단 안내로
-              다시 확인하세요. 이 화면은 교육용 정리이며 자격을 결정하지 않습니다.
-            </p>
           </section>
 
           <section class="card" aria-labelledby="scenes-heading">
@@ -309,6 +252,79 @@
             </ul>
           </section>
 
+          </div>
+
+          <div class="video-tab-panel" id="tab-panel-steps" role="tabpanel" aria-labelledby="tab-btn-steps" hidden>
+
+          <section class="card" aria-labelledby="steps-heading">
+            <div class="steps-head">
+              <h2 id="steps-heading" class="cmp-title">영상과 함께 보는 5단계 정리</h2>
+              <span class="steps-count" id="steps-count">0 / 5</span>
+            </div>
+            <p class="calc-hint">
+              영상 4:35 사례 연습과 같은 순서입니다. 교육을 마친 뒤 스스로 점검해 보세요. 체크한
+              상태는 이 브라우저에만 저장되고 어디로도 보내지 않습니다.
+            </p>
+            <ul class="check-list">
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="1" />
+                  <span class="check-body">
+                    <span class="check-n">01 · 다섯 가지 변화</span>
+                    <span class="check-d">가입 기준·보수 신고·보험료 부과·국세 자료·실업급여 요율을 한 줄씩 설명할 수 있다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="2" />
+                  <span class="check-body">
+                    <span class="check-n">02 · 확정과 미확정</span>
+                    <span class="check-d">법률·부칙으로 확정된 것과 시행령안·입법예고 단계를 구분해 안내한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="3" />
+                  <span class="check-body">
+                    <span class="check-n">03 · 신고 방식</span>
+                    <span class="check-d">국세청 갈음, 매월 신고, 대행기관 위탁, 서면 신고, 건설업을 구분한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="4" />
+                  <span class="check-body">
+                    <span class="check-n">04 · 근로자 유형</span>
+                    <span class="check-d">단시간, 80만 원 미만, 복수 사업장, 일용근로자의 신고를 구분한다.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="check">
+                  <input type="checkbox" name="edu-step" value="5" />
+                  <span class="check-body">
+                    <span class="check-n">05 · 민원 문답</span>
+                    <span class="check-d">보수총액 신고·상실신고·합산·과태료 문답에 바로 답할 수 있다.</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+            <div class="check-actions">
+              <button type="button" class="check-reset" id="steps-reset">체크 초기화</button>
+            </div>
+            <p class="nuri-note">
+              금액과 기한은 2026.12.10. 기준 입법예고안입니다. 확정 시행령이 공포되면 공단 안내로
+              다시 확인하세요. 이 화면은 교육용 정리이며 자격을 결정하지 않습니다.
+            </p>
+          </section>
+
+          </div>
+
+          <div class="video-tab-panel" id="tab-panel-script" role="tabpanel" aria-labelledby="tab-btn-script" hidden>
+
           <section class="card" id="transcript" aria-labelledby="transcript-heading">
             <div class="steps-head">
               <h2 id="transcript-heading" class="cmp-title">전체 대본 · 13쪽</h2>
@@ -350,9 +366,10 @@
               기준으로 확정해 안내하지 마세요.
             </p>
             <p class="nuri-note">
-              <strong>확정된 것은 법률·부칙에 근거합니다.</strong> 소득 전환(고용보험법 §10), 기존
-              가입자 자격 유지(부칙 §2), 매월 신고·국세청 자료 갈음(징수법 §16조의10), 과태료(§50),
-              월별보험료 특례(부칙 §3), 2026년분 보수총액 신고(2027. 3. 15.까지)는 확정입니다.
+              <strong>확정된 것은 법률·부칙에 근거합니다.</strong> 소득 전환(고용보험법 제10조), 기존
+              가입자 자격 유지(부칙 제2조), 매월 신고·국세청 자료 갈음(징수법 제16조의10),
+              과태료(제50조), 월별보험료 특례(부칙 제3조), 2026년분 보수총액 신고(2027. 3. 15.까지)는
+              확정입니다.
             </p>
             <p class="nuri-lead" style="margin-top: 12px">
               제도 개편 개요와 확정·시행예정 목록은 <a href="/basis">개정내용</a>, 부담
@@ -361,6 +378,8 @@
               <a href="tel:15880075">1588-0075</a>(평일 09:00–18:00)로 문의하세요.
             </p>
           </section>
+
+          </div>
         </section>
       </main>
     <div class="quickbar no-print" aria-label="빠른 이동">
@@ -372,7 +391,7 @@
         <div class="container footer-inner">
           <div class="footer-heading">
             <strong>우리 사업장 바로알기</strong>
-            <p class="footer-basis">안내 기준일 2026.12.10.</p>
+            <p class="footer-basis">안내 기준일 2026.12.13.</p>
           </div>
           <p class="footer-disclaimer">
             공개 자료 기반 교육·시연용입니다. 공단의 공식 자료나 자격 결정·신고를 대신하지

@@ -242,11 +242,101 @@
 @media (max-width: 380px) {
   .vid-seek { grid-template-columns: 1fr; }
 }
+/* ── 3단 탭 (장면 / 5단계 / 대본) ─────────────────────── */
+/* 영상 아래로 길게 이어지던 카드를 한 번에 하나씩만 보여 준다(2026.12.13.). */
+.video-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  margin: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  scroll-margin-top: 104px;
+}
+.video-tab-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.video-tab-btn:hover { color: var(--primary); }
+.video-tab-btn.is-active {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--primary);
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.video-tab-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.video-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: videoTabIn .18s ease-out;
+}
+.video-tab-panel[hidden] { display: none; }
+@keyframes videoTabIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-tab-panel { animation: none; }
+}
+
+/* 대본 쪽으로 이동할 때 고정 메뉴에 가리지 않게 */
+#transcript { scroll-margin-top: 104px; }
+
+/* ── 페이지 여백 정리 ─────────────────────────────────── */
+/* 카드와 바닥글 사이에 비던 흰 여백을 줄인다(교육영상 페이지에만 적용). */
+body.page-video .main-content { padding-bottom: 24px; }
+body.page-video .site-footer {
+  margin-top: 24px;
+  padding-bottom: 32px;
+}
+
+/* ── 좁은 화면 ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .video-tab-btn { font-size: 0.86rem; padding: 10px 4px; }
+  .video-tab-panel { gap: 12px; }
+  .video-tab-panel .card { padding: 16px 14px; }
+  .scene-list { gap: 6px; margin-top: 10px; }
+  .scene-btn { padding: 8px 10px; }
+}
+@media (max-width: 860px) {
+  /* 하단 고정 빠른 이동 막대(약 57px)에 바닥글 글자가 가리지 않게 */
+  body.page-video .site-footer {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 380px) {
+  .video-tab-btn { font-size: 0.82rem; padding: 9px 3px; }
+}
+
 @media print {
   .vid-frame,
   .vid-seek,
   .scene-list,
-  .check-actions {
+  .check-actions,
+  .video-tabs {
     display: none !important;
   }
+  /* 인쇄할 때는 탭에 가린 카드까지 모두 펼쳐 찍는다. */
+  .video-tab-panel[hidden] { display: flex !important; }
+  .video-tab-panel { animation: none; }
+  .caption-list.is-collapsed { display: flex !important; }
 }

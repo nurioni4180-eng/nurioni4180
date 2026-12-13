@@ -274,9 +274,61 @@
       });
     }
     if (trBtn) setTranscript(false);
+
+    /* 3단 탭 — 장면 / 5단계 / 대본·근거. 한 번에 한 패널만 보여 준다. */
+    var tabList = document.querySelector('.video-tabs');
+    var tabBtns = tabList ? [].slice.call(tabList.querySelectorAll('.video-tab-btn')) : [];
+    var tabPanels = tabBtns.map(function (b) {
+      return document.getElementById(b.getAttribute('aria-controls'));
+    });
+
+    function activateTab(btn, moveFocus) {
+      if (!btn) return;
+      tabBtns.forEach(function (b, i) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (tabPanels[i]) {
+          tabPanels[i].hidden = !on;
+          tabPanels[i].classList.toggle('is-active', on);
+        }
+      });
+      /* 대본 탭을 열면 접혀 있던 대본을 같이 펼친다. */
+      if (btn.id === 'tab-btn-script' && trBtn && trBtn.getAttribute('aria-pressed') !== 'true') {
+        setTranscript(true);
+      }
+      if (moveFocus) btn.focus();
+    }
+
+    function activateTabById(id) {
+      activateTab(document.getElementById(id), false);
+    }
+
+    tabBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        activateTab(b, false);
+        if (tabList && tabList.getBoundingClientRect().top < 0) {
+          tabList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      b.addEventListener('keydown', function (ev) {
+        var next = null;
+        if (ev.key === 'ArrowRight') next = tabBtns[(i + 1) % tabBtns.length];
+        else if (ev.key === 'ArrowLeft') next = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+        else if (ev.key === 'Home') next = tabBtns[0];
+        else if (ev.key === 'End') next = tabBtns[tabBtns.length - 1];
+        if (next) {
+          ev.preventDefault();
+          activateTab(next, true);
+        }
+      });
+    });
+
     if (trBtn) {
       trBtn.addEventListener('click', function () {
         var open = trBtn.getAttribute('aria-pressed') !== 'true';
+        if (open) activateTabById('tab-btn-script');
         setTranscript(open);
         var box = document.getElementById('transcript');
         if (open && box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
